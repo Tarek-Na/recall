@@ -16,7 +16,7 @@ requires-python = ">=3.10"
 dependencies = [
     "numpy>=1.24",       # BSD-3-Clause
     "scipy>=1.10",       # BSD-3-Clause
-    "opencv-python>=4.7", # Apache-2.0 (4.7+ ships ArUco in the main modules)
+    "opencv-python>=4.7,<5", # ArUco and the iterative undistortPointsIter API
 ]
 
 [project.optional-dependencies]

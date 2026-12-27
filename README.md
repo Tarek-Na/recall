@@ -10,6 +10,7 @@ Open [Recall.html](Recall.html) directly in a browser. Select a request, then pr
 
 Use Python 3.13 and run these commands from the repository root in PowerShell.
 The simulator, SQLite storage and quick checks run locally with synthetic inputs.
+The perception package requires OpenCV 4 for iterative lens undistortion.
 
 ```powershell
 py -3.13 -m venv .venv
