@@ -1,0 +1,10 @@
+{
+  "public_crops": 93,
+  "usable_references": 13,
+  "self_matches": 9,
+  "different_photo_pairs": 8308,
+  "different_photo_matches": 0,
+  "seconds": 0.073771499999566,
+  "rotation_deg": 7,
+  "scale": 0.95
+}

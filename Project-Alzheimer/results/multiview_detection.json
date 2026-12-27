@@ -1,0 +1,654 @@
+{
+  "current_sampling": {
+    "keys": {
+      "best_view_mean": 0.04033619523024112,
+      "independent": {
+        "any_view": 0.10523333333333333,
+        "two_usable_views": 0.004255555555555556,
+        "surfaces": {
+          "coffee_table": {
+            "any_view": 0.10122222222222223,
+            "two_usable_views": 0.0033333333333333335
+          },
+          "dining_table": {
+            "any_view": 0.10522222222222222,
+            "two_usable_views": 0.005055555555555555
+          },
+          "floor": {
+            "any_view": 0.09111111111111111,
+            "two_usable_views": 0.0035555555555555557
+          },
+          "kitchen_counter": {
+            "any_view": 0.10566666666666667,
+            "two_usable_views": 0.004277777777777778
+          },
+          "sideboard": {
+            "any_view": 0.12294444444444444,
+            "two_usable_views": 0.005055555555555555
+          }
+        }
+      },
+      "shared_half": {
+        "any_view": 0.07301111111111111,
+        "two_usable_views": 0.016622222222222222,
+        "surfaces": {
+          "coffee_table": {
+            "any_view": 0.07005555555555555,
+            "two_usable_views": 0.014833333333333334
+          },
+          "dining_table": {
+            "any_view": 0.06688888888888889,
+            "two_usable_views": 0.016444444444444446
+          },
+          "floor": {
+            "any_view": 0.06294444444444444,
+            "two_usable_views": 0.0145
+          },
+          "kitchen_counter": {
+            "any_view": 0.07883333333333334,
+            "two_usable_views": 0.01572222222222222
+          },
+          "sideboard": {
+            "any_view": 0.08633333333333333,
+            "two_usable_views": 0.021611111111111112
+          }
+        }
+      },
+      "shared_half_best_blocked": {
+        "any_view": 0.04895555555555556,
+        "two_usable_views": 0.011644444444444445,
+        "surfaces": {
+          "coffee_table": {
+            "any_view": 0.04744444444444444,
+            "two_usable_views": 0.011777777777777778
+          },
+          "dining_table": {
+            "any_view": 0.050333333333333334,
+            "two_usable_views": 0.013555555555555555
+          },
+          "floor": {
+            "any_view": 0.043833333333333335,
+            "two_usable_views": 0.010944444444444444
+          },
+          "kitchen_counter": {
+            "any_view": 0.044055555555555556,
+            "two_usable_views": 0.01211111111111111
+          },
+          "sideboard": {
+            "any_view": 0.059111111111111114,
+            "two_usable_views": 0.009833333333333333
+          }
+        }
+      }
+    },
+    "glasses": {
+      "best_view_mean": 0.7491669791057151,
+      "independent": {
+        "any_view": 0.9774555555555555,
+        "two_usable_views": 0.8280666666666666,
+        "surfaces": {
+          "coffee_table": {
+            "any_view": 0.9833333333333333,
+            "two_usable_views": 0.8567222222222223
+          },
+          "dining_table": {
+            "any_view": 0.9882222222222222,
+            "two_usable_views": 0.8938888888888888
+          },
+          "floor": {
+            "any_view": 0.9645555555555556,
+            "two_usable_views": 0.7642777777777777
+          },
+          "kitchen_counter": {
+            "any_view": 0.9679444444444445,
+            "two_usable_views": 0.7792777777777777
+          },
+          "sideboard": {
+            "any_view": 0.9832222222222222,
+            "two_usable_views": 0.8461666666666666
+          }
+        }
+      },
+      "shared_half": {
+        "any_view": 0.8643666666666666,
+        "two_usable_views": 0.7639,
+        "surfaces": {
+          "coffee_table": {
+            "any_view": 0.8717222222222222,
+            "two_usable_views": 0.7732777777777777
+          },
+          "dining_table": {
+            "any_view": 0.8652222222222222,
+            "two_usable_views": 0.7995555555555556
+          },
+          "floor": {
+            "any_view": 0.8452777777777778,
+            "two_usable_views": 0.7062777777777778
+          },
+          "kitchen_counter": {
+            "any_view": 0.8615,
+            "two_usable_views": 0.7302777777777778
+          },
+          "sideboard": {
+            "any_view": 0.8781111111111111,
+            "two_usable_views": 0.8101111111111111
+          }
+        }
+      },
+      "shared_half_best_blocked": {
+        "any_view": 0.8045333333333333,
+        "two_usable_views": 0.5705,
+        "surfaces": {
+          "coffee_table": {
+            "any_view": 0.8101666666666667,
+            "two_usable_views": 0.6101111111111112
+          },
+          "dining_table": {
+            "any_view": 0.8317777777777777,
+            "two_usable_views": 0.6804444444444444
+          },
+          "floor": {
+            "any_view": 0.7566666666666667,
+            "two_usable_views": 0.4976111111111111
+          },
+          "kitchen_counter": {
+            "any_view": 0.7748888888888888,
+            "two_usable_views": 0.5139444444444444
+          },
+          "sideboard": {
+            "any_view": 0.8491666666666666,
+            "two_usable_views": 0.5503888888888889
+          }
+        }
+      }
+    },
+    "remote": {
+      "best_view_mean": 0.4531224385711416,
+      "independent": {
+        "any_view": 0.8447777777777777,
+        "two_usable_views": 0.47326666666666667,
+        "surfaces": {
+          "coffee_table": {
+            "any_view": 0.8584444444444445,
+            "two_usable_views": 0.5026111111111111
+          },
+          "dining_table": {
+            "any_view": 0.8789444444444444,
+            "two_usable_views": 0.5397777777777778
+          },
+          "floor": {
+            "any_view": 0.8170555555555555,
+            "two_usable_views": 0.42194444444444446
+          },
+          "kitchen_counter": {
+            "any_view": 0.8144444444444444,
+            "two_usable_views": 0.42033333333333334
+          },
+          "sideboard": {
+            "any_view": 0.855,
+            "two_usable_views": 0.4816666666666667
+          }
+        }
+      },
+      "shared_half": {
+        "any_view": 0.6480333333333334,
+        "two_usable_views": 0.4495222222222222,
+        "surfaces": {
+          "coffee_table": {
+            "any_view": 0.6610555555555555,
+            "two_usable_views": 0.46161111111111114
+          },
+          "dining_table": {
+            "any_view": 0.6604444444444444,
+            "two_usable_views": 0.48255555555555557
+          },
+          "floor": {
+            "any_view": 0.6246111111111111,
+            "two_usable_views": 0.4082222222222222
+          },
+          "kitchen_counter": {
+            "any_view": 0.6337222222222222,
+            "two_usable_views": 0.4197222222222222
+          },
+          "sideboard": {
+            "any_view": 0.6603333333333333,
+            "two_usable_views": 0.4755
+          }
+        }
+      },
+      "shared_half_best_blocked": {
+        "any_view": 0.5698555555555556,
+        "two_usable_views": 0.30865555555555557,
+        "surfaces": {
+          "coffee_table": {
+            "any_view": 0.5829444444444445,
+            "two_usable_views": 0.32922222222222225
+          },
+          "dining_table": {
+            "any_view": 0.6031666666666666,
+            "two_usable_views": 0.3716111111111111
+          },
+          "floor": {
+            "any_view": 0.5319444444444444,
+            "two_usable_views": 0.2715
+          },
+          "kitchen_counter": {
+            "any_view": 0.534,
+            "two_usable_views": 0.2801111111111111
+          },
+          "sideboard": {
+            "any_view": 0.5972222222222222,
+            "two_usable_views": 0.29083333333333333
+          }
+        }
+      }
+    },
+    "phone": {
+      "best_view_mean": 0.3994634402378991,
+      "independent": {
+        "any_view": 0.7304111111111111,
+        "two_usable_views": 0.30385555555555555,
+        "surfaces": {
+          "coffee_table": {
+            "any_view": 0.7326666666666667,
+            "two_usable_views": 0.29933333333333334
+          },
+          "dining_table": {
+            "any_view": 0.7235,
+            "two_usable_views": 0.30566666666666664
+          },
+          "floor": {
+            "any_view": 0.6713888888888889,
+            "two_usable_views": 0.24172222222222223
+          },
+          "kitchen_counter": {
+            "any_view": 0.7178333333333333,
+            "two_usable_views": 0.28583333333333333
+          },
+          "sideboard": {
+            "any_view": 0.8066666666666666,
+            "two_usable_views": 0.38672222222222224
+          }
+        }
+      },
+      "shared_half": {
+        "any_view": 0.5645333333333333,
+        "two_usable_views": 0.3038777777777778,
+        "surfaces": {
+          "coffee_table": {
+            "any_view": 0.5677777777777778,
+            "two_usable_views": 0.289
+          },
+          "dining_table": {
+            "any_view": 0.5281111111111111,
+            "two_usable_views": 0.2965
+          },
+          "floor": {
+            "any_view": 0.4986111111111111,
+            "two_usable_views": 0.24444444444444444
+          },
+          "kitchen_counter": {
+            "any_view": 0.5857777777777777,
+            "two_usable_views": 0.28255555555555556
+          },
+          "sideboard": {
+            "any_view": 0.6423888888888889,
+            "two_usable_views": 0.4068888888888889
+          }
+        }
+      },
+      "shared_half_best_blocked": {
+        "any_view": 0.42835555555555554,
+        "two_usable_views": 0.18238888888888888,
+        "surfaces": {
+          "coffee_table": {
+            "any_view": 0.41705555555555557,
+            "two_usable_views": 0.18544444444444444
+          },
+          "dining_table": {
+            "any_view": 0.43755555555555553,
+            "two_usable_views": 0.21122222222222223
+          },
+          "floor": {
+            "any_view": 0.37827777777777777,
+            "two_usable_views": 0.15461111111111112
+          },
+          "kitchen_counter": {
+            "any_view": 0.3845,
+            "two_usable_views": 0.16816666666666666
+          },
+          "sideboard": {
+            "any_view": 0.5243888888888889,
+            "two_usable_views": 0.1925
+          }
+        }
+      }
+    }
+  },
+  "double_effective_pixels": {
+    "keys": {
+      "best_view_mean": 0.1160346399538291,
+      "independent": {
+        "any_view": 0.2438,
+        "two_usable_views": 0.024255555555555555,
+        "surfaces": {
+          "coffee_table": {
+            "any_view": 0.23094444444444445,
+            "two_usable_views": 0.020666666666666667
+          },
+          "dining_table": {
+            "any_view": 0.23355555555555554,
+            "two_usable_views": 0.022
+          },
+          "floor": {
+            "any_view": 0.1945,
+            "two_usable_views": 0.016055555555555556
+          },
+          "kitchen_counter": {
+            "any_view": 0.24927777777777776,
+            "two_usable_views": 0.023833333333333335
+          },
+          "sideboard": {
+            "any_view": 0.31072222222222223,
+            "two_usable_views": 0.03872222222222222
+          }
+        }
+      },
+      "shared_half": {
+        "any_view": 0.17924444444444446,
+        "two_usable_views": 0.04831111111111111,
+        "surfaces": {
+          "coffee_table": {
+            "any_view": 0.17427777777777778,
+            "two_usable_views": 0.04038888888888889
+          },
+          "dining_table": {
+            "any_view": 0.15466666666666667,
+            "two_usable_views": 0.043611111111111114
+          },
+          "floor": {
+            "any_view": 0.13927777777777778,
+            "two_usable_views": 0.035777777777777776
+          },
+          "kitchen_counter": {
+            "any_view": 0.19916666666666666,
+            "two_usable_views": 0.044
+          },
+          "sideboard": {
+            "any_view": 0.22883333333333333,
+            "two_usable_views": 0.07777777777777778
+          }
+        }
+      },
+      "shared_half_best_blocked": {
+        "any_view": 0.10896666666666667,
+        "two_usable_views": 0.026855555555555556,
+        "surfaces": {
+          "coffee_table": {
+            "any_view": 0.10155555555555555,
+            "two_usable_views": 0.02822222222222222
+          },
+          "dining_table": {
+            "any_view": 0.11044444444444444,
+            "two_usable_views": 0.03155555555555556
+          },
+          "floor": {
+            "any_view": 0.08811111111111111,
+            "two_usable_views": 0.023444444444444445
+          },
+          "kitchen_counter": {
+            "any_view": 0.09433333333333334,
+            "two_usable_views": 0.026944444444444444
+          },
+          "sideboard": {
+            "any_view": 0.15038888888888888,
+            "two_usable_views": 0.02411111111111111
+          }
+        }
+      }
+    },
+    "glasses": {
+      "best_view_mean": 0.7660751240172785,
+      "independent": {
+        "any_view": 0.9957,
+        "two_usable_views": 0.9449555555555555,
+        "surfaces": {
+          "coffee_table": {
+            "any_view": 0.9964444444444445,
+            "two_usable_views": 0.9576111111111111
+          },
+          "dining_table": {
+            "any_view": 0.997,
+            "two_usable_views": 0.9556111111111111
+          },
+          "floor": {
+            "any_view": 0.9948888888888889,
+            "two_usable_views": 0.9376111111111111
+          },
+          "kitchen_counter": {
+            "any_view": 0.9931666666666666,
+            "two_usable_views": 0.9179444444444445
+          },
+          "sideboard": {
+            "any_view": 0.997,
+            "two_usable_views": 0.956
+          }
+        }
+      },
+      "shared_half": {
+        "any_view": 0.8817777777777778,
+        "two_usable_views": 0.8567333333333333,
+        "surfaces": {
+          "coffee_table": {
+            "any_view": 0.8819444444444444,
+            "two_usable_views": 0.8620555555555556
+          },
+          "dining_table": {
+            "any_view": 0.8807777777777778,
+            "two_usable_views": 0.8601111111111112
+          },
+          "floor": {
+            "any_view": 0.8807777777777778,
+            "two_usable_views": 0.8530555555555556
+          },
+          "kitchen_counter": {
+            "any_view": 0.8804444444444445,
+            "two_usable_views": 0.8433333333333334
+          },
+          "sideboard": {
+            "any_view": 0.8849444444444444,
+            "two_usable_views": 0.8651111111111112
+          }
+        }
+      },
+      "shared_half_best_blocked": {
+        "any_view": 0.8745888888888889,
+        "two_usable_views": 0.7958444444444445,
+        "surfaces": {
+          "coffee_table": {
+            "any_view": 0.8771111111111111,
+            "two_usable_views": 0.8147777777777778
+          },
+          "dining_table": {
+            "any_view": 0.875,
+            "two_usable_views": 0.8098888888888889
+          },
+          "floor": {
+            "any_view": 0.8729444444444444,
+            "two_usable_views": 0.7869444444444444
+          },
+          "kitchen_counter": {
+            "any_view": 0.8681111111111111,
+            "two_usable_views": 0.7533888888888889
+          },
+          "sideboard": {
+            "any_view": 0.8797777777777778,
+            "two_usable_views": 0.8142222222222222
+          }
+        }
+      }
+    },
+    "remote": {
+      "best_view_mean": 0.46268480349637875,
+      "independent": {
+        "any_view": 0.9081222222222223,
+        "two_usable_views": 0.6046111111111111,
+        "surfaces": {
+          "coffee_table": {
+            "any_view": 0.9165,
+            "two_usable_views": 0.6324444444444445
+          },
+          "dining_table": {
+            "any_view": 0.9154444444444444,
+            "two_usable_views": 0.6272777777777778
+          },
+          "floor": {
+            "any_view": 0.9064444444444445,
+            "two_usable_views": 0.5949444444444445
+          },
+          "kitchen_counter": {
+            "any_view": 0.8840555555555556,
+            "two_usable_views": 0.5405555555555556
+          },
+          "sideboard": {
+            "any_view": 0.9181666666666667,
+            "two_usable_views": 0.6278333333333334
+          }
+        }
+      },
+      "shared_half": {
+        "any_view": 0.6850888888888889,
+        "two_usable_views": 0.5340111111111111,
+        "surfaces": {
+          "coffee_table": {
+            "any_view": 0.6936111111111111,
+            "two_usable_views": 0.5468888888888889
+          },
+          "dining_table": {
+            "any_view": 0.6867222222222222,
+            "two_usable_views": 0.5426666666666666
+          },
+          "floor": {
+            "any_view": 0.6821666666666667,
+            "two_usable_views": 0.5285
+          },
+          "kitchen_counter": {
+            "any_view": 0.6697222222222222,
+            "two_usable_views": 0.5029444444444444
+          },
+          "sideboard": {
+            "any_view": 0.6932222222222222,
+            "two_usable_views": 0.5490555555555555
+          }
+        }
+      },
+      "shared_half_best_blocked": {
+        "any_view": 0.6447555555555555,
+        "two_usable_views": 0.4372666666666667,
+        "surfaces": {
+          "coffee_table": {
+            "any_view": 0.6571666666666667,
+            "two_usable_views": 0.44955555555555554
+          },
+          "dining_table": {
+            "any_view": 0.6518888888888889,
+            "two_usable_views": 0.4484444444444444
+          },
+          "floor": {
+            "any_view": 0.6406666666666667,
+            "two_usable_views": 0.43344444444444447
+          },
+          "kitchen_counter": {
+            "any_view": 0.6167222222222222,
+            "two_usable_views": 0.4018333333333333
+          },
+          "sideboard": {
+            "any_view": 0.6573333333333333,
+            "two_usable_views": 0.45305555555555554
+          }
+        }
+      }
+    },
+    "phone": {
+      "best_view_mean": 0.6340047089179043,
+      "independent": {
+        "any_view": 0.9395111111111111,
+        "two_usable_views": 0.6884333333333333,
+        "surfaces": {
+          "coffee_table": {
+            "any_view": 0.9498888888888889,
+            "two_usable_views": 0.7113333333333334
+          },
+          "dining_table": {
+            "any_view": 0.9536111111111111,
+            "two_usable_views": 0.7345555555555555
+          },
+          "floor": {
+            "any_view": 0.916,
+            "two_usable_views": 0.6201111111111111
+          },
+          "kitchen_counter": {
+            "any_view": 0.9185555555555556,
+            "two_usable_views": 0.6335555555555555
+          },
+          "sideboard": {
+            "any_view": 0.9595,
+            "two_usable_views": 0.7426111111111111
+          }
+        }
+      },
+      "shared_half": {
+        "any_view": 0.7858555555555555,
+        "two_usable_views": 0.6233,
+        "surfaces": {
+          "coffee_table": {
+            "any_view": 0.7988888888888889,
+            "two_usable_views": 0.6282777777777778
+          },
+          "dining_table": {
+            "any_view": 0.7775,
+            "two_usable_views": 0.6425555555555555
+          },
+          "floor": {
+            "any_view": 0.7530555555555556,
+            "two_usable_views": 0.5624444444444444
+          },
+          "kitchen_counter": {
+            "any_view": 0.7842222222222223,
+            "two_usable_views": 0.5850555555555556
+          },
+          "sideboard": {
+            "any_view": 0.8156111111111111,
+            "two_usable_views": 0.6981666666666667
+          }
+        }
+      },
+      "shared_half_best_blocked": {
+        "any_view": 0.6988888888888889,
+        "two_usable_views": 0.4403888888888889,
+        "surfaces": {
+          "coffee_table": {
+            "any_view": 0.7005,
+            "two_usable_views": 0.46
+          },
+          "dining_table": {
+            "any_view": 0.7183888888888889,
+            "two_usable_views": 0.5128888888888888
+          },
+          "floor": {
+            "any_view": 0.6507222222222222,
+            "two_usable_views": 0.389
+          },
+          "kitchen_counter": {
+            "any_view": 0.6581666666666667,
+            "two_usable_views": 0.4005
+          },
+          "sideboard": {
+            "any_view": 0.7666666666666667,
+            "two_usable_views": 0.43955555555555553
+          }
+        }
+      }
+    }
+  }
+}

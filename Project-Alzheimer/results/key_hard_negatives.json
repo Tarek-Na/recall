@@ -1,0 +1,35 @@
+{
+  "fitting": 50,
+  "calibration": 25,
+  "test": 25,
+  "mined_examples_per_round": [
+    900,
+    900
+  ],
+  "methods": {
+    "random_negatives": {
+      "cutoff": 0.9963515983738037,
+      "calibration_false_alarms": 1,
+      "test_key_instances": 33,
+      "test_keys_detected": 0,
+      "test_false_alarms": 2,
+      "seconds_per_image": 0.2815182199999981
+    },
+    "hard_negatives": {
+      "cutoff": 0.8315079617377508,
+      "calibration_false_alarms": 1,
+      "test_key_instances": 33,
+      "test_keys_detected": 0,
+      "test_false_alarms": 2,
+      "seconds_per_image": 0.25779252799999086
+    },
+    "hard_negatives_aspect_scan": {
+      "cutoff": 0.8508217360199115,
+      "calibration_false_alarms": 1,
+      "test_key_instances": 33,
+      "test_keys_detected": 0,
+      "test_false_alarms": 1,
+      "seconds_per_image": 28.901456392
+    }
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "clear": {
+    "25": {
+      "positions": 32,
+      "one_or_more": 0,
+      "triangulated": 0,
+      "median_error_mm": null
+    },
+    "40": {
+      "positions": 32,
+      "one_or_more": 4,
+      "triangulated": 0,
+      "median_error_mm": null
+    },
+    "60": {
+      "positions": 32,
+      "one_or_more": 21,
+      "triangulated": 6,
+      "median_error_mm": 2.11
+    },
+    "90": {
+      "positions": 32,
+      "one_or_more": 30,
+      "triangulated": 19,
+      "median_error_mm": 2.14
+    }
+  },
+  "dim_blurred": {
+    "25": {
+      "positions": 32,
+      "one_or_more": 0,
+      "triangulated": 0,
+      "median_error_mm": null
+    },
+    "40": {
+      "positions": 32,
+      "one_or_more": 0,
+      "triangulated": 0,
+      "median_error_mm": null
+    },
+    "60": {
+      "positions": 32,
+      "one_or_more": 6,
+      "triangulated": 0,
+      "median_error_mm": null
+    },
+    "90": {
+      "positions": 32,
+      "one_or_more": 21,
+      "triangulated": 4,
+      "median_error_mm": 1.49
+    }
+  }
+}

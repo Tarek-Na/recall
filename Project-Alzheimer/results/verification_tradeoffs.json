@@ -1,0 +1,30 @@
+{
+  "seed": 71,
+  "sweeps_per_scenario": 300,
+  "results": {
+    "true_shallow": {
+      "two_views": 297,
+      "two_views_strict_pixels": 297,
+      "two_views_shallow_zone": 296,
+      "three_views": 273
+    },
+    "true_varied_height": {
+      "two_views": 293,
+      "two_views_strict_pixels": 293,
+      "two_views_shallow_zone": 131,
+      "three_views": 262
+    },
+    "unrelated_false_boxes": {
+      "two_views": 28,
+      "two_views_strict_pixels": 12,
+      "two_views_shallow_zone": 8,
+      "three_views": 0
+    },
+    "physical_lookalike": {
+      "two_views": 296,
+      "two_views_strict_pixels": 296,
+      "two_views_shallow_zone": 296,
+      "three_views": 268
+    }
+  }
+}

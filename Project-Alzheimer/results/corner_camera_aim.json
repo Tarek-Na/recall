@@ -1,0 +1,1001 @@
+{
+  "70deg_0.00m": {
+    "coffee_table": {
+      "coverage": 1.0,
+      "phone": 0.4684350201430823,
+      "remote": 0.5018197618496048
+    },
+    "dining_table": {
+      "coverage": 1.0,
+      "phone": 0.5659008992182187,
+      "remote": 0.5447850803158087
+    },
+    "floor": {
+      "coverage": 0.9966666666666667,
+      "phone": 0.39181790829519303,
+      "remote": 0.4685846004627091
+    },
+    "kitchen_counter": {
+      "coverage": 0.22,
+      "phone": 0.10977358479923434,
+      "remote": 0.09581855621785668
+    },
+    "sideboard": {
+      "coverage": 0.3933333333333333,
+      "phone": 0.16343636770179393,
+      "remote": 0.14820554877072606
+    },
+    "furniture": {
+      "coverage": 0.6533333333333333,
+      "phone": 0.3268864679655823,
+      "remote": 0.32265723678849906
+    },
+    "all": {
+      "coverage": 0.722,
+      "phone": 0.33987275603150446,
+      "remote": 0.351842709523341
+    }
+  },
+  "70deg_0.40m": {
+    "coffee_table": {
+      "coverage": 1.0,
+      "phone": 0.41292600417110403,
+      "remote": 0.47025025350922467
+    },
+    "dining_table": {
+      "coverage": 1.0,
+      "phone": 0.5617940130165534,
+      "remote": 0.5445826731488239
+    },
+    "floor": {
+      "coverage": 1.0,
+      "phone": 0.3635419161559425,
+      "remote": 0.4507020149977359
+    },
+    "kitchen_counter": {
+      "coverage": 0.6033333333333334,
+      "phone": 0.18444927289841082,
+      "remote": 0.2280105521802202
+    },
+    "sideboard": {
+      "coverage": 1.0,
+      "phone": 0.2663135929224014,
+      "remote": 0.3525034792873829
+    },
+    "furniture": {
+      "coverage": 0.9008333333333334,
+      "phone": 0.35637072075211745,
+      "remote": 0.3988367395314129
+    },
+    "all": {
+      "coverage": 0.9206666666666666,
+      "phone": 0.3578049598328824,
+      "remote": 0.4092097946246775
+    }
+  },
+  "70deg_0.75m": {
+    "coffee_table": {
+      "coverage": 1.0,
+      "phone": 0.37528181185990556,
+      "remote": 0.4461724984125241
+    },
+    "dining_table": {
+      "coverage": 1.0,
+      "phone": 0.5575858901005455,
+      "remote": 0.5422669494860043
+    },
+    "floor": {
+      "coverage": 0.9966666666666667,
+      "phone": 0.3294202723457365,
+      "remote": 0.422765394202064
+    },
+    "kitchen_counter": {
+      "coverage": 0.7133333333333334,
+      "phone": 0.19611146154908585,
+      "remote": 0.25715349293415407
+    },
+    "sideboard": {
+      "coverage": 1.0,
+      "phone": 0.20985153160421277,
+      "remote": 0.3250851822988032
+    },
+    "furniture": {
+      "coverage": 0.9283333333333333,
+      "phone": 0.3347076737784374,
+      "remote": 0.3926695307828714
+    },
+    "all": {
+      "coverage": 0.942,
+      "phone": 0.3336501934918973,
+      "remote": 0.39868870346670987
+    }
+  },
+  "70deg_1.00m": {
+    "coffee_table": {
+      "coverage": 1.0,
+      "phone": 0.3672715318833259,
+      "remote": 0.4392892414637753
+    },
+    "dining_table": {
+      "coverage": 1.0,
+      "phone": 0.5443464636113737,
+      "remote": 0.5334617383577842
+    },
+    "floor": {
+      "coverage": 0.9966666666666667,
+      "phone": 0.3034379141560686,
+      "remote": 0.39862049892950946
+    },
+    "kitchen_counter": {
+      "coverage": 0.7233333333333334,
+      "phone": 0.19613816565258774,
+      "remote": 0.25917853060477447
+    },
+    "sideboard": {
+      "coverage": 1.0,
+      "phone": 0.20062638587872259,
+      "remote": 0.31865768089339996
+    },
+    "furniture": {
+      "coverage": 0.9308333333333333,
+      "phone": 0.3270956367565025,
+      "remote": 0.38764679782993344
+    },
+    "all": {
+      "coverage": 0.944,
+      "phone": 0.3223640922364157,
+      "remote": 0.3898415380498486
+    }
+  },
+  "75deg_0.00m": {
+    "coffee_table": {
+      "coverage": 1.0,
+      "phone": 0.4403198735640041,
+      "remote": 0.5078664413201297
+    },
+    "dining_table": {
+      "coverage": 1.0,
+      "phone": 0.5150481768666657,
+      "remote": 0.5431013360109144
+    },
+    "floor": {
+      "coverage": 1.0,
+      "phone": 0.36785870988187097,
+      "remote": 0.476442189527034
+    },
+    "kitchen_counter": {
+      "coverage": 0.41333333333333333,
+      "phone": 0.16790336258222388,
+      "remote": 0.16701211650059986
+    },
+    "sideboard": {
+      "coverage": 0.76,
+      "phone": 0.3768679704622988,
+      "remote": 0.36857149264374706
+    },
+    "furniture": {
+      "coverage": 0.7933333333333333,
+      "phone": 0.3750348458687981,
+      "remote": 0.39663784661884777
+    },
+    "all": {
+      "coverage": 0.8346666666666667,
+      "phone": 0.37359961867141267,
+      "remote": 0.412598715200485
+    }
+  },
+  "75deg_0.40m": {
+    "coffee_table": {
+      "coverage": 1.0,
+      "phone": 0.391030157292346,
+      "remote": 0.47919169996300637
+    },
+    "dining_table": {
+      "coverage": 1.0,
+      "phone": 0.5109756972502185,
+      "remote": 0.5427061814184975
+    },
+    "floor": {
+      "coverage": 1.0,
+      "phone": 0.33921262155106935,
+      "remote": 0.4552145437317133
+    },
+    "kitchen_counter": {
+      "coverage": 0.9666666666666667,
+      "phone": 0.2675838170183444,
+      "remote": 0.3583267725272315
+    },
+    "sideboard": {
+      "coverage": 1.0,
+      "phone": 0.3416259566909915,
+      "remote": 0.39635689092505716
+    },
+    "furniture": {
+      "coverage": 0.9916666666666667,
+      "phone": 0.3778039070629751,
+      "remote": 0.44414538620844807
+    },
+    "all": {
+      "coverage": 0.9933333333333333,
+      "phone": 0.370085649960594,
+      "remote": 0.44635921771310116
+    }
+  },
+  "75deg_0.75m": {
+    "coffee_table": {
+      "coverage": 1.0,
+      "phone": 0.348926350410623,
+      "remote": 0.45158553971117765
+    },
+    "dining_table": {
+      "coverage": 1.0,
+      "phone": 0.510651303227004,
+      "remote": 0.5424741725472904
+    },
+    "floor": {
+      "coverage": 1.0,
+      "phone": 0.3159925926567527,
+      "remote": 0.4335138012634869
+    },
+    "kitchen_counter": {
+      "coverage": 0.9933333333333333,
+      "phone": 0.25474833564029203,
+      "remote": 0.3549485744914017
+    },
+    "sideboard": {
+      "coverage": 1.0,
+      "phone": 0.2256648332862949,
+      "remote": 0.3441110143260616
+    },
+    "furniture": {
+      "coverage": 0.9983333333333333,
+      "phone": 0.33499770564105347,
+      "remote": 0.42327982526898283
+    },
+    "all": {
+      "coverage": 0.9986666666666667,
+      "phone": 0.33119668304419336,
+      "remote": 0.4253266204678836
+    }
+  },
+  "75deg_1.00m": {
+    "coffee_table": {
+      "coverage": 1.0,
+      "phone": 0.33562774212585034,
+      "remote": 0.4412441378582754
+    },
+    "dining_table": {
+      "coverage": 1.0,
+      "phone": 0.5059782699463679,
+      "remote": 0.5382939569318385
+    },
+    "floor": {
+      "coverage": 1.0,
+      "phone": 0.29058789297883186,
+      "remote": 0.4084276774221415
+    },
+    "kitchen_counter": {
+      "coverage": 0.9966666666666667,
+      "phone": 0.2514569809366007,
+      "remote": 0.35245047897015364
+    },
+    "sideboard": {
+      "coverage": 1.0,
+      "phone": 0.19713425902195358,
+      "remote": 0.32065361659675884
+    },
+    "furniture": {
+      "coverage": 0.9991666666666666,
+      "phone": 0.3225493130076931,
+      "remote": 0.4131605475892566
+    },
+    "all": {
+      "coverage": 0.9993333333333333,
+      "phone": 0.3161570290019209,
+      "remote": 0.4122139735558335
+    }
+  },
+  "80deg_0.00m": {
+    "coffee_table": {
+      "coverage": 1.0,
+      "phone": 0.4115401768230341,
+      "remote": 0.5096192438774032
+    },
+    "dining_table": {
+      "coverage": 1.0,
+      "phone": 0.4648954768247595,
+      "remote": 0.5398657439402806
+    },
+    "floor": {
+      "coverage": 1.0,
+      "phone": 0.33711538500474564,
+      "remote": 0.4725290953446008
+    },
+    "kitchen_counter": {
+      "coverage": 0.57,
+      "phone": 0.22890447018153864,
+      "remote": 0.26226419116533217
+    },
+    "sideboard": {
+      "coverage": 1.0,
+      "phone": 0.49285653840935995,
+      "remote": 0.48499770607134335
+    },
+    "furniture": {
+      "coverage": 0.8925,
+      "phone": 0.39954916555967307,
+      "remote": 0.4491867212635898
+    },
+    "all": {
+      "coverage": 0.914,
+      "phone": 0.3870624094486876,
+      "remote": 0.45385519607979197
+    }
+  },
+  "80deg_0.40m": {
+    "coffee_table": {
+      "coverage": 1.0,
+      "phone": 0.37345150215098966,
+      "remote": 0.48552763034553653
+    },
+    "dining_table": {
+      "coverage": 1.0,
+      "phone": 0.4610098631226301,
+      "remote": 0.5391584711688606
+    },
+    "floor": {
+      "coverage": 1.0,
+      "phone": 0.31759255060890057,
+      "remote": 0.45426449001614144
+    },
+    "kitchen_counter": {
+      "coverage": 1.0,
+      "phone": 0.2779717269293492,
+      "remote": 0.38118434683274666
+    },
+    "sideboard": {
+      "coverage": 1.0,
+      "phone": 0.4154502777476253,
+      "remote": 0.4471659994854672
+    },
+    "furniture": {
+      "coverage": 1.0,
+      "phone": 0.38197084248764857,
+      "remote": 0.4632591119581527
+    },
+    "all": {
+      "coverage": 1.0,
+      "phone": 0.369095184111899,
+      "remote": 0.4614601875697505
+    }
+  },
+  "80deg_0.75m": {
+    "coffee_table": {
+      "coverage": 1.0,
+      "phone": 0.32591458936772705,
+      "remote": 0.45260769854411004
+    },
+    "dining_table": {
+      "coverage": 1.0,
+      "phone": 0.46083025487535245,
+      "remote": 0.5387656734529729
+    },
+    "floor": {
+      "coverage": 1.0,
+      "phone": 0.2956226426199608,
+      "remote": 0.4338709315026498
+    },
+    "kitchen_counter": {
+      "coverage": 1.0,
+      "phone": 0.25438871751271547,
+      "remote": 0.3650098045649394
+    },
+    "sideboard": {
+      "coverage": 1.0,
+      "phone": 0.27863054422199296,
+      "remote": 0.38379312008071503
+    },
+    "furniture": {
+      "coverage": 1.0,
+      "phone": 0.329941026494447,
+      "remote": 0.4350440741606843
+    },
+    "all": {
+      "coverage": 1.0,
+      "phone": 0.32307734971954977,
+      "remote": 0.4348094456290774
+    }
+  },
+  "80deg_1.00m": {
+    "coffee_table": {
+      "coverage": 1.0,
+      "phone": 0.3008646125322093,
+      "remote": 0.4334519180732288
+    },
+    "dining_table": {
+      "coverage": 1.0,
+      "phone": 0.46008406584404743,
+      "remote": 0.5367461851621762
+    },
+    "floor": {
+      "coverage": 1.0,
+      "phone": 0.2717080439031109,
+      "remote": 0.4086929190333271
+    },
+    "kitchen_counter": {
+      "coverage": 1.0,
+      "phone": 0.24847824501849894,
+      "remote": 0.3597005138915105
+    },
+    "sideboard": {
+      "coverage": 1.0,
+      "phone": 0.2129005724514803,
+      "remote": 0.33677464028590587
+    },
+    "furniture": {
+      "coverage": 1.0,
+      "phone": 0.30558187396155895,
+      "remote": 0.41666831435320534
+    },
+    "all": {
+      "coverage": 1.0,
+      "phone": 0.29880710794986937,
+      "remote": 0.4150732352892297
+    }
+  },
+  "85deg_0.00m": {
+    "coffee_table": {
+      "coverage": 1.0,
+      "phone": 0.38006551269208144,
+      "remote": 0.5060237578623208
+    },
+    "dining_table": {
+      "coverage": 1.0,
+      "phone": 0.41694729308783723,
+      "remote": 0.5340736759608915
+    },
+    "floor": {
+      "coverage": 1.0,
+      "phone": 0.3128894256573338,
+      "remote": 0.46677311779761427
+    },
+    "kitchen_counter": {
+      "coverage": 0.9933333333333333,
+      "phone": 0.31298257614039926,
+      "remote": 0.4174533409057018
+    },
+    "sideboard": {
+      "coverage": 1.0,
+      "phone": 0.4980638652149409,
+      "remote": 0.5024284702312686
+    },
+    "furniture": {
+      "coverage": 0.9983333333333333,
+      "phone": 0.40201481178381476,
+      "remote": 0.4899948112400457
+    },
+    "all": {
+      "coverage": 0.9986666666666667,
+      "phone": 0.38418973455851857,
+      "remote": 0.48535047255155933
+    }
+  },
+  "85deg_0.40m": {
+    "coffee_table": {
+      "coverage": 1.0,
+      "phone": 0.34669910780606433,
+      "remote": 0.4811925039487403
+    },
+    "dining_table": {
+      "coverage": 1.0,
+      "phone": 0.4133534632691376,
+      "remote": 0.5329029742215391
+    },
+    "floor": {
+      "coverage": 1.0,
+      "phone": 0.2946454927630085,
+      "remote": 0.4485679759016084
+    },
+    "kitchen_counter": {
+      "coverage": 1.0,
+      "phone": 0.2837929788028458,
+      "remote": 0.39939687464256635
+    },
+    "sideboard": {
+      "coverage": 1.0,
+      "phone": 0.44706332297470464,
+      "remote": 0.473114941475523
+    },
+    "furniture": {
+      "coverage": 1.0,
+      "phone": 0.3727272182131881,
+      "remote": 0.4716518235720921
+    },
+    "all": {
+      "coverage": 1.0,
+      "phone": 0.3571108731231522,
+      "remote": 0.46703505403799545
+    }
+  },
+  "85deg_0.75m": {
+    "coffee_table": {
+      "coverage": 1.0,
+      "phone": 0.30814321828493263,
+      "remote": 0.4512991462439382
+    },
+    "dining_table": {
+      "coverage": 1.0,
+      "phone": 0.4132963836858315,
+      "remote": 0.5322926643788346
+    },
+    "floor": {
+      "coverage": 1.0,
+      "phone": 0.2740391336931406,
+      "remote": 0.42727599781182257
+    },
+    "kitchen_counter": {
+      "coverage": 1.0,
+      "phone": 0.2564446781034809,
+      "remote": 0.37880948985874124
+    },
+    "sideboard": {
+      "coverage": 1.0,
+      "phone": 0.3368129544932087,
+      "remote": 0.416625087352784
+    },
+    "furniture": {
+      "coverage": 1.0,
+      "phone": 0.3286743086418635,
+      "remote": 0.44475659695857456
+    },
+    "all": {
+      "coverage": 1.0,
+      "phone": 0.31774727365211886,
+      "remote": 0.44126047712922417
+    }
+  },
+  "85deg_1.00m": {
+    "coffee_table": {
+      "coverage": 1.0,
+      "phone": 0.2790152735144661,
+      "remote": 0.4274658402186028
+    },
+    "dining_table": {
+      "coverage": 1.0,
+      "phone": 0.4156409058431738,
+      "remote": 0.5322238658270178
+    },
+    "floor": {
+      "coverage": 1.0,
+      "phone": 0.26163625693636683,
+      "remote": 0.41159266967619684
+    },
+    "kitchen_counter": {
+      "coverage": 1.0,
+      "phone": 0.24555136355514368,
+      "remote": 0.369994711843747
+    },
+    "sideboard": {
+      "coverage": 1.0,
+      "phone": 0.24056952457171196,
+      "remote": 0.3605577552008673
+    },
+    "furniture": {
+      "coverage": 1.0,
+      "phone": 0.2951942668711239,
+      "remote": 0.42256054327255865
+    },
+    "all": {
+      "coverage": 1.0,
+      "phone": 0.28848266488417246,
+      "remote": 0.4203669685532863
+    }
+  },
+  "90deg_0.00m": {
+    "coffee_table": {
+      "coverage": 1.0,
+      "phone": 0.34778228138253603,
+      "remote": 0.4963827134119621
+    },
+    "dining_table": {
+      "coverage": 1.0,
+      "phone": 0.37222428217989945,
+      "remote": 0.524340143146188
+    },
+    "floor": {
+      "coverage": 1.0,
+      "phone": 0.28568251443759207,
+      "remote": 0.4501780890950377
+    },
+    "kitchen_counter": {
+      "coverage": 1.0,
+      "phone": 0.3103178943692338,
+      "remote": 0.43422862968069753
+    },
+    "sideboard": {
+      "coverage": 1.0,
+      "phone": 0.47802226631882244,
+      "remote": 0.5002078586137909
+    },
+    "furniture": {
+      "coverage": 1.0,
+      "phone": 0.377086681062623,
+      "remote": 0.4887898362131597
+    },
+    "all": {
+      "coverage": 1.0,
+      "phone": 0.35880584773761676,
+      "remote": 0.4810674867895353
+    }
+  },
+  "90deg_0.40m": {
+    "coffee_table": {
+      "coverage": 1.0,
+      "phone": 0.3254967343539827,
+      "remote": 0.4755538818532089
+    },
+    "dining_table": {
+      "coverage": 1.0,
+      "phone": 0.36898154699409097,
+      "remote": 0.5225389938082199
+    },
+    "floor": {
+      "coverage": 1.0,
+      "phone": 0.2690387342407128,
+      "remote": 0.4309108863165044
+    },
+    "kitchen_counter": {
+      "coverage": 1.0,
+      "phone": 0.2843141695893439,
+      "remote": 0.41490230626563296
+    },
+    "sideboard": {
+      "coverage": 1.0,
+      "phone": 0.43900904166219995,
+      "remote": 0.47146679606538516
+    },
+    "furniture": {
+      "coverage": 1.0,
+      "phone": 0.3544503731499044,
+      "remote": 0.4711154944981117
+    },
+    "all": {
+      "coverage": 1.0,
+      "phone": 0.3373680453680661,
+      "remote": 0.4630745728617903
+    }
+  },
+  "90deg_0.75m": {
+    "coffee_table": {
+      "coverage": 1.0,
+      "phone": 0.29427466470255853,
+      "remote": 0.4474392115829469
+    },
+    "dining_table": {
+      "coverage": 1.0,
+      "phone": 0.36901663251477873,
+      "remote": 0.5216673619039528
+    },
+    "floor": {
+      "coverage": 1.0,
+      "phone": 0.25518645041208093,
+      "remote": 0.41340502718164657
+    },
+    "kitchen_counter": {
+      "coverage": 1.0,
+      "phone": 0.2560610249092834,
+      "remote": 0.392096672989934
+    },
+    "sideboard": {
+      "coverage": 1.0,
+      "phone": 0.3681276802683152,
+      "remote": 0.42629448516911267
+    },
+    "furniture": {
+      "coverage": 1.0,
+      "phone": 0.321870000598734,
+      "remote": 0.4468744329114866
+    },
+    "all": {
+      "coverage": 1.0,
+      "phone": 0.30853329056140333,
+      "remote": 0.44018055176551857
+    }
+  },
+  "90deg_1.00m": {
+    "coffee_table": {
+      "coverage": 1.0,
+      "phone": 0.2627385082488456,
+      "remote": 0.41890304452162097
+    },
+    "dining_table": {
+      "coverage": 1.0,
+      "phone": 0.3712626563865175,
+      "remote": 0.5216473214395134
+    },
+    "floor": {
+      "coverage": 1.0,
+      "phone": 0.24259840612358247,
+      "remote": 0.39766137557169795
+    },
+    "kitchen_counter": {
+      "coverage": 1.0,
+      "phone": 0.23983339292597824,
+      "remote": 0.37851029651760404
+    },
+    "sideboard": {
+      "coverage": 1.0,
+      "phone": 0.27213183367941035,
+      "remote": 0.370086669032873
+    },
+    "furniture": {
+      "coverage": 1.0,
+      "phone": 0.28649159781018785,
+      "remote": 0.42228683287790286
+    },
+    "all": {
+      "coverage": 1.0,
+      "phone": 0.27771295947286684,
+      "remote": 0.4173617414166618
+    }
+  },
+  "100deg_0.00m": {
+    "coffee_table": {
+      "coverage": 1.0,
+      "phone": 0.28610480786268044,
+      "remote": 0.456461549874851
+    },
+    "dining_table": {
+      "coverage": 1.0,
+      "phone": 0.29437974559662383,
+      "remote": 0.4858258911143159
+    },
+    "floor": {
+      "coverage": 1.0,
+      "phone": 0.23905528112548097,
+      "remote": 0.40025959054148297
+    },
+    "kitchen_counter": {
+      "coverage": 1.0,
+      "phone": 0.28446858191970914,
+      "remote": 0.4219528825694113
+    },
+    "sideboard": {
+      "coverage": 1.0,
+      "phone": 0.40431980980425003,
+      "remote": 0.4732294584281231
+    },
+    "furniture": {
+      "coverage": 1.0,
+      "phone": 0.31731823629581585,
+      "remote": 0.4593674454966753
+    },
+    "all": {
+      "coverage": 1.0,
+      "phone": 0.3016656452617489,
+      "remote": 0.4475458745056368
+    }
+  },
+  "100deg_0.40m": {
+    "coffee_table": {
+      "coverage": 1.0,
+      "phone": 0.27821407142510374,
+      "remote": 0.4433341287109696
+    },
+    "dining_table": {
+      "coverage": 1.0,
+      "phone": 0.29187998513018576,
+      "remote": 0.48238245346302744
+    },
+    "floor": {
+      "coverage": 1.0,
+      "phone": 0.22979668518059204,
+      "remote": 0.3843477577531331
+    },
+    "kitchen_counter": {
+      "coverage": 1.0,
+      "phone": 0.2521173913672477,
+      "remote": 0.3905071921897843
+    },
+    "sideboard": {
+      "coverage": 1.0,
+      "phone": 0.40007763318177997,
+      "remote": 0.4591256578885258
+    },
+    "furniture": {
+      "coverage": 1.0,
+      "phone": 0.3055722702760793,
+      "remote": 0.4438373580630768
+    },
+    "all": {
+      "coverage": 1.0,
+      "phone": 0.29041715325698186,
+      "remote": 0.431939438001088
+    }
+  },
+  "100deg_0.75m": {
+    "coffee_table": {
+      "coverage": 1.0,
+      "phone": 0.26282376560702614,
+      "remote": 0.4219657723390374
+    },
+    "dining_table": {
+      "coverage": 1.0,
+      "phone": 0.2920103369792181,
+      "remote": 0.4810215750889582
+    },
+    "floor": {
+      "coverage": 1.0,
+      "phone": 0.21802070428551573,
+      "remote": 0.3658544860355772
+    },
+    "kitchen_counter": {
+      "coverage": 1.0,
+      "phone": 0.23238748657044075,
+      "remote": 0.3696717110998379
+    },
+    "sideboard": {
+      "coverage": 1.0,
+      "phone": 0.3719916381924957,
+      "remote": 0.424894991286943
+    },
+    "furniture": {
+      "coverage": 1.0,
+      "phone": 0.28980330683729516,
+      "remote": 0.42438851245369413
+    },
+    "all": {
+      "coverage": 1.0,
+      "phone": 0.2754467863269393,
+      "remote": 0.4126817071700707
+    }
+  },
+  "100deg_1.00m": {
+    "coffee_table": {
+      "coverage": 1.0,
+      "phone": 0.24504072276529518,
+      "remote": 0.3994309574847596
+    },
+    "dining_table": {
+      "coverage": 1.0,
+      "phone": 0.293899478419366,
+      "remote": 0.4813838545262775
+    },
+    "floor": {
+      "coverage": 1.0,
+      "phone": 0.21213733168764756,
+      "remote": 0.35602341902049656
+    },
+    "kitchen_counter": {
+      "coverage": 1.0,
+      "phone": 0.21568225155610296,
+      "remote": 0.3527488544681748
+    },
+    "sideboard": {
+      "coverage": 1.0,
+      "phone": 0.32851696429108773,
+      "remote": 0.382296778035038
+    },
+    "furniture": {
+      "coverage": 1.0,
+      "phone": 0.27078485425796295,
+      "remote": 0.4039651111285625
+    },
+    "all": {
+      "coverage": 1.0,
+      "phone": 0.25905534974389993,
+      "remote": 0.39437677270694926
+    }
+  },
+  "85deg_0.00m_high_mount": {
+    "coffee_table": {
+      "coverage": 1.0,
+      "phone": 0.3674030413486398,
+      "remote": 0.5038213786084648
+    },
+    "dining_table": {
+      "coverage": 1.0,
+      "phone": 0.40297912285950976,
+      "remote": 0.5321075290919665
+    },
+    "floor": {
+      "coverage": 1.0,
+      "phone": 0.30384442794550653,
+      "remote": 0.4639446222494367
+    },
+    "kitchen_counter": {
+      "coverage": 0.96,
+      "phone": 0.30649744475265855,
+      "remote": 0.41629069171024774
+    },
+    "sideboard": {
+      "coverage": 1.0,
+      "phone": 0.4797816839041288,
+      "remote": 0.5022123184637396
+    },
+    "furniture": {
+      "coverage": 0.99,
+      "phone": 0.38916532321623415,
+      "remote": 0.4886079794686047
+    },
+    "all": {
+      "coverage": 0.992,
+      "phone": 0.37210114416208867,
+      "remote": 0.4836753080247711
+    }
+  },
+  "90deg_0.00m_high_mount": {
+    "coffee_table": {
+      "coverage": 1.0,
+      "phone": 0.3374195284624167,
+      "remote": 0.4943805939912076
+    },
+    "dining_table": {
+      "coverage": 1.0,
+      "phone": 0.35927381206413805,
+      "remote": 0.5210436034662983
+    },
+    "floor": {
+      "coverage": 1.0,
+      "phone": 0.2764572542791325,
+      "remote": 0.4451387416075329
+    },
+    "kitchen_counter": {
+      "coverage": 1.0,
+      "phone": 0.3054778540812953,
+      "remote": 0.4385070795673216
+    },
+    "sideboard": {
+      "coverage": 1.0,
+      "phone": 0.45764500916164225,
+      "remote": 0.4986029940579536
+    },
+    "furniture": {
+      "coverage": 1.0,
+      "phone": 0.3649540509423731,
+      "remote": 0.4881335677706952
+    },
+    "all": {
+      "coverage": 1.0,
+      "phone": 0.3472546916097249,
+      "remote": 0.4795346025380628
+    }
+  },
+  "100deg_0.00m_high_mount": {
+    "coffee_table": {
+      "coverage": 1.0,
+      "phone": 0.27504856025592245,
+      "remote": 0.4484554341360906
+    },
+    "dining_table": {
+      "coverage": 1.0,
+      "phone": 0.28398670176662666,
+      "remote": 0.47822272169286323
+    },
+    "floor": {
+      "coverage": 1.0,
+      "phone": 0.23536873037177433,
+      "remote": 0.3971712164595673
+    },
+    "kitchen_counter": {
+      "coverage": 1.0,
+      "phone": 0.2751191373532029,
+      "remote": 0.41714666933395284
+    },
+    "sideboard": {
+      "coverage": 1.0,
+      "phone": 0.3828293435692291,
+      "remote": 0.47008626539689563
+    },
+    "furniture": {
+      "coverage": 1.0,
+      "phone": 0.3042459357362453,
+      "remote": 0.45347777263995054
+    },
+    "all": {
+      "coverage": 1.0,
+      "phone": 0.2904704946633511,
+      "remote": 0.44221646140387383
+    }
+  }
+}

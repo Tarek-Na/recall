@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Recall • Room simulation</title>
+<style>
+*{box-sizing:border-box}body{background:#f6f5ef;color:#193934;font:16px/1.5 system-ui;margin:0}
+main{width:min(1080px,92%);margin:4vh auto}header,nav,footer{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header{justify-content:space-between;border-bottom:1px solid #cdd7ce;padding-bottom:15px}
+h1,h2,p{margin:0}h1{font: bold 38px Georgia;letter-spacing:-1px}small{font:bold 12px system-ui;letter-spacing:1.6px}
+nav{margin:24px 0}button{border:1px solid #b4c8bf;border-radius:30px;color:inherit;background:transparent;padding:10px 18px;font:600 15px system-ui;cursor:pointer}
+button[aria-pressed=true],#play{background:#10574b;color:white}button:disabled{opacity:.5;cursor:default}
+section{display:grid;grid-template-columns:1.4fr 1fr;background:white;border:1px solid #d3dcd6;border-radius:24px;overflow:hidden}
+article{padding:clamp(22px,4vw,44px)}#map{display:block;width:100%;background:#e5eee8;padding:5%}
+h2{font:32px/1.15 Georgia;margin:10px 0 30px}p{font-size:20px;margin:8px 0 24px}
+#status{border-top:1px solid #d3dcd6;padding-top:18px;color:#216454;font-weight:600}
+footer{margin-top:18px}input{flex:1;accent-color:#10574b;min-width:80px}output{font-variant-numeric:tabular-nums}
+aside{margin:18px 0;color:#52665e;font-size:14px}
+@media(max-width:730px){section{grid-template-columns:1fr}h2{font-size:25px;margin-bottom:14px}p{font-size:17px}}
+</style>
+<main>
+<header><h1>Recall</h1><small>ONE ROOM &nbsp; / &nbsp; SIMULATION</small></header>
+<nav aria-label="Example requests"></nav>
+<section>
+<svg id="map" role="img" aria-label="Floor plan with simulated rover and search area">
+<defs><pattern id="grid" width="50" height="50" patternUnits="userSpaceOnUse"><path d="M50 0H0V50" stroke="#dce5dd" fill="none"/></pattern></defs>
+<rect width="100%" height="100%" fill="#fcfcf8"/><rect width="100%" height="100%" fill="url(#grid)" stroke="#638d80" stroke-width="4"/>
+<g id="pieces"></g>
+<circle id="target" fill="#ffda90" stroke="#a66016" stroke-width="2" stroke-dasharray="4 3"/>
+<polyline id="route" stroke="#339584" stroke-width="3" stroke-dasharray="6 4" fill="none"/>
+<g id="robot"><circle r="14" fill="#0c5348" stroke="white" stroke-width="2"/><path d="M-4 -6L7 0L-4 6Z" fill="white"/></g>
+</svg>
+<article><small>REQUEST</small><h2 id="request"></h2><small>RECALL</small><p id="answer"></p>
+<div id="status" aria-live="polite"></div></article>
+</section>
+<footer><button id="play">Play trip</button><input id="seek" aria-label="Simulation time" type="range" min="0" value="0"><output id="time"></output></footer>
+<aside>Each square is 0.5 m. The green marker shows the rover and the amber circle marks the search area. Each scenario starts independently with synthetic observations.</aside>
+</main>
+<script>
+const data={"cases": [{"title": "Glasses", "question": "Where are my glasses?", "answer": "I can see your reading glasses now, on the dining table.", "route": [[0.0, 3.2, 2.4], [0.1, 3.1851776695296636, 2.3875], [0.2, 3.1651776695296636, 2.3875], [0.3, 3.1451776695296636, 2.3875], [0.4, 3.1251776695296636, 2.3875], [0.5, 3.1051776695296636, 2.3875], [0.6, 3.0851776695296635, 2.3875], [0.7, 3.0651776695296635, 2.3875], [0.8, 3.0451776695296635, 2.3875], [0.9, 3.0251776695296635, 2.3875], [1.0, 3.0051776695296635, 2.3875], [1.1, 2.9851776695296635, 2.3875], [1.2, 2.9651776695296634, 2.3875], [1.3, 2.9451776695296634, 2.3875], [1.4, 2.9251776695296634, 2.3875], [1.5, 2.9051776695296634, 2.3875], [1.6, 2.8851776695296634, 2.3875], [1.7, 2.8651776695296634, 2.3875], [1.8, 2.8451776695296633, 2.3875], [1.9, 2.8251776695296633, 2.3875], [2.0, 2.8051776695296633, 2.3875], [2.1, 2.7851776695296633, 2.3875], [2.2, 2.7651776695296633, 2.3875], [2.3, 2.7451776695296632, 2.3875], [2.4, 2.7251776695296632, 2.3875], [2.5, 2.705177669529663, 2.3875], [2.6, 2.685177669529663, 2.3875], [2.7, 2.665177669529663, 2.3875], [2.8, 2.645177669529663, 2.3875], [2.9, 2.625177669529663, 2.3875], [3.0, 2.605177669529663, 2.3875], [3.1, 2.585177669529663, 2.3875], [3.2, 2.565177669529663, 2.3875], [3.3, 2.545177669529663, 2.3875], [3.4, 2.525177669529663, 2.3875], [3.5, 2.505177669529663, 2.3875], [3.6, 2.485177669529663, 2.3875], [3.7, 2.465177669529663, 2.3875], [3.8, 2.445177669529663, 2.3875], [3.9, 2.428786796564403, 2.378786796564403], [4.0, 2.414644660940672, 2.364644660940672], [4.1, 2.400502525316941, 2.350502525316941], [4.2, 2.3863603896932104, 2.33636038969321], [4.3, 2.3722182540694794, 2.322218254069479], [4.4, 2.3580761184457484, 2.308076118445748], [4.5, 2.3439339828220174, 2.293933982822017], [4.6, 2.3297918471982864, 2.2797918471982865], [4.7, 2.3156497115745553, 2.2656497115745555], [4.8, 2.3015075759508243, 2.2515075759508245], [4.9, 2.2873654403270933, 2.2373654403270935], [5.0, 2.2732233047033623, 2.2232233047033625], [5.1, 2.2590811690796317, 2.2090811690796315], [5.2, 2.2449390334559007, 2.1949390334559005], [5.3, 2.2307968978321697, 2.1807968978321695], [5.4, 2.2166547622084387, 2.166654762208439], [5.5, 2.2025126265847077, 2.152512626584708], [5.6, 2.1883704909609767, 2.138370490960977], [5.7, 2.1742283553372457, 2.124228355337246], [5.8, 2.1600862197135147, 2.110086219713515], [5.9, 2.1459440840897837, 2.095944084089784], [6.0, 2.131801948466053, 2.081801948466053], [6.1, 2.117659812842322, 2.067659812842322], [6.2, 2.103517677218591, 2.053517677218591], [6.3, 2.08937554159486, 2.0393755415948602], [6.4, 2.070152416360246, 2.0375], [6.5, 2.050152416360246, 2.0375], [6.6, 2.030152416360246, 2.0375], [6.7, 2.010152416360246, 2.0375], [6.8, 1.990152416360246, 2.0375], [6.9, 1.970152416360246, 2.0375], [7.0, 1.950152416360246, 2.0375], [7.1, 1.930152416360246, 2.0375], [7.2, 1.910152416360246, 2.0375], [7.3, 1.890152416360246, 2.0375], [7.4, 1.8701524163602459, 2.0375], [7.5, 1.8537689398770618, 2.028768939877062], [7.6, 1.8396268042533308, 2.014626804253331], [7.7, 1.8375000000000001, 2.0125]], "centre": [1.8387561059145774, 1.3016943893963593], "radius": 0.2, "age": 1.0, "end": "Your reading glasses should be around here, on the dining table."}, {"title": "Remote", "question": "Find the TV remote", "answer": "I can see the TV remote now, on the coffee table.", "route": [[0.0, 3.2, 2.4], [0.1, 3.1851776695296636, 2.3875], [0.2, 3.1651776695296636, 2.3875], [0.3, 3.1451776695296636, 2.3875], [0.4, 3.1251776695296636, 2.3875], [0.5, 3.1051776695296636, 2.3875], [0.6, 3.0851776695296635, 2.3875], [0.7, 3.0651776695296635, 2.3875], [0.8, 3.0451776695296635, 2.3875], [0.9, 3.0251776695296635, 2.3875], [1.0, 3.0051776695296635, 2.3875], [1.1, 2.9851776695296635, 2.3875], [1.2, 2.9651776695296634, 2.3875], [1.3, 2.9451776695296634, 2.3875], [1.4, 2.9251776695296634, 2.3875], [1.5, 2.9051776695296634, 2.3875], [1.6, 2.8851776695296634, 2.3875], [1.7, 2.8651776695296634, 2.3875], [1.8, 2.8451776695296633, 2.3875], [1.9, 2.8251776695296633, 2.3875], [2.0, 2.8051776695296633, 2.3875], [2.1, 2.7851776695296633, 2.3875], [2.2, 2.7651776695296633, 2.3875], [2.3, 2.7451776695296632, 2.3875], [2.4, 2.7251776695296632, 2.3875], [2.5, 2.705177669529663, 2.3875], [2.6, 2.685177669529663, 2.3875], [2.7, 2.665177669529663, 2.3875], [2.8, 2.645177669529663, 2.3875], [2.9, 2.625177669529663, 2.3875], [3.0, 2.605177669529663, 2.3875], [3.1, 2.585177669529663, 2.3875], [3.2, 2.565177669529663, 2.3875], [3.3, 2.545177669529663, 2.3875], [3.4, 2.525177669529663, 2.3875], [3.5, 2.505177669529663, 2.3875], [3.6, 2.485177669529663, 2.3875], [3.7, 2.465177669529663, 2.3875], [3.8, 2.445177669529663, 2.3875], [3.9, 2.425177669529663, 2.3875], [4.0, 2.405177669529663, 2.3875], [4.1, 2.385177669529663, 2.3875], [4.2, 2.365177669529663, 2.3875], [4.3, 2.345177669529663, 2.3875], [4.4, 2.325177669529663, 2.3875], [4.5, 2.305177669529663, 2.3875], [4.6, 2.285177669529663, 2.3875], [4.7, 2.265177669529663, 2.3875], [4.8, 2.245177669529663, 2.3875], [4.9, 2.225177669529663, 2.3875], [5.0, 2.2051776695296628, 2.3875], [5.1, 2.1851776695296627, 2.3875], [5.2, 2.1651776695296627, 2.3875], [5.3, 2.1451776695296627, 2.3875], [5.4, 2.1251776695296627, 2.3875], [5.5, 2.1051776695296627, 2.3875], [5.6, 2.0851776695296627, 2.3875], [5.7, 2.0651776695296626, 2.3875], [5.8, 2.0451776695296626, 2.3875], [5.9, 2.0251776695296626, 2.3875], [6.0, 2.0051776695296626, 2.3875], [6.1, 1.9851776695296626, 2.3875], [6.2, 1.9651776695296626, 2.3875], [6.3, 1.9451776695296625, 2.3875], [6.4, 1.9251776695296625, 2.3875], [6.5, 1.9051776695296625, 2.3875], [6.6, 1.8851776695296625, 2.3875], [6.7, 1.8651776695296625, 2.3875], [6.8, 1.8451776695296624, 2.3875], [6.9, 1.8251776695296624, 2.3875], [7.0, 1.8051776695296624, 2.3875], [7.1, 1.7851776695296624, 2.3875], [7.2, 1.7651776695296624, 2.3875], [7.3, 1.7451776695296624, 2.3875], [7.4, 1.7251776695296623, 2.3875], [7.5, 1.7051776695296623, 2.3875], [7.6, 1.6851776695296623, 2.3875], [7.7, 1.6651776695296623, 2.3875], [7.8, 1.6451776695296623, 2.3875], [7.9, 1.6251776695296622, 2.3875], [8.0, 1.6051776695296622, 2.3875], [8.1, 1.5851776695296622, 2.3875], [8.2, 1.5651776695296622, 2.3875], [8.3, 1.5451776695296622, 2.3875], [8.4, 1.5251776695296622, 2.3875], [8.5, 1.5051776695296621, 2.3875], [8.6, 1.4851776695296621, 2.3875], [8.7, 1.465177669529662, 2.3875], [8.8, 1.445177669529662, 2.3875], [8.9, 1.425177669529662, 2.3875], [9.0, 1.405177669529662, 2.3875], [9.1, 1.385177669529662, 2.3875], [9.2, 1.365177669529662, 2.3875], [9.3, 1.345177669529662, 2.3875], [9.4, 1.325177669529662, 2.3875], [9.5, 1.305177669529662, 2.3875], [9.6, 1.285177669529662, 2.3875], [9.7, 1.265177669529662, 2.3875], [9.8, 1.245177669529662, 2.3875], [9.9, 1.225177669529662, 2.3875], [10.0, 1.2125000000000001, 2.3875]], "centre": [1.2006926687712436, 3.096958527621338], "radius": 0.2, "age": 1.0, "end": "The TV remote should be around here, on the coffee table."}, {"title": "Phone", "question": "Where is my phone?", "answer": "I don't know where to find your phone. I haven't seen it recently. I can see a phone on the kitchen counter right now, but I can't tell whose.", "route": [[0, 3.2, 2.4]], "centre": null, "radius": null, "age": null, "end": "No destination issued"}, {"title": "Keys", "question": "Where are my keys?", "answer": "I don't know where to find your door keys. I haven't seen it recently.", "route": [[0, 3.2, 2.4]], "centre": null, "radius": null, "age": null, "end": "No destination issued"}, {"title": "Stale sighting", "question": "Where are my glasses?", "answer": "I last saw your reading glasses on the dining table, about 10 minutes ago. That may be out of date, so I won't take you there.", "route": [[0, 3.2, 2.4]], "centre": null, "radius": null, "age": null, "end": "No destination issued"}], "furniture": [{"name": "coffee_table", "height_m": 0.42, "x_bounds": [0.6, 1.8], "y_bounds": [2.6, 3.6]}, {"name": "dining_table", "height_m": 0.75, "x_bounds": [1.2, 2.8], "y_bounds": [0.8, 1.8]}, {"name": "sideboard", "height_m": 0.8, "x_bounds": [0.0, 0.5], "y_bounds": [1.5, 3.0]}, {"name": "kitchen_counter", "height_m": 0.92, "x_bounds": [3.6, 5.0], "y_bounds": [0.0, 0.8]}], "name": "living_room", "width_m": 5.0, "depth_m": 4.0, "height_m": 2.8};
+const el=id=>document.getElementById(id), H=data.depth_m*100, W=data.width_m*100;
+el('map').setAttribute('viewBox',[0,0,W,H].join(' '));
+function draw(tag,attrs){
+ const shape=document.createElementNS('http://www.w3.org/2000/svg',tag);
+ for(const [k,v] of Object.entries(attrs))shape.setAttribute(k,v);
+ el('pieces').append(shape);return shape;
+}
+for(const f of data.furniture){
+ const x=f.x_bounds[0]*100,y=H-f.y_bounds[1]*100,w=f.x_bounds[1]*100-x,h=H-f.y_bounds[0]*100-y;
+ draw('rect',{x,y,width:w,height:h,rx:7,fill:'#d6e2d9',stroke:'#97afa2'});
+ const cx=x+w/2,cy=y+h/2+(f.name==='dining_table'?31:0);
+ draw('text',{x:cx,y:cy,transform:w<h?'rotate(-90 '+cx+' '+cy+')':'','text-anchor':'middle','dominant-baseline':'middle',fill:'#254e44','font-size':13}).textContent=f.name.replaceAll('_',' ');
+}
+let c, timer;
+const bar=el('seek'),play=el('play');
+function stop(){clearInterval(timer);timer=null;play.textContent='Play trip'}
+function render(){
+ const i=Number(bar.value),[t,x,y]=c.route[i],end=i===c.route.length-1;
+ const destination=end?c.centre:c.route[i+1].slice(1);
+ const angle=destination?Math.atan2(y-destination[1],destination[0]-x)*180/Math.PI:0;
+ el('robot').setAttribute('transform','translate('+x*100+' '+(H-y*100)+') rotate('+angle+')');
+ el('time').textContent=t.toFixed(1)+' / '+c.route.at(-1)[0].toFixed(1)+' s';
+ el('status').textContent=end?c.end:'Sighting age at dispatch · '+c.age.toFixed(1)+' s';
+ if(end)stop();
+}
+function select(index){
+ stop();c=data.cases[index];bar.value=0;bar.max=c.route.length-1;play.disabled=bar.disabled=c.route.length===1;
+ document.querySelectorAll('nav button').forEach((b,i)=>b.setAttribute('aria-pressed',i===index));
+ el('request').textContent=c.question;el('answer').textContent=c.answer;
+ el('route').setAttribute('points',c.route.map(([t,x,y])=>[x*100,H-y*100].join(',')).join(' '));
+ const target=el('target');target.style.display=c.centre?'':'none';
+ if(c.centre){target.setAttribute('cx',c.centre[0]*100);target.setAttribute('cy',H-c.centre[1]*100);target.setAttribute('r',c.radius*100)}
+ render();
+}
+data.cases.forEach((v,i)=>{let b=document.createElement('button');b.textContent=v.title;b.onclick=()=>select(i);document.querySelector('nav').append(b)});
+bar.oninput=()=>{stop();render()};
+play.onclick=()=>{if(timer)return stop();if(bar.value===bar.max)bar.value=0;render();play.textContent='Pause';timer=setInterval(()=>{bar.stepUp();render()},100)};
+select(0);
+</script></html>

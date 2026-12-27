@@ -1,0 +1,308 @@
+{
+  "config_version": 1,
+  "room": {
+    "name": "living_room",
+    "width_m": 5.0,
+    "depth_m": 4.0,
+    "height_m": 2.8
+  },
+  "pixel_noise_px": 2.0,
+  "surfaces": [
+    {
+      "name": "floor",
+      "height_m": 0.0,
+      "x_bounds": [
+        0.0,
+        5.0
+      ],
+      "y_bounds": [
+        0.0,
+        4.0
+      ]
+    },
+    {
+      "name": "coffee_table",
+      "height_m": 0.42,
+      "x_bounds": [
+        0.6,
+        1.8
+      ],
+      "y_bounds": [
+        2.6,
+        3.6
+      ]
+    },
+    {
+      "name": "dining_table",
+      "height_m": 0.75,
+      "x_bounds": [
+        1.2,
+        2.8
+      ],
+      "y_bounds": [
+        0.8,
+        1.8
+      ]
+    },
+    {
+      "name": "sideboard",
+      "height_m": 0.8,
+      "x_bounds": [
+        0.0,
+        0.5
+      ],
+      "y_bounds": [
+        1.5,
+        3.0
+      ]
+    },
+    {
+      "name": "kitchen_counter",
+      "height_m": 0.92,
+      "x_bounds": [
+        3.6,
+        5.0
+      ],
+      "y_bounds": [
+        0.0,
+        0.8
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "cam_sw",
+      "intrinsics": {
+        "fx": 537.0237639534591,
+        "fy": 537.0237639534591,
+        "cx": 639.5,
+        "cy": 359.5,
+        "width": 1280,
+        "height": 720,
+        "distortion": [
+          -0.12,
+          0.02,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "pose": {
+        "convention": "cam_from_world",
+        "rvec": [
+          2.0972256783933796,
+          -1.0181087236069517,
+          0.4639647730999924
+        ],
+        "tvec": [
+          0.02507674079721298,
+          2.100404730813821,
+          1.5468261453201229
+        ]
+      }
+    },
+    {
+      "name": "cam_ne",
+      "intrinsics": {
+        "fx": 537.0237639534591,
+        "fy": 537.0237639534591,
+        "cx": 639.5,
+        "cy": 359.5,
+        "width": 1280,
+        "height": 720,
+        "distortion": [
+          -0.12,
+          0.02,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "pose": {
+        "convention": "cam_from_world",
+        "rvec": [
+          1.1222792306995442,
+          2.3118089123252674,
+          -1.053519995052726
+        ],
+        "tvec": [
+          -0.025076740797213334,
+          -2.1004047308138216,
+          6.379080742853621
+        ]
+      }
+    },
+    {
+      "name": "cam_se",
+      "intrinsics": {
+        "fx": 537.0237639534591,
+        "fy": 537.0237639534591,
+        "cx": 639.5,
+        "cy": 359.5,
+        "width": 1280,
+        "height": 720,
+        "distortion": [
+          -0.12,
+          0.02,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "pose": {
+        "convention": "cam_from_world",
+        "rvec": [
+          2.09722567839338,
+          1.0181087236069517,
+          -0.4639647730999927
+        ],
+        "tvec": [
+          -3.117874772453516,
+          -0.4771154349368208,
+          4.5117865380626085
+        ]
+      }
+    },
+    {
+      "name": "cam_nw",
+      "intrinsics": {
+        "fx": 537.0237639534591,
+        "fy": 537.0237639534591,
+        "cx": 639.5,
+        "cy": 359.5,
+        "width": 1280,
+        "height": 720,
+        "distortion": [
+          -0.12,
+          0.02,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "pose": {
+        "convention": "cam_from_world",
+        "rvec": [
+          1.1222792306995448,
+          -2.311808912325268,
+          1.0535199950527259
+        ],
+        "tvec": [
+          3.1178747724535176,
+          0.4771154349368198,
+          3.4141203501111357
+        ]
+      }
+    }
+  ],
+  "marker_layout": {
+    "marker_size_m": 0.15,
+    "origin_marker_id": 0,
+    "placements": {
+      "0": {
+        "centre_xy": [
+          0.5,
+          0.5
+        ],
+        "height_m": 0.0,
+        "yaw_deg": 0.0
+      },
+      "1": {
+        "centre_xy": [
+          2.5,
+          0.6
+        ],
+        "height_m": 0.0,
+        "yaw_deg": 12.0
+      },
+      "2": {
+        "centre_xy": [
+          4.4,
+          0.7
+        ],
+        "height_m": 0.0,
+        "yaw_deg": 0.0
+      },
+      "3": {
+        "centre_xy": [
+          0.6,
+          3.4
+        ],
+        "height_m": 0.0,
+        "yaw_deg": -20.0
+      },
+      "4": {
+        "centre_xy": [
+          2.6,
+          3.3
+        ],
+        "height_m": 0.0,
+        "yaw_deg": 0.0
+      },
+      "5": {
+        "centre_xy": [
+          4.3,
+          3.5
+        ],
+        "height_m": 0.0,
+        "yaw_deg": 35.0
+      }
+    }
+  },
+  "items": [
+    {
+      "item_id": "glasses_reading",
+      "label": "glasses",
+      "display_name": "your reading glasses",
+      "unique_in_home": false
+    },
+    {
+      "item_id": "keys_front_door",
+      "label": "keys",
+      "display_name": "your door keys",
+      "unique_in_home": false
+    },
+    {
+      "item_id": "remote_tv",
+      "label": "remote",
+      "display_name": "the TV remote",
+      "unique_in_home": true
+    },
+    {
+      "item_id": "phone_mobile",
+      "label": "phone",
+      "display_name": "your phone",
+      "unique_in_home": false
+    }
+  ],
+  "detector": {
+    "model": "models/owlv2-base-patch16-ensemble",
+    "device": "cuda",
+    "precision": "float16",
+    "false_alarms_per_image": 0.05,
+    "prompts": null,
+    "score_threshold": 0.08,
+    "nms_iou": 0.5,
+    "local_files_only": true,
+    "verify_on_load": true
+  },
+  "runtime": {
+    "streams": {
+      "cam_sw": "rtsp://192.168.1.21:554/stream1",
+      "cam_ne": "rtsp://192.168.1.22:554/stream1",
+      "cam_se": "rtsp://192.168.1.23:554/stream1",
+      "cam_nw": "rtsp://192.168.1.24:554/stream1"
+    },
+    "sweep_interval_s": 2.0,
+    "database": "data/items.sqlite",
+    "max_frame_age_s": 1.5,
+    "max_inter_camera_skew_s": null,
+    "drift_check_interval_s": 300.0,
+    "drift_budget_px": 3.0,
+    "permanent_marker_ids": [
+      0,
+      4
+    ],
+    "aruco_dictionary": "DICT_4X4_50"
+  }
+}

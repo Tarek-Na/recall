@@ -1,0 +1,153 @@
+# Recall
+
+Recall helps someone find a misplaced object in one room. Cameras estimate where an object was last seen. The assistant describes the evidence and can give the simulated rover a search area. It can also decline to send the rover.
+
+## Try it
+
+Open [Recall.html](Recall.html) directly in a browser. Select a request, then press **Play trip** or scrub the timeline. The page contains five recorded simulations. It needs no server, network or camera.
+
+### Fresh checkout
+
+Use Python 3.13 and run these commands from the repository root in PowerShell.
+The simulator, SQLite storage and quick checks run locally with synthetic inputs.
+
+```powershell
+py -3.13 -m venv .venv
+$py = ".\.venv\Scripts\python.exe"
+& $py -m pip install -e ".\Project-Alzheimer[test]" Pillow
+& $py verify_recall.py --quick
+& $py recall_demo.py --interactive
+```
+
+On Linux or macOS, use `python3.13 -m venv .venv` and `.venv/bin/python`
+with the same arguments. Run `python verify_recall.py` in the activated
+environment for the full suite. The three projects share this environment,
+but their tests run in separate processes to isolate the `experiments` modules.
+
+### Local demos
+
+For the optional model and speech commands, follow the setup below.
+
+```powershell
+$py = ".\.venv\Scripts\python.exe"
+& $py recall_demo.py
+& $py recall_demo.py --interactive
+& $py recall_demo.py --interactive --semantic
+& $py speech_demo.py
+```
+
+Try “Where are my glasses?”, “Find the remote”, “Where is my phone?” and “Where are my keys?”. Type `/observe` to take ten fresh simulated sweeps, `/wait` to advance ten minutes without cameras or a blank line to exit. The simulation clock also advances when the rover drives. The demo uses a disposable database, with separate writer and read-only connections. Nothing opens a real camera or robot.
+
+The glasses have a synthetic appearance vector. The remote is declared unique. The phone has no owner evidence. The keys are absent. A simulated person blocking the route is tested in [test_recall_demo.py](test_recall_demo.py). The replay uses the simulator output, including actual trajectory samples, projected into a plan view. Regenerate it with `& $py export_replay.py` after changing the example room or simulator.
+
+## Speech
+
+[speech_demo.py](speech_demo.py) uses Windows speech synthesis for the example requests, Faster Whisper base for transcription, and MiniLM for the indirect remote request. It checks silence, confirmation, everyday conversation and cancellation. The assistant reply and rover arrival line are rendered to separate WAVs. Use `--tts piper` for the local Piper Lessac voice and `--output folder-name` to keep the WAVs in a new directory. The demo takes synthetic audio from files.
+
+The optional interactive command below records only when prompted and reads the replies aloud on Windows. Each turn lasts four seconds. No wake word or always-on capture is implemented. Only use this mode if a microphone is present.
+
+```powershell
+& $py recall_demo.py --mic --speak --semantic
+& $py recall_demo.py --semantic --speak --tts piper --wav Recall-voice-lines/01-user.wav Recall-voice-lines/02-user.wav
+```
+
+To replay a stop command during the remote trip, pass the recorded command
+with its simulated playback time. The rover stops at its current position
+and suppresses the arrival line.
+
+```powershell
+& $py recall_demo.py --semantic --wav Recall-voice-lines/01-user.wav Recall-voice-lines/02-user.wav --interrupt-wav Recall-voice-lines/06-stop.wav --interrupt-at 2
+```
+
+In a Windows terminal with `--mic`, press Enter during a trip to pause and
+record a four-second stop command. Say “stop” or “cancel the trip” to end that
+trip. Other speech resumes the simulation. Recorded playback exercises the
+same command recognition and rover cancellation without a microphone.
+
+In the voice session, a single item request prompts for confirmation. “Yes” or “yes please” authorizes one lookup of current evidence within 30 seconds. “No”, “stop”, “cancel”, silence or expiry discards the pending choice. Typing an unambiguous direct question in text mode can immediately start a simulated trip.
+
+For the separate assistant CLI, use a database produced by the perception server. It opens the database read-only and prints any proposed destination. It never starts a physical mission.
+
+```powershell
+$env:PYTHONPATH = ".\Project-Alzheimer;.\Project-Alzheimer-assistant"
+& $py -m assistant --db .\Project-Alzheimer\data\items.sqlite --wav request.wav yes.wav
+```
+
+### Optional models and speech setup
+
+For `--semantic` and the speech demos, install PyTorch and Transformers in the
+main environment and fetch the local MiniLM files. The first setup needs a
+network connection. Inference uses the local files.
+
+```powershell
+& $py -m pip install torch transformers
+& $py -c "from huggingface_hub import snapshot_download; snapshot_download('sentence-transformers/all-MiniLM-L6-v2', local_dir='Project-Alzheimer-assistant/models/all-MiniLM-L6-v2', allow_patterns=['*.json','vocab.txt','model.safetensors'])"
+py -3.13 -m venv .venv-speech
+$speech = ".\.venv-speech\Scripts\python.exe"
+& $speech -m pip install -r speech-requirements.txt
+& $speech -c "from huggingface_hub import snapshot_download; snapshot_download('Systran/faster-whisper-base')"
+& $py speech_demo.py --output Recall-voice-lines
+```
+
+The last command uses Windows speech synthesis to generate the example WAVs.
+Use a new output folder. To generate the stop command for the interruption
+example, run this after creating the folder.
+
+```powershell
+& $py -c "from recall_demo import speak; speak('Stop.', 'Recall-voice-lines/06-stop.wav')"
+```
+
+The recognizer uses a cached Faster Whisper base model or a local CTranslate2
+directory passed with `--whisper`. Use `--speech-python` to select a different
+speech interpreter. For Piper, download the voice once.
+
+```powershell
+& $speech -c "from huggingface_hub import snapshot_download; snapshot_download('csukuangfj/vits-piper-en_US-lessac-medium', local_dir='Project-Alzheimer-assistant/models/vits-piper-en_US-lessac-medium')"
+```
+
+Piper playback uses sherpa-onnx 1.13.8 and the local Lessac Medium model in
+`Project-Alzheimer-assistant/models/vits-piper-en_US-lessac-medium`. The folder
+contains the ONNX model, tokens, and eSpeak pronunciation data. The pins in
+speech-requirements.txt preserve compatibility with that voice.
+
+## Coordinate storage
+
+Keep SQLite on the desktop with perception. It is included in Python and the
+assistant reads it through a read-only connection. The assistant resolves an
+utterance to a registered item ID. The model sees the utterance and returns a
+category. Program code checks registered names and aliases and performs the
+parameterized lookup. The rover receives the resulting search area and sighting
+time.
+
+The indexed history records meaningful changes and preserves their age,
+confidence and surface. SQLite commits the confirmation and the position update
+together, so a reader sees them in the same snapshot. A simple coordinate file
+would require custom locking and history handling. A database server would add
+a service to run for a single local writer.
+
+Run `& $py measure_item_store.py` to reproduce the local measurement. With
+20 synthetic items and 10,000 position events, the closed database used
+1,085,440 bytes. Across 1,000 local reads, median lookup was 0.232 ms and p95
+was 0.483 ms. These figures are for the development PC.
+
+## Verification
+
+```powershell
+& $py verify_recall.py --quick
+& $py verify_recall.py --speech
+```
+
+The second command runs each project in a fresh process and then runs the synthetic Windows speech demo. Heavy model tests require local weights. Separate processes avoid collisions between the projects' same-named experiments packages.
+
+## Engineering notes
+
+- [Household detector comparison](Project-Alzheimer/results/HOUSEHOLD_ITEMS.md) and [reproducible GPU notebook](Project-Alzheimer/experiments/colab/Recall_household_items.ipynb) cover the current prototype shortlist. OWLv2 Base is the preferred general detector. The benchmark measures 2D detection on public photos.
+- [Four upper-corner cameras](Project-Alzheimer/results/CORNER_CAMERA_AIM.md) evaluates lens width and aim in the simulated room. Start with a 90° horizontal field of view and aim at the floor center. Real camera calibration and two-view object association remain open.
+- [Supplier quote request](Recall_Supplier_Quote_Request.pdf) lists the parts to source. The [planning budget](Recall_Hardware_Budget_Advanced_8GB.pdf) includes the MentorPi M1 Advanced with an 8 GB Pi 5 and assumes an existing RTX 4080 desktop. The quote sheet is the purchasing list.
+- [Detector setup](Project-Alzheimer/README.md#setup) covers the optional real detector. Place the [OWLv2 checkpoint](https://huggingface.co/google/owlv2-base-patch16-ensemble) in `Project-Alzheimer/models/owlv2-base-patch16-ensemble` before using a local model configuration.
+- [Perception specification](Project-Alzheimer/PERCEPTION_SPEC.md) and [architecture](Project-Alzheimer/ARCHITECTURE.md) define the evidence, geometry and storage rules. The two new optional runtime flags for local appearance references and anonymous people are documented in [CPU detector pilots](Project-Alzheimer/results/PILOTS.md).
+- The [Colab notebook](Project-Alzheimer/experiments/colab/Recall_keys.ipynb) reproduces the [Tesla T4 key detection pilot](Project-Alzheimer/results/KEYS_GPU.md). Only public data enters Colab.
+- [Assistant](Project-Alzheimer-assistant/README.md) turns an item request into an answer and an optional search area. It carries both the age and the original UTC sighting timestamp so the rover can check for delayed messages.
+- [Rover](Project-Alzheimer-rover/README.md) plans a free stand-off pose, rejects stale or invalid destinations and simulates motion. Its map alignment utility converts a planned pose using matched landmarks. The map and the person's position are synthetic.
+- [Speech measurements](Project-Alzheimer-assistant/results/WHISPER.md) include the earlier Colab trials. The new local benchmark uses two synthetic voices. These are software checks with no evidence about actual users.
+- No real camera, microphone, motor or SLAM map was tested. The open issues include reliable small-object detection, personal identity across viewpoints, real voice and echo handling, localization, continuous replanning, live voice interruption during motion, ROS 2 integration and physical safety testing.

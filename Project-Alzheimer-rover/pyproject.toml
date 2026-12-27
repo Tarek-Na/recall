@@ -1,0 +1,10 @@
+[project]
+name = "rover"
+version = "0.1.0"
+description = "Simulated rover: drives near a search area from the assistant and says 'around here'"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = [".", "tests"]

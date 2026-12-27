@@ -1,0 +1,131 @@
+{
+  "four_wide": {
+    "coffee_table": {
+      "any_detection": 0.0738,
+      "usable_pair": 0.0167,
+      "median_second_view_pixels": 12.443696658106365,
+      "geometric_pair": 1.0
+    },
+    "dining_table": {
+      "any_detection": 0.07,
+      "usable_pair": 0.0147,
+      "median_second_view_pixels": 13.017210263036358,
+      "geometric_pair": 1.0
+    },
+    "floor": {
+      "any_detection": 0.0631,
+      "usable_pair": 0.0139,
+      "median_second_view_pixels": 12.099942772985344,
+      "geometric_pair": 1.0
+    },
+    "kitchen_counter": {
+      "any_detection": 0.0772,
+      "usable_pair": 0.0137,
+      "median_second_view_pixels": 13.202551716024587,
+      "geometric_pair": 1.0
+    },
+    "sideboard": {
+      "any_detection": 0.0904,
+      "usable_pair": 0.0216,
+      "median_second_view_pixels": 18.910253434232935,
+      "geometric_pair": 1.0
+    },
+    "all": {
+      "any_detection": 0.0749,
+      "usable_pair": 0.01612,
+      "median_second_view_pixels": 13.128118953502007,
+      "geometric_pair": 1.0
+    },
+    "dim_40mm_tag_in_priority_zone": {
+      "points": 50,
+      "seen": 0,
+      "two_or_more": 0
+    }
+  },
+  "three_wide_one_detail": {
+    "coffee_table": {
+      "any_detection": 0.0503,
+      "usable_pair": 0.0137,
+      "median_second_view_pixels": 11.101804431332777,
+      "geometric_pair": 1.0
+    },
+    "dining_table": {
+      "any_detection": 0.2438,
+      "usable_pair": 0.0239,
+      "median_second_view_pixels": 14.733028950763405,
+      "geometric_pair": 1.0
+    },
+    "floor": {
+      "any_detection": 0.0842,
+      "usable_pair": 0.0141,
+      "median_second_view_pixels": 10.904686452664919,
+      "geometric_pair": 1.0
+    },
+    "kitchen_counter": {
+      "any_detection": 0.0682,
+      "usable_pair": 0.0126,
+      "median_second_view_pixels": 13.202551716024587,
+      "geometric_pair": 1.0
+    },
+    "sideboard": {
+      "any_detection": 0.0624,
+      "usable_pair": 0.0113,
+      "median_second_view_pixels": 9.43844206369203,
+      "geometric_pair": 1.0
+    },
+    "all": {
+      "any_detection": 0.10178,
+      "usable_pair": 0.01512,
+      "median_second_view_pixels": 11.332380592052388,
+      "geometric_pair": 1.0
+    },
+    "dim_40mm_tag_in_priority_zone": {
+      "points": 50,
+      "seen": 33,
+      "two_or_more": 0
+    }
+  },
+  "two_wide_two_detail": {
+    "coffee_table": {
+      "any_detection": 0.0492,
+      "usable_pair": 0.0145,
+      "median_second_view_pixels": 11.216170663725995,
+      "geometric_pair": 1.0
+    },
+    "dining_table": {
+      "any_detection": 0.3337,
+      "usable_pair": 0.1244,
+      "median_second_view_pixels": 60.42569302507118,
+      "geometric_pair": 1.0
+    },
+    "floor": {
+      "any_detection": 0.0937,
+      "usable_pair": 0.0128,
+      "median_second_view_pixels": 11.359904379830496,
+      "geometric_pair": 0.96
+    },
+    "kitchen_counter": {
+      "any_detection": 0.0374,
+      "usable_pair": 0.0111,
+      "median_second_view_pixels": 11.947363992675392,
+      "geometric_pair": 1.0
+    },
+    "sideboard": {
+      "any_detection": 0.0524,
+      "usable_pair": 0.0105,
+      "median_second_view_pixels": 9.28791709236492,
+      "geometric_pair": 1.0
+    },
+    "all": {
+      "any_detection": 0.11328,
+      "usable_pair": 0.03466,
+      "median_second_view_pixels": 11.416145436063143,
+      "geometric_pair": 0.992
+    },
+    "dim_40mm_tag_in_priority_zone": {
+      "points": 50,
+      "seen": 40,
+      "two_or_more": 29
+    }
+  }
+}

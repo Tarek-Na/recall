@@ -1,0 +1,136 @@
+{
+  "counts": {
+    "right": 14,
+    "missed": 1,
+    "correct_abstention": 15
+  },
+  "errors": [
+    [
+      "What did I do with the little thing for the front door lock?",
+      "keys",
+      null
+    ]
+  ],
+  "cases": [
+    {
+      "phrase": "Where did I put the things I read with?",
+      "expected": "glasses"
+    },
+    {
+      "phrase": "Where are my spectacles? I have something to read.",
+      "expected": "glasses"
+    },
+    {
+      "phrase": "I need my eyewear. Can you find it?",
+      "expected": "glasses"
+    },
+    {
+      "phrase": "Where's the thing that unlocks the back door?",
+      "expected": "keys"
+    },
+    {
+      "phrase": "Could you help me find the car key?",
+      "expected": "keys"
+    },
+    {
+      "phrase": "What did I do with the little thing for the front door lock?",
+      "expected": "keys"
+    },
+    {
+      "phrase": "I need to call my sister. Where did I put it?",
+      "expected": "phone"
+    },
+    {
+      "phrase": "Where did I leave my mobile?",
+      "expected": "phone"
+    },
+    {
+      "phrase": "Could you locate my smartphone?",
+      "expected": "phone"
+    },
+    {
+      "phrase": "Have you seen the zapper anywhere?",
+      "expected": "remote"
+    },
+    {
+      "phrase": "Where did I put the clicker for the TV?",
+      "expected": "remote"
+    },
+    {
+      "phrase": "I misplaced the remote control again.",
+      "expected": "remote"
+    },
+    {
+      "phrase": "Where's my little bill fold?",
+      "expected": "wallet"
+    },
+    {
+      "phrase": "Have you seen my purse today?",
+      "expected": "wallet"
+    },
+    {
+      "phrase": "I misplaced my wallet after lunch.",
+      "expected": "wallet"
+    },
+    {
+      "phrase": "The phone is ringing in the kitchen.",
+      "expected": null
+    },
+    {
+      "phrase": "My keys are on the hook.",
+      "expected": null
+    },
+    {
+      "phrase": "Please change the channel.",
+      "expected": null
+    },
+    {
+      "phrase": "My sister will ring in ten minutes.",
+      "expected": null
+    },
+    {
+      "phrase": "Have you seen my walking stick?",
+      "expected": null
+    },
+    {
+      "phrase": "Where did I leave my umbrella?",
+      "expected": null
+    },
+    {
+      "phrase": "I found my glasses in the drawer.",
+      "expected": null
+    },
+    {
+      "phrase": "How long have I had this remote?",
+      "expected": null
+    },
+    {
+      "phrase": "I already have the thing for the lock.",
+      "expected": null
+    },
+    {
+      "phrase": "My phone is charging now.",
+      "expected": null
+    },
+    {
+      "phrase": "Don't look for my wallet.",
+      "expected": null
+    },
+    {
+      "phrase": "I know where I left the glasses.",
+      "expected": null
+    },
+    {
+      "phrase": "The back door is unlocked.",
+      "expected": null
+    },
+    {
+      "phrase": "Yesterday I was looking for my purse.",
+      "expected": null
+    },
+    {
+      "phrase": "I need help finding my reading lamp.",
+      "expected": null
+    }
+  ]
+}

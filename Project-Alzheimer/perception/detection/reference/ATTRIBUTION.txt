@@ -1,0 +1,10 @@
+grace_hopper.jpg
+
+Commodore Grace M. Hopper, USN. Official U.S. Navy photograph by James S. Davis,
+20 January 1984 (released as DN-SC-84-05971). As a work of the U.S. federal
+government it is in the public domain in the United States.
+https://commons.wikimedia.org/wiki/File:Commodore_Grace_M._Hopper,_USN_(covered).jpg
+
+This copy is the 512x600 crop distributed with matplotlib's sample data. It is
+the reference image OpenVocabularyDetector checks itself against when it loads:
+see REFERENCE_EXPECTATIONS in perception/detection/huggingface.py.

@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Recall • Room simulation</title>
+<style>
+*{box-sizing:border-box}body{background:#f6f5ef;color:#193934;font:16px/1.5 system-ui;margin:0}
+main{width:min(1080px,92%);margin:4vh auto}header,nav,footer{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header{justify-content:space-between;border-bottom:1px solid #cdd7ce;padding-bottom:15px}
+h1,h2,p{margin:0}h1{font: bold 38px Georgia;letter-spacing:-1px}small{font:bold 12px system-ui;letter-spacing:1.6px}
+nav{margin:24px 0}button{border:1px solid #b4c8bf;border-radius:30px;color:inherit;background:transparent;padding:10px 18px;font:600 15px system-ui;cursor:pointer}
+button[aria-pressed=true],#play{background:#10574b;color:white}button:disabled{opacity:.5;cursor:default}
+section{display:grid;grid-template-columns:1.4fr 1fr;background:white;border:1px solid #d3dcd6;border-radius:24px;overflow:hidden}
+article{padding:clamp(22px,4vw,44px)}#map{display:block;width:100%;background:#e5eee8;padding:5%}
+h2{font:32px/1.15 Georgia;margin:10px 0 30px}p{font-size:20px;margin:8px 0 24px}
+#status{border-top:1px solid #d3dcd6;padding-top:18px;color:#216454;font-weight:600}
+footer{margin-top:18px}input{flex:1;accent-color:#10574b;min-width:80px}output{font-variant-numeric:tabular-nums}
+aside{margin:18px 0;color:#52665e;font-size:14px}
+@media(max-width:730px){section{grid-template-columns:1fr}h2{font-size:25px;margin-bottom:14px}p{font-size:17px}}
+</style>
+<main>
+<header><h1>Recall</h1><small>ONE ROOM &nbsp; / &nbsp; SIMULATION</small></header>
+<nav aria-label="Example requests"></nav>
+<section>
+<svg id="map" role="img" aria-label="Floor plan with simulated rover and search area">
+<defs><pattern id="grid" width="50" height="50" patternUnits="userSpaceOnUse"><path d="M50 0H0V50" stroke="#dce5dd" fill="none"/></pattern></defs>
+<rect width="100%" height="100%" fill="#fcfcf8"/><rect width="100%" height="100%" fill="url(#grid)" stroke="#638d80" stroke-width="4"/>
+<g id="pieces"></g>
+<circle id="target" fill="#ffda90" stroke="#a66016" stroke-width="2" stroke-dasharray="4 3"/>
+<polyline id="route" stroke="#339584" stroke-width="3" stroke-dasharray="6 4" fill="none"/>
+<g id="robot"><circle r="14" fill="#0c5348" stroke="white" stroke-width="2"/><path d="M-4 -6L7 0L-4 6Z" fill="white"/></g>
+</svg>
+<article><small>REQUEST</small><h2 id="request"></h2><small>RECALL</small><p id="answer"></p>
+<div id="status" aria-live="polite"></div></article>
+</section>
+<footer><button id="play">Play trip</button><input id="seek" aria-label="Simulation time" type="range" min="0" value="0"><output id="time"></output></footer>
+<aside>Each square is 0.5 m. The green marker shows the rover and the amber circle marks the search area. Each scenario starts independently with synthetic observations.</aside>
+</main>
+<script>
+const data=/*DATA*/null;
+const el=id=>document.getElementById(id), H=data.depth_m*100, W=data.width_m*100;
+el('map').setAttribute('viewBox',[0,0,W,H].join(' '));
+function draw(tag,attrs){
+ const shape=document.createElementNS('http://www.w3.org/2000/svg',tag);
+ for(const [k,v] of Object.entries(attrs))shape.setAttribute(k,v);
+ el('pieces').append(shape);return shape;
+}
+for(const f of data.furniture){
+ const x=f.x_bounds[0]*100,y=H-f.y_bounds[1]*100,w=f.x_bounds[1]*100-x,h=H-f.y_bounds[0]*100-y;
+ draw('rect',{x,y,width:w,height:h,rx:7,fill:'#d6e2d9',stroke:'#97afa2'});
+ const cx=x+w/2,cy=y+h/2+(f.name==='dining_table'?31:0);
+ draw('text',{x:cx,y:cy,transform:w<h?'rotate(-90 '+cx+' '+cy+')':'','text-anchor':'middle','dominant-baseline':'middle',fill:'#254e44','font-size':13}).textContent=f.name.replaceAll('_',' ');
+}
+let c, timer;
+const bar=el('seek'),play=el('play');
+function stop(){clearInterval(timer);timer=null;play.textContent='Play trip'}
+function render(){
+ const i=Number(bar.value),[t,x,y]=c.route[i],end=i===c.route.length-1;
+ const destination=end?c.centre:c.route[i+1].slice(1);
+ const angle=destination?Math.atan2(y-destination[1],destination[0]-x)*180/Math.PI:0;
+ el('robot').setAttribute('transform','translate('+x*100+' '+(H-y*100)+') rotate('+angle+')');
+ el('time').textContent=t.toFixed(1)+' / '+c.route.at(-1)[0].toFixed(1)+' s';
+ el('status').textContent=end?c.end:'Sighting age at dispatch · '+c.age.toFixed(1)+' s';
+ if(end)stop();
+}
+function select(index){
+ stop();c=data.cases[index];bar.value=0;bar.max=c.route.length-1;play.disabled=bar.disabled=c.route.length===1;
+ document.querySelectorAll('nav button').forEach((b,i)=>b.setAttribute('aria-pressed',i===index));
+ el('request').textContent=c.question;el('answer').textContent=c.answer;
+ el('route').setAttribute('points',c.route.map(([t,x,y])=>[x*100,H-y*100].join(',')).join(' '));
+ const target=el('target');target.style.display=c.centre?'':'none';
+ if(c.centre){target.setAttribute('cx',c.centre[0]*100);target.setAttribute('cy',H-c.centre[1]*100);target.setAttribute('r',c.radius*100)}
+ render();
+}
+data.cases.forEach((v,i)=>{let b=document.createElement('button');b.textContent=v.title;b.onclick=()=>select(i);document.querySelector('nav').append(b)});
+bar.oninput=()=>{stop();render()};
+play.onclick=()=>{if(timer)return stop();if(bar.value===bar.max)bar.value=0;render();play.textContent='Pause';timer=setInterval(()=>{bar.stepUp();render()},100)};
+select(0);
+</script></html>

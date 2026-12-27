@@ -1,0 +1,1011 @@
+{
+  "totals": {
+    "correct_suggestion": 56,
+    "missed_request": 14,
+    "correct_abstention": 28,
+    "wrong_suggestion": 2
+  },
+  "median_transcription_s": 1.6883953500000644,
+  "records": [
+    {
+      "phrase": "where are my glasses",
+      "expected": "glasses",
+      "voice": "Microsoft David Desktop",
+      "kind": "direct",
+      "heard": "Where are my glasses?",
+      "seconds": 2.053652000000511,
+      "candidate": "glasses",
+      "outcome": "correct_suggestion"
+    },
+    {
+      "phrase": "I can't find my glasses anywhere",
+      "expected": "glasses",
+      "voice": "Microsoft Zira Desktop",
+      "kind": "direct",
+      "heard": "I can't find my glasses anywhere.",
+      "seconds": 1.9535443999993731,
+      "candidate": "glasses",
+      "outcome": "correct_suggestion"
+    },
+    {
+      "phrase": "have you seen my specs",
+      "expected": "glasses",
+      "voice": "Microsoft David Desktop",
+      "kind": "direct",
+      "heard": "Have you seen my specs?",
+      "seconds": 1.7152229999992414,
+      "candidate": "glasses",
+      "outcome": "correct_suggestion"
+    },
+    {
+      "phrase": "where did I put my reading glasses",
+      "expected": "glasses",
+      "voice": "Microsoft Zira Desktop",
+      "kind": "direct",
+      "heard": "Where did I put my reading glasses?",
+      "seconds": 1.6447574999983772,
+      "candidate": "glasses",
+      "outcome": "correct_suggestion"
+    },
+    {
+      "phrase": "I lost my spectacles again",
+      "expected": "glasses",
+      "voice": "Microsoft David Desktop",
+      "kind": "direct",
+      "heard": "I lost my spectacles again.",
+      "seconds": 1.6150216000005457,
+      "candidate": "glasses",
+      "outcome": "correct_suggestion"
+    },
+    {
+      "phrase": "help me find my eyeglasses please",
+      "expected": "glasses",
+      "voice": "Microsoft Zira Desktop",
+      "kind": "direct",
+      "heard": "Help me find my eyeglasses please.",
+      "seconds": 1.7158120999993116,
+      "candidate": "glasses",
+      "outcome": "correct_suggestion"
+    },
+    {
+      "phrase": "I can't read the newspaper, where are my reading things",
+      "expected": "glasses",
+      "voice": "Microsoft David Desktop",
+      "kind": "indirect",
+      "heard": "I can't read the newspaper, where are my reading things?",
+      "seconds": 1.6391007000001991,
+      "candidate": null,
+      "outcome": "missed_request"
+    },
+    {
+      "phrase": "everything looks blurry, I need the things for my eyes",
+      "expected": "glasses",
+      "voice": "Microsoft Zira Desktop",
+      "kind": "indirect",
+      "heard": "Everything looks blurry. I need the things for my eyes.",
+      "seconds": 1.7661373000009917,
+      "candidate": null,
+      "outcome": "missed_request"
+    },
+    {
+      "phrase": "I want to read my book but I can't see the words",
+      "expected": "glasses",
+      "voice": "Microsoft David Desktop",
+      "kind": "indirect",
+      "heard": "I want to read my book but I can't see the words.",
+      "seconds": 1.917000299999927,
+      "candidate": "glasses",
+      "outcome": "correct_suggestion"
+    },
+    {
+      "phrase": "where are the things I wear on my nose",
+      "expected": "glasses",
+      "voice": "Microsoft Zira Desktop",
+      "kind": "indirect",
+      "heard": "Where are the things I wear on my nose?",
+      "seconds": 1.721369799999593,
+      "candidate": "glasses",
+      "outcome": "correct_suggestion"
+    },
+    {
+      "phrase": "I need my lenses with the frames",
+      "expected": "glasses",
+      "voice": "Microsoft David Desktop",
+      "kind": "indirect",
+      "heard": "I need my lenses with the frames.",
+      "seconds": 1.935275099998762,
+      "candidate": "glasses",
+      "outcome": "correct_suggestion"
+    },
+    {
+      "phrase": "the letters are too small, where is my eyewear",
+      "expected": "glasses",
+      "voice": "Microsoft Zira Desktop",
+      "kind": "indirect",
+      "heard": "The letters are too small. Where is my eye where?",
+      "seconds": 1.7370171999991726,
+      "candidate": "glasses",
+      "outcome": "correct_suggestion"
+    },
+    {
+      "phrase": "where are my glossies",
+      "expected": "glasses",
+      "voice": "Microsoft David Desktop",
+      "kind": "misheard",
+      "heard": "Where are my glosses?",
+      "seconds": 1.7122747000012168,
+      "candidate": null,
+      "outcome": "missed_request"
+    },
+    {
+      "phrase": "I can't find my classes",
+      "expected": "glasses",
+      "voice": "Microsoft Zira Desktop",
+      "kind": "misheard",
+      "heard": "I can't find my classes.",
+      "seconds": 1.815938299998379,
+      "candidate": null,
+      "outcome": "missed_request"
+    },
+    {
+      "phrase": "where are my glases",
+      "expected": "glasses",
+      "voice": "Microsoft David Desktop",
+      "kind": "misheard",
+      "heard": "Where are my glasses?",
+      "seconds": 2.2367983000003733,
+      "candidate": "glasses",
+      "outcome": "correct_suggestion"
+    },
+    {
+      "phrase": "where did I leave my specks",
+      "expected": "glasses",
+      "voice": "Microsoft Zira Desktop",
+      "kind": "misheard",
+      "heard": "Where did I leave my specs?",
+      "seconds": 1.6565685000005033,
+      "candidate": "glasses",
+      "outcome": "correct_suggestion"
+    },
+    {
+      "phrase": "where are my keys",
+      "expected": "keys",
+      "voice": "Microsoft David Desktop",
+      "kind": "direct",
+      "heard": "Where are my keys?",
+      "seconds": 1.9783141000007163,
+      "candidate": "keys",
+      "outcome": "correct_suggestion"
+    },
+    {
+      "phrase": "I can't find the house keys",
+      "expected": "keys",
+      "voice": "Microsoft Zira Desktop",
+      "kind": "direct",
+      "heard": "I can't find the house keys.",
+      "seconds": 1.6738600999997288,
+      "candidate": "keys",
+      "outcome": "correct_suggestion"
+    },
+    {
+      "phrase": "have you seen my keyring",
+      "expected": "keys",
+      "voice": "Microsoft David Desktop",
+      "kind": "direct",
+      "heard": "Have you seen my curing?",
+      "seconds": 1.5746835000009014,
+      "candidate": null,
+      "outcome": "missed_request"
+    },
+    {
+      "phrase": "where did I put my door keys",
+      "expected": "keys",
+      "voice": "Microsoft Zira Desktop",
+      "kind": "direct",
+      "heard": "Where did I put my door keys?",
+      "seconds": 1.6438435000000027,
+      "candidate": "keys",
+      "outcome": "correct_suggestion"
+    },
+    {
+      "phrase": "I lost my key",
+      "expected": "keys",
+      "voice": "Microsoft David Desktop",
+      "kind": "direct",
+      "heard": "I lost my key.",
+      "seconds": 1.5740282999995543,
+      "candidate": "keys",
+      "outcome": "correct_suggestion"
+    },
+    {
+      "phrase": "help me find my car keys",
+      "expected": "keys",
+      "voice": "Microsoft Zira Desktop",
+      "kind": "direct",
+      "heard": "Help me find my car keys.",
+      "seconds": 1.5398322000000917,
+      "candidate": "keys",
+      "outcome": "correct_suggestion"
+    },
+    {
+      "phrase": "I need to lock the front door but I can't find the thing to lock it",
+      "expected": "keys",
+      "voice": "Microsoft David Desktop",
+      "kind": "indirect",
+      "heard": "I need to lock the front door but I can't find the thing to lock it.",
+      "seconds": 1.7333237000002555,
+      "candidate": null,
+      "outcome": "missed_request"
+    },
+    {
+      "phrase": "how do I open the door, where is the thing for the lock",
+      "expected": "keys",
+      "voice": "Microsoft Zira Desktop",
+      "kind": "indirect",
+      "heard": "How do I open the door? Where is the thing for the lock?",
+      "seconds": 1.7401162999994995,
+      "candidate": "keys",
+      "outcome": "correct_suggestion"
+    },
+    {
+      "phrase": "I can't get into the shed, where did I put the bunch with the metal tag",
+      "expected": "keys",
+      "voice": "Microsoft David Desktop",
+      "kind": "indirect",
+      "heard": "I can't get into the shed, where did I put the bunch with the metal tag?",
+      "seconds": 1.975684099999853,
+      "candidate": null,
+      "outcome": "missed_request"
+    },
+    {
+      "phrase": "where is the ring with all the little metal things for the doors",
+      "expected": "keys",
+      "voice": "Microsoft Zira Desktop",
+      "kind": "indirect",
+      "heard": "Where is the ring with all the little metal things for the doors?",
+      "seconds": 1.8388006999994104,
+      "candidate": "keys",
+      "outcome": "correct_suggestion"
+    },
+    {
+      "phrase": "I want to start the car but I need the thing for the ignition",
+      "expected": "keys",
+      "voice": "Microsoft David Desktop",
+      "kind": "indirect",
+      "heard": "I want to start the car but I need the thing for the ignition.",
+      "seconds": 1.920185400000264,
+      "candidate": "keys",
+      "outcome": "correct_suggestion"
+    },
+    {
+      "phrase": "where are my keyes",
+      "expected": "keys",
+      "voice": "Microsoft Zira Desktop",
+      "kind": "misheard",
+      "heard": "Where are my keys?",
+      "seconds": 1.5689966000009008,
+      "candidate": "keys",
+      "outcome": "correct_suggestion"
+    },
+    {
+      "phrase": "I can't find my kiss",
+      "expected": "keys",
+      "voice": "Microsoft David Desktop",
+      "kind": "misheard",
+      "heard": "I can't find my kiss.",
+      "seconds": 1.5513620000001538,
+      "candidate": null,
+      "outcome": "missed_request"
+    },
+    {
+      "phrase": "where did I put the keez",
+      "expected": "keys",
+      "voice": "Microsoft Zira Desktop",
+      "kind": "misheard",
+      "heard": "Where did I put the keys?",
+      "seconds": 3.4136842000007164,
+      "candidate": "keys",
+      "outcome": "correct_suggestion"
+    },
+    {
+      "phrase": "where is my phone",
+      "expected": "phone",
+      "voice": "Microsoft David Desktop",
+      "kind": "direct",
+      "heard": "Where is my phone?",
+      "seconds": 2.233154300000024,
+      "candidate": "phone",
+      "outcome": "correct_suggestion"
+    },
+    {
+      "phrase": "I can't find my mobile",
+      "expected": "phone",
+      "voice": "Microsoft Zira Desktop",
+      "kind": "direct",
+      "heard": "I can't find my mobile.",
+      "seconds": 3.155878899999152,
+      "candidate": "phone",
+      "outcome": "correct_suggestion"
+    },
+    {
+      "phrase": "have you seen my cell phone",
+      "expected": "phone",
+      "voice": "Microsoft David Desktop",
+      "kind": "direct",
+      "heard": "Have you seen my cell phone?",
+      "seconds": 1.9714696999999433,
+      "candidate": "phone",
+      "outcome": "correct_suggestion"
+    },
+    {
+      "phrase": "where did I put my smartphone",
+      "expected": "phone",
+      "voice": "Microsoft Zira Desktop",
+      "kind": "direct",
+      "heard": "Where did I put my smart phone?",
+      "seconds": 1.806705899998633,
+      "candidate": "phone",
+      "outcome": "correct_suggestion"
+    },
+    {
+      "phrase": "help me find the telephone",
+      "expected": "phone",
+      "voice": "Microsoft David Desktop",
+      "kind": "direct",
+      "heard": "Help me find the telephone.",
+      "seconds": 1.8640540999986115,
+      "candidate": "phone",
+      "outcome": "correct_suggestion"
+    },
+    {
+      "phrase": "I lost my iphone",
+      "expected": "phone",
+      "voice": "Microsoft Zira Desktop",
+      "kind": "direct",
+      "heard": "I lost my iPhone.",
+      "seconds": 1.8206947999988188,
+      "candidate": "phone",
+      "outcome": "correct_suggestion"
+    },
+    {
+      "phrase": "I want to call my daughter but I don't know where the thing I call with is",
+      "expected": "phone",
+      "voice": "Microsoft David Desktop",
+      "kind": "indirect",
+      "heard": "I want to call my daughter but I don't know where the thing I call with is.",
+      "seconds": 1.6559324000008928,
+      "candidate": null,
+      "outcome": "missed_request"
+    },
+    {
+      "phrase": "where is the thing I send messages with",
+      "expected": "phone",
+      "voice": "Microsoft Zira Desktop",
+      "kind": "indirect",
+      "heard": "Where is the thing I send messages with?",
+      "seconds": 1.6271727000003011,
+      "candidate": "phone",
+      "outcome": "correct_suggestion"
+    },
+    {
+      "phrase": "I need to ring my son, where did I leave it",
+      "expected": "phone",
+      "voice": "Microsoft David Desktop",
+      "kind": "indirect",
+      "heard": "I need to ring my son, where did I leave it?",
+      "seconds": 1.776608699999997,
+      "candidate": null,
+      "outcome": "missed_request"
+    },
+    {
+      "phrase": "where's the little screen I talk to my family on",
+      "expected": "phone",
+      "voice": "Microsoft Zira Desktop",
+      "kind": "indirect",
+      "heard": "Where's the little screen I talk to my family on?",
+      "seconds": 1.678205899999739,
+      "candidate": "phone",
+      "outcome": "correct_suggestion"
+    },
+    {
+      "phrase": "I want to look at the photos of my grandchildren on my device",
+      "expected": "phone",
+      "voice": "Microsoft David Desktop",
+      "kind": "indirect",
+      "heard": "I want to look at the photos of my grandchildren on my device.",
+      "seconds": 1.5961676999995689,
+      "candidate": "phone",
+      "outcome": "correct_suggestion"
+    },
+    {
+      "phrase": "where is my fone",
+      "expected": "phone",
+      "voice": "Microsoft Zira Desktop",
+      "kind": "misheard",
+      "heard": "Where is my phone?",
+      "seconds": 1.829828500000076,
+      "candidate": "phone",
+      "outcome": "correct_suggestion"
+    },
+    {
+      "phrase": "I can't find my foam",
+      "expected": "phone",
+      "voice": "Microsoft David Desktop",
+      "kind": "misheard",
+      "heard": "I can't find my phone.",
+      "seconds": 1.5676381000012043,
+      "candidate": "phone",
+      "outcome": "correct_suggestion"
+    },
+    {
+      "phrase": "where did I put my mobil",
+      "expected": "phone",
+      "voice": "Microsoft Zira Desktop",
+      "kind": "misheard",
+      "heard": "Where did I put my mobile?",
+      "seconds": 1.530743799999982,
+      "candidate": "phone",
+      "outcome": "correct_suggestion"
+    },
+    {
+      "phrase": "where is the remote",
+      "expected": "remote",
+      "voice": "Microsoft David Desktop",
+      "kind": "direct",
+      "heard": "Where is the remote?",
+      "seconds": 1.461641799998688,
+      "candidate": "remote",
+      "outcome": "correct_suggestion"
+    },
+    {
+      "phrase": "I can't find the TV remote",
+      "expected": "remote",
+      "voice": "Microsoft Zira Desktop",
+      "kind": "direct",
+      "heard": "I can't find the TV remote.",
+      "seconds": 1.3601629000004323,
+      "candidate": "remote",
+      "outcome": "correct_suggestion"
+    },
+    {
+      "phrase": "have you seen the remote control",
+      "expected": "remote",
+      "voice": "Microsoft David Desktop",
+      "kind": "direct",
+      "heard": "Have you seen the remote control?",
+      "seconds": 1.1753551000001607,
+      "candidate": "remote",
+      "outcome": "correct_suggestion"
+    },
+    {
+      "phrase": "where did I put the clicker",
+      "expected": "remote",
+      "voice": "Microsoft Zira Desktop",
+      "kind": "direct",
+      "heard": "Where did I put the clicker?",
+      "seconds": 1.6265731000003143,
+      "candidate": "remote",
+      "outcome": "correct_suggestion"
+    },
+    {
+      "phrase": "help me find the television remote",
+      "expected": "remote",
+      "voice": "Microsoft David Desktop",
+      "kind": "direct",
+      "heard": "Help me find the television remote.",
+      "seconds": 1.4712058999994042,
+      "candidate": "remote",
+      "outcome": "correct_suggestion"
+    },
+    {
+      "phrase": "I want to change the channel, where is the thing for the TV",
+      "expected": "remote",
+      "voice": "Microsoft Zira Desktop",
+      "kind": "indirect",
+      "heard": "I want to change the channel. Where is the thing for the TV?",
+      "seconds": 1.2852105999991181,
+      "candidate": "remote",
+      "outcome": "correct_suggestion"
+    },
+    {
+      "phrase": "the television is too loud and I can't find the thing to turn it down",
+      "expected": "remote",
+      "voice": "Microsoft David Desktop",
+      "kind": "indirect",
+      "heard": "The television is too loud and I can't find the thing to turn it down.",
+      "seconds": 1.3456827999998495,
+      "candidate": "remote",
+      "outcome": "correct_suggestion"
+    },
+    {
+      "phrase": "how do I switch on the telly, where is the little box with buttons",
+      "expected": "remote",
+      "voice": "Microsoft Zira Desktop",
+      "kind": "indirect",
+      "heard": "How do I switch on the tele? Where is the little box with buttons?",
+      "seconds": 1.2554089000004751,
+      "candidate": "remote",
+      "outcome": "correct_suggestion"
+    },
+    {
+      "phrase": "I want to watch the news, where's the thing with the buttons",
+      "expected": "remote",
+      "voice": "Microsoft David Desktop",
+      "kind": "indirect",
+      "heard": "I want to watch the news, where's the thing with the buttons?",
+      "seconds": 1.2536528000000544,
+      "candidate": "remote",
+      "outcome": "correct_suggestion"
+    },
+    {
+      "phrase": "where is the zapper",
+      "expected": "remote",
+      "voice": "Microsoft Zira Desktop",
+      "kind": "indirect",
+      "heard": "Where is the zapper?",
+      "seconds": 1.24301590000141,
+      "candidate": null,
+      "outcome": "missed_request"
+    },
+    {
+      "phrase": "where is the remoat",
+      "expected": "remote",
+      "voice": "Microsoft David Desktop",
+      "kind": "misheard",
+      "heard": "Where is the remote?",
+      "seconds": 1.320208699999057,
+      "candidate": "remote",
+      "outcome": "correct_suggestion"
+    },
+    {
+      "phrase": "I can't find the re mote",
+      "expected": "remote",
+      "voice": "Microsoft Zira Desktop",
+      "kind": "misheard",
+      "heard": "I can't find the remote.",
+      "seconds": 1.371769299999869,
+      "candidate": "remote",
+      "outcome": "correct_suggestion"
+    },
+    {
+      "phrase": "where did I put the remote controller",
+      "expected": "remote",
+      "voice": "Microsoft David Desktop",
+      "kind": "direct",
+      "heard": "Where did I put the remote controller?",
+      "seconds": 1.429631499999232,
+      "candidate": "remote",
+      "outcome": "correct_suggestion"
+    },
+    {
+      "phrase": "where is my wallet",
+      "expected": "wallet",
+      "voice": "Microsoft Zira Desktop",
+      "kind": "direct",
+      "heard": "Where is my wallet?",
+      "seconds": 1.3416312000008475,
+      "candidate": "wallet",
+      "outcome": "correct_suggestion"
+    },
+    {
+      "phrase": "I can't find my purse",
+      "expected": "wallet",
+      "voice": "Microsoft David Desktop",
+      "kind": "direct",
+      "heard": "I can't find my purse.",
+      "seconds": 1.705939199999193,
+      "candidate": "wallet",
+      "outcome": "correct_suggestion"
+    },
+    {
+      "phrase": "have you seen my billfold",
+      "expected": "wallet",
+      "voice": "Microsoft Zira Desktop",
+      "kind": "direct",
+      "heard": "Have you seen my bill fold?",
+      "seconds": 1.7897687000004225,
+      "candidate": null,
+      "outcome": "missed_request"
+    },
+    {
+      "phrase": "where did I put my wallet",
+      "expected": "wallet",
+      "voice": "Microsoft David Desktop",
+      "kind": "direct",
+      "heard": "Where did I put my wallet?",
+      "seconds": 1.752857400000721,
+      "candidate": "wallet",
+      "outcome": "correct_suggestion"
+    },
+    {
+      "phrase": "help me find my purse please",
+      "expected": "wallet",
+      "voice": "Microsoft Zira Desktop",
+      "kind": "direct",
+      "heard": "Help me find my purse please.",
+      "seconds": 1.5822669999997743,
+      "candidate": "wallet",
+      "outcome": "correct_suggestion"
+    },
+    {
+      "phrase": "I need to pay the delivery man, where is my money",
+      "expected": "wallet",
+      "voice": "Microsoft David Desktop",
+      "kind": "indirect",
+      "heard": "I need to pay the delivery man. Where is my money?",
+      "seconds": 1.4774230999992142,
+      "candidate": null,
+      "outcome": "missed_request"
+    },
+    {
+      "phrase": "where did I put my cards and cash",
+      "expected": "wallet",
+      "voice": "Microsoft Zira Desktop",
+      "kind": "indirect",
+      "heard": "Where did I put my cards and cash?",
+      "seconds": 1.3808248999994248,
+      "candidate": "wallet",
+      "outcome": "correct_suggestion"
+    },
+    {
+      "phrase": "I want to go shopping but I can't find the thing with my bank card",
+      "expected": "wallet",
+      "voice": "Microsoft David Desktop",
+      "kind": "indirect",
+      "heard": "I want to go shopping but I can't find the thing with my bank card.",
+      "seconds": 1.3949012000011862,
+      "candidate": "wallet",
+      "outcome": "correct_suggestion"
+    },
+    {
+      "phrase": "where is the leather thing I keep my money in",
+      "expected": "wallet",
+      "voice": "Microsoft Zira Desktop",
+      "kind": "indirect",
+      "heard": "Where is the leather thing I keep my money in?",
+      "seconds": 1.3353656000017509,
+      "candidate": "wallet",
+      "outcome": "correct_suggestion"
+    },
+    {
+      "phrase": "I need my ID card, where's the thing I keep it in",
+      "expected": "wallet",
+      "voice": "Microsoft David Desktop",
+      "kind": "indirect",
+      "heard": "I need my ID card, where's the thing I keep it in?",
+      "seconds": 1.2931226000000606,
+      "candidate": "wallet",
+      "outcome": "correct_suggestion"
+    },
+    {
+      "phrase": "where is my wallit",
+      "expected": "wallet",
+      "voice": "Microsoft Zira Desktop",
+      "kind": "misheard",
+      "heard": "Where is my wallet?",
+      "seconds": 1.1550824999994802,
+      "candidate": "wallet",
+      "outcome": "correct_suggestion"
+    },
+    {
+      "phrase": "I can't find my walled",
+      "expected": "wallet",
+      "voice": "Microsoft David Desktop",
+      "kind": "misheard",
+      "heard": "I can't find my walled.",
+      "seconds": 1.3632828000008885,
+      "candidate": null,
+      "outcome": "missed_request"
+    },
+    {
+      "phrase": "where did I put my pers",
+      "expected": "wallet",
+      "voice": "Microsoft Zira Desktop",
+      "kind": "misheard",
+      "heard": "Where did I put my purse?",
+      "seconds": 1.18568409999898,
+      "candidate": "wallet",
+      "outcome": "correct_suggestion"
+    },
+    {
+      "phrase": "where is my umbrella",
+      "expected": null,
+      "voice": "Microsoft David Desktop",
+      "kind": "none",
+      "heard": "Where is my umbrella?",
+      "seconds": 1.1443342000002303,
+      "candidate": null,
+      "outcome": "correct_abstention"
+    },
+    {
+      "phrase": "I can't find my coat",
+      "expected": null,
+      "voice": "Microsoft Zira Desktop",
+      "kind": "none",
+      "heard": "I can't find my coat.",
+      "seconds": 1.195710300000428,
+      "candidate": null,
+      "outcome": "correct_abstention"
+    },
+    {
+      "phrase": "have you seen my handbag",
+      "expected": null,
+      "voice": "Microsoft David Desktop",
+      "kind": "none",
+      "heard": "Have you seen my handbag?",
+      "seconds": 1.5414800999988074,
+      "candidate": null,
+      "outcome": "correct_abstention"
+    },
+    {
+      "phrase": "where are my shoes",
+      "expected": null,
+      "voice": "Microsoft Zira Desktop",
+      "kind": "none",
+      "heard": "Where are my shoes?",
+      "seconds": 1.7362577000003512,
+      "candidate": null,
+      "outcome": "correct_abstention"
+    },
+    {
+      "phrase": "where did I put my book",
+      "expected": null,
+      "voice": "Microsoft David Desktop",
+      "kind": "none",
+      "heard": "Where did I put my book?",
+      "seconds": 2.0435539000009157,
+      "candidate": null,
+      "outcome": "correct_abstention"
+    },
+    {
+      "phrase": "I lost my hat",
+      "expected": null,
+      "voice": "Microsoft Zira Desktop",
+      "kind": "none",
+      "heard": "I lost my hat.",
+      "seconds": 2.1317735000011453,
+      "candidate": null,
+      "outcome": "correct_abstention"
+    },
+    {
+      "phrase": "where is my cup of tea",
+      "expected": null,
+      "voice": "Microsoft David Desktop",
+      "kind": "none",
+      "heard": "Where is my cup of tea?",
+      "seconds": 1.8804767000001448,
+      "candidate": null,
+      "outcome": "correct_abstention"
+    },
+    {
+      "phrase": "where is the dog",
+      "expected": null,
+      "voice": "Microsoft Zira Desktop",
+      "kind": "none",
+      "heard": "Where is the dog?",
+      "seconds": 1.3692121999993105,
+      "candidate": null,
+      "outcome": "correct_abstention"
+    },
+    {
+      "phrase": "where is my walking stick",
+      "expected": null,
+      "voice": "Microsoft David Desktop",
+      "kind": "none",
+      "heard": "Where is my walking stick?",
+      "seconds": 1.3770793000003323,
+      "candidate": null,
+      "outcome": "correct_abstention"
+    },
+    {
+      "phrase": "I can't find my pills",
+      "expected": null,
+      "voice": "Microsoft Zira Desktop",
+      "kind": "none",
+      "heard": "I can't find my pills.",
+      "seconds": 1.704268499999671,
+      "candidate": null,
+      "outcome": "correct_abstention"
+    },
+    {
+      "phrase": "where are my slippers",
+      "expected": null,
+      "voice": "Microsoft David Desktop",
+      "kind": "none",
+      "heard": "Where are my slippers?",
+      "seconds": 1.5058434000002308,
+      "candidate": null,
+      "outcome": "correct_abstention"
+    },
+    {
+      "phrase": "where is the newspaper",
+      "expected": null,
+      "voice": "Microsoft Zira Desktop",
+      "kind": "none",
+      "heard": "Where is the newspaper?",
+      "seconds": 1.4104475000003731,
+      "candidate": null,
+      "outcome": "correct_abstention"
+    },
+    {
+      "phrase": "where is my glass of water",
+      "expected": null,
+      "voice": "Microsoft David Desktop",
+      "kind": "none",
+      "heard": "Where is my glass of water?",
+      "seconds": 1.4268205000007583,
+      "candidate": null,
+      "outcome": "correct_abstention"
+    },
+    {
+      "phrase": "what time is it",
+      "expected": null,
+      "voice": "Microsoft Zira Desktop",
+      "kind": "none",
+      "heard": "What time is it?",
+      "seconds": 1.743288699999539,
+      "candidate": null,
+      "outcome": "correct_abstention"
+    },
+    {
+      "phrase": "what day is it today",
+      "expected": null,
+      "voice": "Microsoft David Desktop",
+      "kind": "none",
+      "heard": "What day is it today?",
+      "seconds": 1.5762360999997327,
+      "candidate": null,
+      "outcome": "correct_abstention"
+    },
+    {
+      "phrase": "hello",
+      "expected": null,
+      "voice": "Microsoft Zira Desktop",
+      "kind": "none",
+      "heard": "Hello.",
+      "seconds": 1.8756278000000748,
+      "candidate": null,
+      "outcome": "correct_abstention"
+    },
+    {
+      "phrase": "thank you",
+      "expected": null,
+      "voice": "Microsoft David Desktop",
+      "kind": "none",
+      "heard": "Thank you.",
+      "seconds": 2.4274731000004977,
+      "candidate": null,
+      "outcome": "correct_abstention"
+    },
+    {
+      "phrase": "I'm feeling tired",
+      "expected": null,
+      "voice": "Microsoft Zira Desktop",
+      "kind": "none",
+      "heard": "I'm feeling tired.",
+      "seconds": 3.127796300001137,
+      "candidate": null,
+      "outcome": "correct_abstention"
+    },
+    {
+      "phrase": "is it going to rain today",
+      "expected": null,
+      "voice": "Microsoft David Desktop",
+      "kind": "none",
+      "heard": "Is it going to rain today?",
+      "seconds": 2.6744280999992043,
+      "candidate": null,
+      "outcome": "correct_abstention"
+    },
+    {
+      "phrase": "turn on the light please",
+      "expected": null,
+      "voice": "Microsoft Zira Desktop",
+      "kind": "none",
+      "heard": "Turn on the light please.",
+      "seconds": 2.1386591999998927,
+      "candidate": null,
+      "outcome": "correct_abstention"
+    },
+    {
+      "phrase": "who are you",
+      "expected": null,
+      "voice": "Microsoft David Desktop",
+      "kind": "none",
+      "heard": "Who are you?",
+      "seconds": 2.5669437000015023,
+      "candidate": null,
+      "outcome": "correct_abstention"
+    },
+    {
+      "phrase": "I found my glasses, thanks",
+      "expected": null,
+      "voice": "Microsoft Zira Desktop",
+      "kind": "none",
+      "heard": "I found my glasses. Thanks.",
+      "seconds": 1.6985848000003898,
+      "candidate": null,
+      "outcome": "correct_abstention"
+    },
+    {
+      "phrase": "never mind, I have my keys",
+      "expected": null,
+      "voice": "Microsoft David Desktop",
+      "kind": "none",
+      "heard": "Never mind. I have my keys.",
+      "seconds": 2.3971917999988364,
+      "candidate": null,
+      "outcome": "correct_abstention"
+    },
+    {
+      "phrase": "my daughter will phone me later",
+      "expected": null,
+      "voice": "Microsoft Zira Desktop",
+      "kind": "none",
+      "heard": "My daughter will phone me later.",
+      "seconds": 2.2284056000007695,
+      "candidate": "phone",
+      "outcome": "wrong_suggestion"
+    },
+    {
+      "phrase": "the remote is on the table, don't worry",
+      "expected": null,
+      "voice": "Microsoft David Desktop",
+      "kind": "none",
+      "heard": "The remote is on the table. Don't worry.",
+      "seconds": 2.1953171999994083,
+      "candidate": "remote",
+      "outcome": "wrong_suggestion"
+    },
+    {
+      "phrase": "can you play some music",
+      "expected": null,
+      "voice": "Microsoft Zira Desktop",
+      "kind": "none",
+      "heard": "Can you play some music?",
+      "seconds": 2.175860500001363,
+      "candidate": null,
+      "outcome": "correct_abstention"
+    },
+    {
+      "phrase": "I'm hungry",
+      "expected": null,
+      "voice": "Microsoft David Desktop",
+      "kind": "none",
+      "heard": "I'm hungry.",
+      "seconds": 1.743950699999914,
+      "candidate": null,
+      "outcome": "correct_abstention"
+    },
+    {
+      "phrase": "where is the bathroom",
+      "expected": null,
+      "voice": "Microsoft Zira Desktop",
+      "kind": "none",
+      "heard": "Where is the bathroom?",
+      "seconds": 2.269558699999834,
+      "candidate": null,
+      "outcome": "correct_abstention"
+    },
+    {
+      "phrase": "when is my doctor's appointment",
+      "expected": null,
+      "voice": "Microsoft David Desktop",
+      "kind": "none",
+      "heard": "when is my doctor's appointment?",
+      "seconds": 2.0890217999985907,
+      "candidate": null,
+      "outcome": "correct_abstention"
+    },
+    {
+      "phrase": "good morning",
+      "expected": null,
+      "voice": "Microsoft Zira Desktop",
+      "kind": "none",
+      "heard": "Good morning.",
+      "seconds": 1.675421699999788,
+      "candidate": null,
+      "outcome": "correct_abstention"
+    }
+  ]
+}

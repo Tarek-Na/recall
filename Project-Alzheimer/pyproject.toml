@@ -1,0 +1,48 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "perception"
+version = "0.1.0"
+description = "Item tracking and coordinate mapping for an assistive robot"
+readme = "README.md"
+requires-python = ">=3.10"
+
+# Phase 1 runs on these three and nothing else, per spec §2. Every one is
+# BSD-3-Clause or Apache-2.0, so none of them constrains how this coursework
+# may be published. Deep-learning dependencies arrive only in the final phase
+# and are kept in the optional extras below.
+dependencies = [
+    "numpy>=1.24",       # BSD-3-Clause
+    "scipy>=1.10",       # BSD-3-Clause
+    "opencv-python>=4.7", # Apache-2.0 (4.7+ ships ArUco in the main modules)
+]
+
+[project.optional-dependencies]
+test = ["pytest>=8"]
+# Final phase only. See docs/DETECTOR_SELECTION.md for why these and not YOLO:
+# Ultralytics YOLO is AGPL-3.0 and YOLO-World is GPL-3.0, either of which
+# would force this entire project under the same terms (spec §2).
+detect = [
+    "onnxruntime>=1.17",  # MIT
+]
+report = ["matplotlib>=3.7"]  # PSF-based, permissive
+pilot = ["scikit-learn>=1.3"]  # BSD-3-Clause, training only
+
+[tool.setuptools.packages.find]
+include = ["perception*"]
+
+[tool.setuptools.package-data]
+# The photograph OpenVocabularyDetector checks itself against at load.
+"perception.detection" = ["reference/*.jpg", "reference/*.txt"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# Strict markers and strict config turn a typo in a marker name into an error
+# rather than a silently-skipped test.
+addopts = "-q --strict-markers --strict-config"
+markers = [
+    "slow: Monte Carlo and sweep tests; deselect with -m 'not slow'",
+]
+filterwarnings = ["error::RuntimeWarning"]

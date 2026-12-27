@@ -1,0 +1,34 @@
+{
+  "available": true,
+  "model": "DETR-R50",
+  "n_images": 10,
+  "n_references": 96,
+  "tile_px": 640,
+  "overlap_px": 192,
+  "rows": [
+    {
+      "camera_width_px": 1280,
+      "whole_recall": 0.59375,
+      "tiled_recall": 0.65625,
+      "trials": 96,
+      "median_object_px": 57.462821857007086,
+      "tiled_passes": 7.0
+    },
+    {
+      "camera_width_px": 1920,
+      "whole_recall": 0.625,
+      "tiled_recall": 0.7395833333333334,
+      "trials": 96,
+      "median_object_px": 86.19423278551064,
+      "tiled_passes": 9.0
+    },
+    {
+      "camera_width_px": 2560,
+      "whole_recall": 0.625,
+      "tiled_recall": 0.8125,
+      "trials": 96,
+      "median_object_px": 114.92564371401417,
+      "tiled_passes": 19.0
+    }
+  ]
+}

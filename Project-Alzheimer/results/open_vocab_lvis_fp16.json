@@ -1,0 +1,354 @@
+{
+ "model": "google/owlv2-base-patch16-ensemble",
+ "gpu": "Tesla T4",
+ "transformers": "5.16.1",
+ "note": "Same 918 images and 2503 passes as open_vocab_lvis.json, weights and inputs cast to float16. Each item lists [fp_per_image, recall, threshold, fit] per operating point.",
+ "seconds_per_pass": {
+  "fp32": 0.3969,
+  "fp16": 0.1089
+ },
+ "items": {
+  "glasses": {
+   "fp32": [
+    [
+     0.01,
+     0.0837,
+     0.50991,
+     {
+      "size_at_half_recall_px": 25.43,
+      "recall_steepness": 0.094,
+      "max_recall": 0.3
+     }
+    ],
+    [
+     0.05,
+     0.3525,
+     0.29507,
+     {
+      "size_at_half_recall_px": 14.24,
+      "recall_steepness": 0.2858,
+      "max_recall": 0.7661
+     }
+    ],
+    [
+     0.2,
+     0.4321,
+     0.19538,
+     {
+      "size_at_half_recall_px": 11.56,
+      "recall_steepness": 0.3766,
+      "max_recall": 0.8177
+     }
+    ]
+   ],
+   "fp16": [
+    [
+     0.01,
+     0.0823,
+     0.50915,
+     {
+      "size_at_half_recall_px": 26.44,
+      "recall_steepness": 0.0885,
+      "max_recall": 0.3
+     }
+    ],
+    [
+     0.05,
+     0.3512,
+     0.29442,
+     {
+      "size_at_half_recall_px": 14.26,
+      "recall_steepness": 0.2941,
+      "max_recall": 0.7658
+     }
+    ],
+    [
+     0.2,
+     0.428,
+     0.19714,
+     {
+      "size_at_half_recall_px": 11.8,
+      "recall_steepness": 0.3557,
+      "max_recall": 0.8185
+     }
+    ]
+   ]
+  },
+  "keys": {
+   "fp32": [
+    [
+     0.01,
+     0.0146,
+     0.57118,
+     {
+      "size_at_half_recall_px": 130.86,
+      "recall_steepness": 0.0289,
+      "max_recall": 0.3
+     }
+    ],
+    [
+     0.05,
+     0.0599,
+     0.4656,
+     {
+      "size_at_half_recall_px": 43.17,
+      "recall_steepness": 0.0765,
+      "max_recall": 0.3
+     }
+    ],
+    [
+     0.2,
+     0.1359,
+     0.37994,
+     {
+      "size_at_half_recall_px": 25.53,
+      "recall_steepness": 0.2868,
+      "max_recall": 0.4304
+     }
+    ]
+   ],
+   "fp16": [
+    [
+     0.01,
+     0.0146,
+     0.56686,
+     {
+      "size_at_half_recall_px": 130.86,
+      "recall_steepness": 0.0289,
+      "max_recall": 0.3
+     }
+    ],
+    [
+     0.05,
+     0.0566,
+     0.46551,
+     {
+      "size_at_half_recall_px": 46.74,
+      "recall_steepness": 0.0678,
+      "max_recall": 0.3
+     }
+    ],
+    [
+     0.2,
+     0.1343,
+     0.38087,
+     {
+      "size_at_half_recall_px": 25.33,
+      "recall_steepness": 0.3833,
+      "max_recall": 0.4208
+     }
+    ]
+   ]
+  },
+  "wallet": {
+   "fp32": [
+    [
+     0.01,
+     0.1264,
+     0.51968,
+     {
+      "size_at_half_recall_px": 93.55,
+      "recall_steepness": 0.0308,
+      "max_recall": 0.4482
+     }
+    ],
+    [
+     0.05,
+     0.2011,
+     0.38369,
+     {
+      "size_at_half_recall_px": 75.1,
+      "recall_steepness": 0.0413,
+      "max_recall": 0.6116
+     }
+    ],
+    [
+     0.2,
+     0.3966,
+     0.13201,
+     {
+      "size_at_half_recall_px": 39.57,
+      "recall_steepness": 0.1006,
+      "max_recall": 0.738
+     }
+    ]
+   ],
+   "fp16": [
+    [
+     0.01,
+     0.1322,
+     0.51407,
+     {
+      "size_at_half_recall_px": 90.94,
+      "recall_steepness": 0.0298,
+      "max_recall": 0.446
+     }
+    ],
+    [
+     0.05,
+     0.2011,
+     0.38157,
+     {
+      "size_at_half_recall_px": 75.1,
+      "recall_steepness": 0.0413,
+      "max_recall": 0.6116
+     }
+    ],
+    [
+     0.2,
+     0.3966,
+     0.13106,
+     {
+      "size_at_half_recall_px": 39.57,
+      "recall_steepness": 0.1006,
+      "max_recall": 0.738
+     }
+    ]
+   ]
+  },
+  "remote": {
+   "fp32": [
+    [
+     0.01,
+     0.1596,
+     0.4664,
+     {
+      "size_at_half_recall_px": 21.74,
+      "recall_steepness": 0.1629,
+      "max_recall": 0.3679
+     }
+    ],
+    [
+     0.05,
+     0.2477,
+     0.33437,
+     {
+      "size_at_half_recall_px": 15.81,
+      "recall_steepness": 0.2464,
+      "max_recall": 0.4627
+     }
+    ],
+    [
+     0.2,
+     0.3521,
+     0.21166,
+     {
+      "size_at_half_recall_px": 13.72,
+      "recall_steepness": 0.2872,
+      "max_recall": 0.5995
+     }
+    ]
+   ],
+   "fp16": [
+    [
+     0.01,
+     0.1608,
+     0.46387,
+     {
+      "size_at_half_recall_px": 21.02,
+      "recall_steepness": 0.1681,
+      "max_recall": 0.3623
+     }
+    ],
+    [
+     0.05,
+     0.2512,
+     0.33015,
+     {
+      "size_at_half_recall_px": 15.98,
+      "recall_steepness": 0.2438,
+      "max_recall": 0.4722
+     }
+    ],
+    [
+     0.2,
+     0.3533,
+     0.20915,
+     {
+      "size_at_half_recall_px": 13.71,
+      "recall_steepness": 0.293,
+      "max_recall": 0.6014
+     }
+    ]
+   ]
+  },
+  "phone": {
+   "fp32": [
+    [
+     0.01,
+     0.3128,
+     0.37936,
+     {
+      "size_at_half_recall_px": 34.72,
+      "recall_steepness": 0.0689,
+      "max_recall": 0.6117
+     }
+    ],
+    [
+     0.05,
+     0.3846,
+     0.31402,
+     {
+      "size_at_half_recall_px": 29.65,
+      "recall_steepness": 0.0722,
+      "max_recall": 0.6912
+     }
+    ],
+    [
+     0.2,
+     0.5154,
+     0.19273,
+     {
+      "size_at_half_recall_px": 20.66,
+      "recall_steepness": 0.1094,
+      "max_recall": 0.8
+     }
+    ]
+   ],
+   "fp16": [
+    [
+     0.01,
+     0.1269,
+     0.52855,
+     {
+      "size_at_half_recall_px": 41.26,
+      "recall_steepness": 0.0952,
+      "max_recall": 0.3
+     }
+    ],
+    [
+     0.05,
+     0.3769,
+     0.31806,
+     {
+      "size_at_half_recall_px": 31.13,
+      "recall_steepness": 0.0687,
+      "max_recall": 0.6929
+     }
+    ],
+    [
+     0.2,
+     0.5154,
+     0.19133,
+     {
+      "size_at_half_recall_px": 20.74,
+      "recall_steepness": 0.1096,
+      "max_recall": 0.8012
+     }
+    ]
+   ]
+  }
+ },
+ "confuser": {
+  "fp32": {
+   "drinking_glasses": 46,
+   "called_eyeglasses": 0.0,
+   "at_threshold": 0.29507
+  },
+  "fp16": {
+   "drinking_glasses": 46,
+   "called_eyeglasses": 0.0,
+   "at_threshold": 0.29442
+  }
+ }
+}

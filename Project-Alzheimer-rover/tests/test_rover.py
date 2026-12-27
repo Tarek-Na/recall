@@ -1,0 +1,228 @@
+import math
+from dataclasses import dataclass
+
+import numpy as np
+import pytest
+
+from rover import Mission, MissionConfig, SimulatedPerson, load_room
+from rover.mission import ARRIVED, BLOCKED, REFUSED, phrase
+from rover.planner import StandoffPolicy
+from rover.world import Furniture, Grid, Room
+
+DOCK = (3.2, 2.4)
+
+
+@pytest.fixture(scope="module")
+def room():
+    return load_room()
+
+
+@pytest.fixture(scope="module")
+def mission(room):
+    return Mission(room)
+
+
+def area(xy, radius=0.2, surface="coffee_table", age=5.0, **extra):
+    d = {"item_id": "glasses_reading", "centre_xy": xy, "radius_m": radius,
+         "surface_name": surface, "age_seconds": age}
+    d.update(extra)
+    return d
+
+
+def centre(piece):
+    return ((piece.x_bounds[0] + piece.x_bounds[1]) / 2, (piece.y_bounds[0] + piece.y_bounds[1]) / 2)
+
+
+def test_the_example_room_has_furniture(room):
+    names = {piece.name for piece in room.furniture}
+    assert {"coffee_table", "dining_table", "sideboard", "kitchen_counter"} <= names
+    assert "floor" not in names
+
+
+@pytest.mark.parametrize("name", ["coffee_table", "dining_table", "sideboard", "kitchen_counter"])
+def test_an_item_on_every_surface_gets_a_safe_reachable_goal(room, mission, name):
+    piece = next(p for p in room.furniture if p.name == name)
+    item = centre(piece)
+    result = mission.run(area(item, surface=name), start_xy=DOCK)
+    assert result.status == ARRIVED, result.reason
+    gx, gy = result.goal.xy
+    assert room.furniture_at(gx, gy) is None
+    d = math.hypot(gx - item[0], gy - item[1])
+    assert 0.25 <= d <= 1.0
+    # facing the item
+    bearing = math.atan2(item[1] - gy, item[0] - gx)
+    assert abs(math.remainder(bearing - result.goal.yaw_rad, 2 * math.pi)) < 1e-9
+    # ends where it was sent
+    assert math.dist(result.trajectory[-1][1:3], result.goal.xy) < 1e-6
+
+
+def test_the_goal_respects_the_search_radius(room, mission):
+    item = centre(next(p for p in room.furniture if p.name == "coffee_table"))
+    result = mission.run(area(item, radius=0.6), start_xy=DOCK)
+    assert result.status == ARRIVED
+    assert math.dist(result.goal.xy, item) >= 0.6
+
+
+def test_a_floor_item_is_never_driven_over(room, mission):
+    item = (3.0, 3.0)
+    result = mission.run(area(item, surface="floor"), start_xy=DOCK)
+    assert result.status == ARRIVED
+    closest = min(math.dist(p[1:3], item) for p in result.trajectory)
+    assert closest >= 0.25 - 1e-9
+
+
+def test_the_path_never_enters_furniture_or_walls(room, mission):
+    grid = mission.grid
+    for piece in room.furniture:
+        result = mission.run(area(centre(piece), surface=piece.name), start_xy=DOCK)
+        assert all(grid.is_free(cell) for cell in result.path)
+        # every point actually driven keeps clear of furniture and walls
+        for _, x, y in result.trajectory:
+            assert all(p.distance(x, y) >= 0.14 for p in room.furniture)
+            assert min(x, room.width_m - x, y, room.depth_m - y) >= 0.14
+
+
+def test_a_missing_age_refuses_without_moving(mission):
+    for bad in (area((1.2, 3.1), age=None), {k: v for k, v in area((1.2, 3.1)).items() if k != "age_seconds"}):
+        result = mission.run(bad, start_xy=DOCK)
+        assert result.status == REFUSED
+        assert "age" in result.reason
+        assert result.trajectory == [] and result.phrase is None
+
+
+def test_an_area_wider_than_the_robot_can_point_to_refuses(mission):
+    result = mission.run(area((1.2, 3.1), radius=1.5), start_xy=DOCK)
+    assert result.status == REFUSED and result.trajectory == []
+
+
+def test_a_boxed_in_item_refuses():
+    # An item in the middle of a big table: every spot within 1 m is furniture.
+    room = Room("box", 5.0, 4.0, (Furniture("big_table", (1.0, 4.0), (0.8, 3.2)),))
+    result = Mission(room).run(area((2.5, 2.0), surface="big_table"), start_xy=(0.4, 0.4))
+    assert result.status == REFUSED
+    assert "no free floor spot" in result.reason
+    assert result.trajectory == []
+
+
+def test_an_unreachable_spot_refuses():
+    # A wall of furniture splits the room; the item's side cannot be reached.
+    room = Room("split", 5.0, 4.0, (Furniture("divider", (2.4, 2.6), (0.0, 4.0)),))
+    result = Mission(room).run(area((4.0, 2.0), surface="floor"), start_xy=(1.0, 2.0))
+    assert result.status == REFUSED
+
+
+def test_it_stops_for_a_person_and_goes_on_when_they_leave(room):
+    mission = Mission(room)
+    item = centre(next(p for p in room.furniture if p.name == "coffee_table"))
+    free_run = mission.run(area(item), start_xy=DOCK)
+    # A person stands on the route for the first 20 s, then walks away.
+    midpoint = free_run.trajectory[len(free_run.trajectory) // 3][1:3]
+    person = SimulatedPerson(lambda t: midpoint if t < 20.0 else (4.8, 3.8))
+    result = mission.run(area(item), start_xy=DOCK, person=person)
+    assert result.status == ARRIVED
+    assert result.waited_s > 0
+    for t, x, y in result.trajectory:
+        p = person.position(t)
+        assert math.dist((x, y), p) > MissionConfig().stop_distance_m - 1e-9 or result_is_stationary(result, t)
+    assert result.duration_s >= free_run.duration_s + result.waited_s - 0.2
+
+
+def result_is_stationary(result, t):
+    """True if the rover did not move during the step ending at time t."""
+    times = [s[0] for s in result.trajectory]
+    k = times.index(t)
+    return k == 0 or result.trajectory[k][1:3] == result.trajectory[k - 1][1:3]
+
+
+def test_a_person_who_never_moves_leaves_the_rover_waiting_not_pushing(room):
+    mission = Mission(room, MissionConfig(max_wait_s=30.0))
+    item = centre(next(p for p in room.furniture if p.name == "coffee_table"))
+    free_run = mission.run(area(item), start_xy=DOCK)
+    midpoint = free_run.trajectory[len(free_run.trajectory) // 3][1:3]
+    result = mission.run(area(item), start_xy=DOCK, person=SimulatedPerson(lambda t: midpoint))
+    assert result.status == BLOCKED
+    assert result.phrase is None
+    assert all(math.dist(p[1:3], midpoint) >= 0.5 - 1e-9 for p in result.trajectory[1:])
+
+
+def test_it_never_goes_faster_than_the_limit(room):
+    mission = Mission(room)
+    result = mission.run(area((1.2, 3.1)), start_xy=DOCK)
+    for (t0, x0, y0), (t1, x1, y1) in zip(result.trajectory, result.trajectory[1:]):
+        assert math.hypot(x1 - x0, y1 - y0) <= MissionConfig().max_speed_mps * (t1 - t0) + 1e-9
+
+
+@pytest.mark.parametrize("name, surface, expected", [
+    ("your reading glasses", "coffee_table", "Your reading glasses should be around here, on the coffee table."),
+    ("the TV remote", "sideboard", "The TV remote should be around here, on the sideboard."),
+    ("wallet", None, "Your wallet should be around here."),
+    ("your door keys", "floor", "Your door keys should be around here, on the floor."),
+])
+def test_the_phrase(name, surface, expected):
+    assert phrase(name, surface) == expected
+
+
+def test_the_phrase_has_no_pronouns():
+    for name in ("your glasses", "your keys", "your phone"):
+        words = set(phrase(name, "dining_table").lower().rstrip(".").replace(",", "").split())
+        assert not words & {"it", "they", "them", "its", "their"}
+
+
+def test_arrival_says_the_phrase(room, mission):
+    result = mission.run(area((1.2, 3.1), display_name="your reading glasses"), start_xy=DOCK)
+    assert result.phrase == "Your reading glasses should be around here, on the coffee table."
+
+
+def test_a_dataclass_area_is_accepted(mission):
+    @dataclass(frozen=True)
+    class SearchArea:
+        item_id: str
+        centre_xy: tuple
+        height_m: float
+        radius_m: float
+        surface_name: str
+        age_seconds: float
+    result = mission.run(SearchArea("phone_mobile", (2.0, 1.3), 0.75, 0.2, "dining_table", 3.0), start_xy=DOCK)
+    assert result.status == ARRIVED
+    assert result.phrase == "Your phone should be around here, on the dining table."
+
+
+def test_a_start_inside_furniture_refuses(mission):
+    assert mission.run(area((1.2, 3.1)), start_xy=(1.2, 3.1)).status == REFUSED
+
+
+def test_grid_inflation_matches_the_robot():
+    room = load_room()
+    grid = Grid(room)
+    assert grid.inflation_m == pytest.approx(0.19)
+    assert not grid.free[grid.cell((0.1, 2.0))]  # too close to the west wall
+    assert grid.free[grid.cell(DOCK)]
+
+
+@pytest.mark.parametrize("bad", [
+    {"age_seconds": -1}, {"age_seconds": float("nan")}, {"age_seconds": 11},
+    {"radius_m": 0}, {"radius_m": float("inf")}, {"surface_assumed": True},
+    {"centre_xy": (float("nan"), 2)}, {"centre_xy": (-0.01, 2)},
+    {"centre_xy": (1,)}, {"age_seconds": True}, {"item_id": None},
+])
+def test_invalid_search_inputs_never_drive(mission, bad):
+    request = area((1.2, 3.1))
+    request.update(bad)
+    result = mission.run(request, DOCK)
+    assert result.status == REFUSED and not result.path and not result.phrase
+
+
+def test_cancellation_before_departure_and_during_motion(mission):
+    request = area((1.2, 3.1))
+    for deadline in (0, 1):
+        result = mission.run(request, DOCK, keep_going=lambda t: t < deadline)
+        assert result.status == "cancelled" and result.phrase is None
+        assert result.duration_s <= deadline
+        assert result.trajectory[-1][1:] != result.goal.xy
+
+
+def test_stop_if_occupancy_sensor_reports_invalid_data(mission):
+    result = mission.run(area((1.2, 3.1)), DOCK, person=SimulatedPerson(lambda t: (float("nan"), 0)))
+    assert result.status == BLOCKED
+    assert result.phrase is None
+    assert all((x, y) == DOCK for _, x, y in result.trajectory)

@@ -1,0 +1,78 @@
+{
+  "clear_40mm": {
+    "trials": 100,
+    "first_camera_reads": 80,
+    "first_camera_pose": {
+      "positions": 80,
+      "median_mm": 16.29,
+      "p95_mm": 47.49
+    },
+    "two_camera_pose": {
+      "positions": 62,
+      "median_mm": 0.37,
+      "p95_mm": 0.58
+    },
+    "first_camera_only": {
+      "positions": 18,
+      "median_mm": 36.18,
+      "p95_mm": 56.82
+    }
+  },
+  "clear_60mm": {
+    "trials": 100,
+    "first_camera_reads": 79,
+    "first_camera_pose": {
+      "positions": 79,
+      "median_mm": 5.01,
+      "p95_mm": 17.64
+    },
+    "two_camera_pose": {
+      "positions": 60,
+      "median_mm": 0.26,
+      "p95_mm": 0.41
+    },
+    "first_camera_only": {
+      "positions": 19,
+      "median_mm": 13.92,
+      "p95_mm": 23.18
+    }
+  },
+  "dim_blurred_40mm": {
+    "trials": 100,
+    "first_camera_reads": 69,
+    "first_camera_pose": {
+      "positions": 67,
+      "median_mm": 44.64,
+      "p95_mm": 188.06
+    },
+    "two_camera_pose": {
+      "positions": 58,
+      "median_mm": 0.46,
+      "p95_mm": 0.78
+    },
+    "first_camera_only": {
+      "positions": 11,
+      "median_mm": 146.78,
+      "p95_mm": 235.22
+    }
+  },
+  "dim_blurred_60mm": {
+    "trials": 100,
+    "first_camera_reads": 78,
+    "first_camera_pose": {
+      "positions": 77,
+      "median_mm": 13.77,
+      "p95_mm": 85.32
+    },
+    "two_camera_pose": {
+      "positions": 60,
+      "median_mm": 0.25,
+      "p95_mm": 0.51
+    },
+    "first_camera_only": {
+      "positions": 17,
+      "median_mm": 45.42,
+      "p95_mm": 122.67
+    }
+  }
+}

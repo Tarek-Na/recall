@@ -1,0 +1,48 @@
+{
+  "pair_probability": {
+    "four_wide": {
+      "keys": 0.0161,
+      "glasses": 0.7723,
+      "phone": 0.3062,
+      "remote": 0.4544
+    },
+    "three_wide_one_detail": {
+      "keys": 0.0151,
+      "glasses": 0.6651,
+      "phone": 0.2509,
+      "remote": 0.3715
+    },
+    "two_wide_two_detail": {
+      "keys": 0.0347,
+      "glasses": 0.5876,
+      "phone": 0.259,
+      "remote": 0.3187
+    }
+  },
+  "yaw_drift": {
+    "0.0": {
+      "pairs": 29,
+      "median_error_mm": 0.41,
+      "p95_error_mm": 0.89,
+      "rms_above_4px": 0
+    },
+    "0.25": {
+      "pairs": 29,
+      "median_error_mm": 3.14,
+      "p95_error_mm": 4.58,
+      "rms_above_4px": 0
+    },
+    "0.5": {
+      "pairs": 29,
+      "median_error_mm": 6.21,
+      "p95_error_mm": 8.83,
+      "rms_above_4px": 17
+    },
+    "1.0": {
+      "pairs": 29,
+      "median_error_mm": 12.28,
+      "p95_error_mm": 17.72,
+      "rms_above_4px": 29
+    }
+  }
+}

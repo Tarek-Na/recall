@@ -1,0 +1,222 @@
+{
+  "wordlist": {
+    "picker": "wordlist",
+    "threshold": 0.5,
+    "margin": 0.0,
+    "alone": {
+      "correct": 30,
+      "wrong": 0,
+      "asked": 16,
+      "n": 46,
+      "by_kind": {
+        "direct": {
+          "correct": 14,
+          "wrong": 0,
+          "asked": 0
+        },
+        "indirect": {
+          "correct": 0,
+          "wrong": 0,
+          "asked": 11
+        },
+        "misheard": {
+          "correct": 1,
+          "wrong": 0,
+          "asked": 5
+        },
+        "none": {
+          "correct": 15,
+          "wrong": 0,
+          "asked": 0
+        }
+      },
+      "mistakes": []
+    },
+    "with_wordlist": {
+      "correct": 30,
+      "wrong": 0,
+      "asked": 16,
+      "n": 46,
+      "by_kind": {
+        "direct": {
+          "correct": 14,
+          "wrong": 0,
+          "asked": 0
+        },
+        "indirect": {
+          "correct": 0,
+          "wrong": 0,
+          "asked": 11
+        },
+        "misheard": {
+          "correct": 1,
+          "wrong": 0,
+          "asked": 5
+        },
+        "none": {
+          "correct": 15,
+          "wrong": 0,
+          "asked": 0
+        }
+      },
+      "mistakes": []
+    },
+    "parameters": 0
+  },
+  "minilm": {
+    "picker": "minilm",
+    "threshold": 0.3592086434364319,
+    "margin": 0.0,
+    "alone": {
+      "correct": 37,
+      "wrong": 1,
+      "asked": 8,
+      "n": 46,
+      "by_kind": {
+        "direct": {
+          "correct": 12,
+          "wrong": 0,
+          "asked": 2
+        },
+        "indirect": {
+          "correct": 11,
+          "wrong": 0,
+          "asked": 0
+        },
+        "misheard": {
+          "correct": 0,
+          "wrong": 0,
+          "asked": 6
+        },
+        "none": {
+          "correct": 14,
+          "wrong": 1,
+          "asked": 0
+        }
+      },
+      "mistakes": [
+        {
+          "text": "I found my glasses, thanks",
+          "answer": null,
+          "picked": "glasses"
+        }
+      ]
+    },
+    "with_wordlist": {
+      "correct": 41,
+      "wrong": 0,
+      "asked": 5,
+      "n": 46,
+      "by_kind": {
+        "direct": {
+          "correct": 14,
+          "wrong": 0,
+          "asked": 0
+        },
+        "indirect": {
+          "correct": 11,
+          "wrong": 0,
+          "asked": 0
+        },
+        "misheard": {
+          "correct": 1,
+          "wrong": 0,
+          "asked": 5
+        },
+        "none": {
+          "correct": 15,
+          "wrong": 0,
+          "asked": 0
+        }
+      },
+      "mistakes": []
+    },
+    "parameters": 22713216,
+    "latency_4_threads": {
+      "median_ms": 20.890449998660188,
+      "max_ms": 31.22080000139249
+    },
+    "latency_8_threads": {
+      "median_ms": 22.410649999983434,
+      "max_ms": 70.64410000020871
+    }
+  },
+  "bge": {
+    "picker": "bge",
+    "threshold": -1.0,
+    "margin": 0.1,
+    "alone": {
+      "correct": 34,
+      "wrong": 1,
+      "asked": 11,
+      "n": 46,
+      "by_kind": {
+        "direct": {
+          "correct": 11,
+          "wrong": 0,
+          "asked": 3
+        },
+        "indirect": {
+          "correct": 9,
+          "wrong": 0,
+          "asked": 2
+        },
+        "misheard": {
+          "correct": 0,
+          "wrong": 0,
+          "asked": 6
+        },
+        "none": {
+          "correct": 14,
+          "wrong": 1,
+          "asked": 0
+        }
+      },
+      "mistakes": [
+        {
+          "text": "I found my glasses, thanks",
+          "answer": null,
+          "picked": "glasses"
+        }
+      ]
+    },
+    "with_wordlist": {
+      "correct": 39,
+      "wrong": 0,
+      "asked": 7,
+      "n": 46,
+      "by_kind": {
+        "direct": {
+          "correct": 14,
+          "wrong": 0,
+          "asked": 0
+        },
+        "indirect": {
+          "correct": 9,
+          "wrong": 0,
+          "asked": 2
+        },
+        "misheard": {
+          "correct": 1,
+          "wrong": 0,
+          "asked": 5
+        },
+        "none": {
+          "correct": 15,
+          "wrong": 0,
+          "asked": 0
+        }
+      },
+      "mistakes": []
+    },
+    "parameters": 33360000,
+    "latency_4_threads": {
+      "median_ms": 59.167299998080125,
+      "max_ms": 79.59959999789135
+    },
+    "latency_8_threads": {
+      "median_ms": 61.760799999319715,
+      "max_ms": 164.4336999997904
+    }
+  }
+}

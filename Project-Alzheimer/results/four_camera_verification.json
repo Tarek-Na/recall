@@ -1,0 +1,22 @@
+{
+  "sweeps_per_scenario": 300,
+  "seed": 62,
+  "cases": {
+    "true_item": {
+      "two_view_accepted": 298,
+      "three_view_accepted": 281
+    },
+    "unrelated_false_boxes": {
+      "two_view_accepted": 21,
+      "three_view_accepted": 0
+    },
+    "same_lookalike": {
+      "two_view_accepted": 298,
+      "three_view_accepted": 260
+    },
+    "delayed_views": {
+      "two_view_accepted": 0,
+      "three_view_accepted": 0
+    }
+  }
+}

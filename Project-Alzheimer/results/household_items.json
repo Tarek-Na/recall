@@ -1,0 +1,917 @@
+{
+  "dataset": "LVIS v1 validation with COCO 2017 person boxes",
+  "seed": 172,
+  "calibration_photos": 690,
+  "evaluation_photos": 679,
+  "extra_clothing_photos": 94,
+  "iou": 0.5,
+  "calibration_false_alarms_per_eligible_photo": 0.05,
+  "gpu": "Tesla T4",
+  "torch": "2.14.1+cu130",
+  "transformers": "5.24.1",
+  "rfdetr": "1.14.0",
+  "models": {
+    "google/owlv2-base-patch16-ensemble": {
+      "ms": 180.2,
+      "classes": {
+        "phone": {
+          "cutoff": 0.23686911,
+          "evaluation": {
+            "found": 28,
+            "total": 37,
+            "false_alarms": 2,
+            "eligible_photos": 72,
+            "alarms_on_verified_negatives": 0,
+            "verified_negative_photos": 41,
+            "positive_photos_with_hit": 25,
+            "positive_photos": 32
+          },
+          "calibration": {
+            "found": 31,
+            "total": 41,
+            "false_alarms": 3,
+            "eligible_photos": 73,
+            "alarms_on_verified_negatives": 0,
+            "verified_negative_photos": 40
+          }
+        },
+        "remote": {
+          "cutoff": 0.28388065,
+          "evaluation": {
+            "found": 36,
+            "total": 48,
+            "false_alarms": 4,
+            "eligible_photos": 65,
+            "alarms_on_verified_negatives": 1,
+            "verified_negative_photos": 40,
+            "positive_photos_with_hit": 22,
+            "positive_photos": 25
+          },
+          "calibration": {
+            "found": 54,
+            "total": 79,
+            "false_alarms": 3,
+            "eligible_photos": 68,
+            "alarms_on_verified_negatives": 0,
+            "verified_negative_photos": 42
+          }
+        },
+        "backpack": {
+          "cutoff": 0.29594159,
+          "evaluation": {
+            "found": 34,
+            "total": 55,
+            "false_alarms": 7,
+            "eligible_photos": 69,
+            "alarms_on_verified_negatives": 0,
+            "verified_negative_photos": 40,
+            "positive_photos_with_hit": 25,
+            "positive_photos": 30
+          },
+          "calibration": {
+            "found": 33,
+            "total": 72,
+            "false_alarms": 3,
+            "eligible_photos": 74,
+            "alarms_on_verified_negatives": 0,
+            "verified_negative_photos": 41
+          }
+        },
+        "handbag": {
+          "cutoff": 0.42435238,
+          "evaluation": {
+            "found": 15,
+            "total": 56,
+            "false_alarms": 3,
+            "eligible_photos": 70,
+            "alarms_on_verified_negatives": 0,
+            "verified_negative_photos": 41,
+            "positive_photos_with_hit": 15,
+            "positive_photos": 31
+          },
+          "calibration": {
+            "found": 18,
+            "total": 68,
+            "false_alarms": 3,
+            "eligible_photos": 72,
+            "alarms_on_verified_negatives": 1,
+            "verified_negative_photos": 42
+          }
+        },
+        "laptop": {
+          "cutoff": 0.26170811,
+          "evaluation": {
+            "found": 32,
+            "total": 32,
+            "false_alarms": 5,
+            "eligible_photos": 69,
+            "alarms_on_verified_negatives": 1,
+            "verified_negative_photos": 40,
+            "positive_photos_with_hit": 29,
+            "positive_photos": 29
+          },
+          "calibration": {
+            "found": 40,
+            "total": 42,
+            "false_alarms": 3,
+            "eligible_photos": 76,
+            "alarms_on_verified_negatives": 2,
+            "verified_negative_photos": 41
+          }
+        },
+        "book": {
+          "cutoff": 0.35420963,
+          "evaluation": {
+            "found": 10,
+            "total": 586,
+            "false_alarms": 5,
+            "eligible_photos": 65,
+            "alarms_on_verified_negatives": 0,
+            "verified_negative_photos": 40,
+            "positive_photos_with_hit": 7,
+            "positive_photos": 32
+          },
+          "calibration": {
+            "found": 24,
+            "total": 533,
+            "false_alarms": 3,
+            "eligible_photos": 65,
+            "alarms_on_verified_negatives": 0,
+            "verified_negative_photos": 41
+          }
+        },
+        "water bottle": {
+          "cutoff": 0.34235162,
+          "evaluation": {
+            "found": 32,
+            "total": 44,
+            "false_alarms": 2,
+            "eligible_photos": 65,
+            "alarms_on_verified_negatives": 0,
+            "verified_negative_photos": 40,
+            "positive_photos_with_hit": 21,
+            "positive_photos": 25
+          },
+          "calibration": {
+            "found": 30,
+            "total": 46,
+            "false_alarms": 3,
+            "eligible_photos": 66,
+            "alarms_on_verified_negatives": 0,
+            "verified_negative_photos": 41
+          }
+        },
+        "shirt": {
+          "cutoff": 0.17064616,
+          "evaluation": {
+            "found": 25,
+            "total": 107,
+            "false_alarms": 2,
+            "eligible_photos": 67,
+            "alarms_on_verified_negatives": 0,
+            "verified_negative_photos": 40,
+            "positive_photos_with_hit": 16,
+            "positive_photos": 30
+          },
+          "calibration": {
+            "found": 31,
+            "total": 99,
+            "false_alarms": 3,
+            "eligible_photos": 74,
+            "alarms_on_verified_negatives": 0,
+            "verified_negative_photos": 41
+          },
+          "clothing": {
+            "outside_person": {
+              "found": 0,
+              "total": 2
+            },
+            "overlap_person": {
+              "found": 25,
+              "total": 105
+            },
+            "additional_without_person": {
+              "found": 4,
+              "total": 45
+            }
+          }
+        },
+        "jacket": {
+          "cutoff": 0.22627032,
+          "evaluation": {
+            "found": 24,
+            "total": 85,
+            "false_alarms": 3,
+            "eligible_photos": 65,
+            "alarms_on_verified_negatives": 0,
+            "verified_negative_photos": 40,
+            "positive_photos_with_hit": 15,
+            "positive_photos": 27
+          },
+          "calibration": {
+            "found": 26,
+            "total": 93,
+            "false_alarms": 3,
+            "eligible_photos": 64,
+            "alarms_on_verified_negatives": 0,
+            "verified_negative_photos": 40
+          },
+          "clothing": {
+            "outside_person": {
+              "found": 0,
+              "total": 5
+            },
+            "overlap_person": {
+              "found": 24,
+              "total": 80
+            },
+            "additional_without_person": {
+              "found": 5,
+              "total": 48
+            }
+          }
+        },
+        "shoe": {
+          "cutoff": 0.22439517,
+          "evaluation": {
+            "found": 33,
+            "total": 140,
+            "false_alarms": 1,
+            "eligible_photos": 72,
+            "alarms_on_verified_negatives": 0,
+            "verified_negative_photos": 40,
+            "positive_photos_with_hit": 18,
+            "positive_photos": 36
+          },
+          "calibration": {
+            "found": 29,
+            "total": 150,
+            "false_alarms": 3,
+            "eligible_photos": 73,
+            "alarms_on_verified_negatives": 0,
+            "verified_negative_photos": 40
+          },
+          "clothing": {
+            "outside_person": {
+              "found": 2,
+              "total": 19
+            },
+            "overlap_person": {
+              "found": 31,
+              "total": 121
+            },
+            "additional_without_person": {
+              "found": 91,
+              "total": 124
+            }
+          }
+        }
+      }
+    },
+    "rfdetr-small": {
+      "ms": 82,
+      "classes": {
+        "phone": {
+          "cutoff": 0.47557929,
+          "evaluation": {
+            "found": 28,
+            "total": 37,
+            "false_alarms": 3,
+            "eligible_photos": 72,
+            "alarms_on_verified_negatives": 0,
+            "verified_negative_photos": 41,
+            "positive_photos_with_hit": 25,
+            "positive_photos": 32
+          },
+          "calibration": {
+            "found": 26,
+            "total": 41,
+            "false_alarms": 3,
+            "eligible_photos": 73,
+            "alarms_on_verified_negatives": 0,
+            "verified_negative_photos": 40
+          }
+        },
+        "remote": {
+          "cutoff": 0.2910645,
+          "evaluation": {
+            "found": 43,
+            "total": 48,
+            "false_alarms": 12,
+            "eligible_photos": 65,
+            "alarms_on_verified_negatives": 0,
+            "verified_negative_photos": 40,
+            "positive_photos_with_hit": 24,
+            "positive_photos": 25
+          },
+          "calibration": {
+            "found": 54,
+            "total": 79,
+            "false_alarms": 3,
+            "eligible_photos": 68,
+            "alarms_on_verified_negatives": 0,
+            "verified_negative_photos": 42
+          }
+        },
+        "backpack": {
+          "cutoff": 0.45534253,
+          "evaluation": {
+            "found": 27,
+            "total": 55,
+            "false_alarms": 1,
+            "eligible_photos": 69,
+            "alarms_on_verified_negatives": 0,
+            "verified_negative_photos": 40,
+            "positive_photos_with_hit": 20,
+            "positive_photos": 30
+          },
+          "calibration": {
+            "found": 28,
+            "total": 72,
+            "false_alarms": 3,
+            "eligible_photos": 74,
+            "alarms_on_verified_negatives": 2,
+            "verified_negative_photos": 41
+          }
+        },
+        "handbag": {
+          "cutoff": 0.48747453,
+          "evaluation": {
+            "found": 31,
+            "total": 56,
+            "false_alarms": 6,
+            "eligible_photos": 70,
+            "alarms_on_verified_negatives": 1,
+            "verified_negative_photos": 41,
+            "positive_photos_with_hit": 22,
+            "positive_photos": 31
+          },
+          "calibration": {
+            "found": 28,
+            "total": 68,
+            "false_alarms": 3,
+            "eligible_photos": 72,
+            "alarms_on_verified_negatives": 1,
+            "verified_negative_photos": 42
+          }
+        },
+        "laptop": {
+          "cutoff": 0.3768943,
+          "evaluation": {
+            "found": 32,
+            "total": 32,
+            "false_alarms": 5,
+            "eligible_photos": 69,
+            "alarms_on_verified_negatives": 1,
+            "verified_negative_photos": 40,
+            "positive_photos_with_hit": 29,
+            "positive_photos": 29
+          },
+          "calibration": {
+            "found": 38,
+            "total": 42,
+            "false_alarms": 3,
+            "eligible_photos": 76,
+            "alarms_on_verified_negatives": 0,
+            "verified_negative_photos": 41
+          }
+        },
+        "book": {
+          "cutoff": 0.56500185,
+          "evaluation": {
+            "found": 17,
+            "total": 586,
+            "false_alarms": 1,
+            "eligible_photos": 65,
+            "alarms_on_verified_negatives": 0,
+            "verified_negative_photos": 40,
+            "positive_photos_with_hit": 12,
+            "positive_photos": 32
+          },
+          "calibration": {
+            "found": 36,
+            "total": 533,
+            "false_alarms": 3,
+            "eligible_photos": 65,
+            "alarms_on_verified_negatives": 0,
+            "verified_negative_photos": 41
+          }
+        }
+      }
+    },
+    "openmmlab-community/mm_grounding_dino_tiny_o365v1_goldg": {
+      "ms": 366.1,
+      "classes": {
+        "phone": {
+          "cutoff": 0.47560534,
+          "evaluation": {
+            "found": 25,
+            "total": 37,
+            "false_alarms": 3,
+            "eligible_photos": 72,
+            "alarms_on_verified_negatives": 1,
+            "verified_negative_photos": 41,
+            "positive_photos_with_hit": 24,
+            "positive_photos": 32
+          },
+          "calibration": {
+            "found": 28,
+            "total": 41,
+            "false_alarms": 3,
+            "eligible_photos": 73,
+            "alarms_on_verified_negatives": 1,
+            "verified_negative_photos": 40
+          }
+        },
+        "remote": {
+          "cutoff": 0.32338011,
+          "evaluation": {
+            "found": 33,
+            "total": 48,
+            "false_alarms": 10,
+            "eligible_photos": 65,
+            "alarms_on_verified_negatives": 4,
+            "verified_negative_photos": 40,
+            "positive_photos_with_hit": 23,
+            "positive_photos": 25
+          },
+          "calibration": {
+            "found": 51,
+            "total": 79,
+            "false_alarms": 3,
+            "eligible_photos": 68,
+            "alarms_on_verified_negatives": 3,
+            "verified_negative_photos": 42
+          }
+        },
+        "backpack": {
+          "cutoff": 0.33025515,
+          "evaluation": {
+            "found": 31,
+            "total": 55,
+            "false_alarms": 7,
+            "eligible_photos": 69,
+            "alarms_on_verified_negatives": 3,
+            "verified_negative_photos": 40,
+            "positive_photos_with_hit": 26,
+            "positive_photos": 30
+          },
+          "calibration": {
+            "found": 37,
+            "total": 72,
+            "false_alarms": 3,
+            "eligible_photos": 74,
+            "alarms_on_verified_negatives": 3,
+            "verified_negative_photos": 41
+          }
+        },
+        "handbag": {
+          "cutoff": 0.50097656,
+          "evaluation": {
+            "found": 10,
+            "total": 56,
+            "false_alarms": 3,
+            "eligible_photos": 70,
+            "alarms_on_verified_negatives": 1,
+            "verified_negative_photos": 41,
+            "positive_photos_with_hit": 9,
+            "positive_photos": 31
+          },
+          "calibration": {
+            "found": 15,
+            "total": 68,
+            "false_alarms": 3,
+            "eligible_photos": 72,
+            "alarms_on_verified_negatives": 1,
+            "verified_negative_photos": 42
+          }
+        },
+        "laptop": {
+          "cutoff": 0.36568317,
+          "evaluation": {
+            "found": 31,
+            "total": 32,
+            "false_alarms": 2,
+            "eligible_photos": 69,
+            "alarms_on_verified_negatives": 2,
+            "verified_negative_photos": 40,
+            "positive_photos_with_hit": 28,
+            "positive_photos": 29
+          },
+          "calibration": {
+            "found": 40,
+            "total": 42,
+            "false_alarms": 3,
+            "eligible_photos": 76,
+            "alarms_on_verified_negatives": 3,
+            "verified_negative_photos": 41
+          }
+        },
+        "book": {
+          "cutoff": 0.4330222,
+          "evaluation": {
+            "found": 12,
+            "total": 586,
+            "false_alarms": 5,
+            "eligible_photos": 65,
+            "alarms_on_verified_negatives": 2,
+            "verified_negative_photos": 40,
+            "positive_photos_with_hit": 10,
+            "positive_photos": 32
+          },
+          "calibration": {
+            "found": 20,
+            "total": 533,
+            "false_alarms": 3,
+            "eligible_photos": 65,
+            "alarms_on_verified_negatives": 2,
+            "verified_negative_photos": 41
+          }
+        },
+        "water bottle": {
+          "cutoff": 0.54576993,
+          "evaluation": {
+            "found": 22,
+            "total": 44,
+            "false_alarms": 6,
+            "eligible_photos": 65,
+            "alarms_on_verified_negatives": 5,
+            "verified_negative_photos": 40,
+            "positive_photos_with_hit": 19,
+            "positive_photos": 25
+          },
+          "calibration": {
+            "found": 28,
+            "total": 46,
+            "false_alarms": 3,
+            "eligible_photos": 66,
+            "alarms_on_verified_negatives": 1,
+            "verified_negative_photos": 41
+          }
+        },
+        "shirt": {
+          "cutoff": 0.38214141,
+          "evaluation": {
+            "found": 33,
+            "total": 107,
+            "false_alarms": 3,
+            "eligible_photos": 67,
+            "alarms_on_verified_negatives": 2,
+            "verified_negative_photos": 40,
+            "positive_photos_with_hit": 25,
+            "positive_photos": 30
+          },
+          "calibration": {
+            "found": 30,
+            "total": 99,
+            "false_alarms": 3,
+            "eligible_photos": 74,
+            "alarms_on_verified_negatives": 2,
+            "verified_negative_photos": 41
+          },
+          "clothing": {
+            "outside_person": {
+              "found": 0,
+              "total": 2
+            },
+            "overlap_person": {
+              "found": 33,
+              "total": 105
+            },
+            "additional_without_person": {
+              "found": 4,
+              "total": 45
+            }
+          }
+        },
+        "jacket": {
+          "cutoff": 0.4073334,
+          "evaluation": {
+            "found": 3,
+            "total": 85,
+            "false_alarms": 0,
+            "eligible_photos": 65,
+            "alarms_on_verified_negatives": 0,
+            "verified_negative_photos": 40,
+            "positive_photos_with_hit": 2,
+            "positive_photos": 27
+          },
+          "calibration": {
+            "found": 2,
+            "total": 93,
+            "false_alarms": 3,
+            "eligible_photos": 64,
+            "alarms_on_verified_negatives": 2,
+            "verified_negative_photos": 40
+          },
+          "clothing": {
+            "outside_person": {
+              "found": 0,
+              "total": 5
+            },
+            "overlap_person": {
+              "found": 3,
+              "total": 80
+            },
+            "additional_without_person": {
+              "found": 9,
+              "total": 48
+            }
+          }
+        },
+        "shoe": {
+          "cutoff": 0.38676342,
+          "evaluation": {
+            "found": 80,
+            "total": 140,
+            "false_alarms": 4,
+            "eligible_photos": 72,
+            "alarms_on_verified_negatives": 0,
+            "verified_negative_photos": 40,
+            "positive_photos_with_hit": 36,
+            "positive_photos": 36
+          },
+          "calibration": {
+            "found": 77,
+            "total": 150,
+            "false_alarms": 3,
+            "eligible_photos": 73,
+            "alarms_on_verified_negatives": 1,
+            "verified_negative_photos": 40
+          },
+          "clothing": {
+            "outside_person": {
+              "found": 7,
+              "total": 19
+            },
+            "overlap_person": {
+              "found": 73,
+              "total": 121
+            },
+            "additional_without_person": {
+              "found": 71,
+              "total": 124
+            }
+          }
+        }
+      }
+    },
+    "google/owlv2-large-patch14-ensemble": {
+      "ms": 523.1,
+      "classes": {
+        "phone": {
+          "cutoff": 0.2724115,
+          "evaluation": {
+            "found": 24,
+            "total": 37,
+            "false_alarms": 2,
+            "eligible_photos": 72,
+            "alarms_on_verified_negatives": 0,
+            "verified_negative_photos": 41,
+            "positive_photos_with_hit": 22,
+            "positive_photos": 32
+          },
+          "calibration": {
+            "found": 28,
+            "total": 41,
+            "false_alarms": 3,
+            "eligible_photos": 73,
+            "alarms_on_verified_negatives": 0,
+            "verified_negative_photos": 40
+          }
+        },
+        "remote": {
+          "cutoff": 0.25497246,
+          "evaluation": {
+            "found": 38,
+            "total": 48,
+            "false_alarms": 7,
+            "eligible_photos": 65,
+            "alarms_on_verified_negatives": 1,
+            "verified_negative_photos": 40,
+            "positive_photos_with_hit": 21,
+            "positive_photos": 25
+          },
+          "calibration": {
+            "found": 59,
+            "total": 79,
+            "false_alarms": 3,
+            "eligible_photos": 68,
+            "alarms_on_verified_negatives": 0,
+            "verified_negative_photos": 42
+          }
+        },
+        "backpack": {
+          "cutoff": 0.33491567,
+          "evaluation": {
+            "found": 26,
+            "total": 55,
+            "false_alarms": 5,
+            "eligible_photos": 69,
+            "alarms_on_verified_negatives": 0,
+            "verified_negative_photos": 40,
+            "positive_photos_with_hit": 20,
+            "positive_photos": 30
+          },
+          "calibration": {
+            "found": 22,
+            "total": 72,
+            "false_alarms": 3,
+            "eligible_photos": 74,
+            "alarms_on_verified_negatives": 0,
+            "verified_negative_photos": 41
+          }
+        },
+        "handbag": {
+          "cutoff": 0.28338459,
+          "evaluation": {
+            "found": 16,
+            "total": 56,
+            "false_alarms": 6,
+            "eligible_photos": 70,
+            "alarms_on_verified_negatives": 1,
+            "verified_negative_photos": 41,
+            "positive_photos_with_hit": 13,
+            "positive_photos": 31
+          },
+          "calibration": {
+            "found": 17,
+            "total": 68,
+            "false_alarms": 3,
+            "eligible_photos": 72,
+            "alarms_on_verified_negatives": 0,
+            "verified_negative_photos": 42
+          }
+        },
+        "laptop": {
+          "cutoff": 0.33654907,
+          "evaluation": {
+            "found": 29,
+            "total": 32,
+            "false_alarms": 2,
+            "eligible_photos": 69,
+            "alarms_on_verified_negatives": 0,
+            "verified_negative_photos": 40,
+            "positive_photos_with_hit": 27,
+            "positive_photos": 29
+          },
+          "calibration": {
+            "found": 38,
+            "total": 42,
+            "false_alarms": 3,
+            "eligible_photos": 76,
+            "alarms_on_verified_negatives": 0,
+            "verified_negative_photos": 41
+          }
+        },
+        "book": {
+          "cutoff": 0.37341872,
+          "evaluation": {
+            "found": 7,
+            "total": 586,
+            "false_alarms": 0,
+            "eligible_photos": 65,
+            "alarms_on_verified_negatives": 0,
+            "verified_negative_photos": 40,
+            "positive_photos_with_hit": 5,
+            "positive_photos": 32
+          },
+          "calibration": {
+            "found": 21,
+            "total": 533,
+            "false_alarms": 3,
+            "eligible_photos": 65,
+            "alarms_on_verified_negatives": 0,
+            "verified_negative_photos": 41
+          }
+        },
+        "water bottle": {
+          "cutoff": 0.27308947,
+          "evaluation": {
+            "found": 22,
+            "total": 44,
+            "false_alarms": 2,
+            "eligible_photos": 65,
+            "alarms_on_verified_negatives": 0,
+            "verified_negative_photos": 40,
+            "positive_photos_with_hit": 15,
+            "positive_photos": 25
+          },
+          "calibration": {
+            "found": 27,
+            "total": 46,
+            "false_alarms": 3,
+            "eligible_photos": 66,
+            "alarms_on_verified_negatives": 0,
+            "verified_negative_photos": 41
+          }
+        },
+        "shirt": {
+          "cutoff": 0.16708273,
+          "evaluation": {
+            "found": 25,
+            "total": 107,
+            "false_alarms": 1,
+            "eligible_photos": 67,
+            "alarms_on_verified_negatives": 0,
+            "verified_negative_photos": 40,
+            "positive_photos_with_hit": 17,
+            "positive_photos": 30
+          },
+          "calibration": {
+            "found": 33,
+            "total": 99,
+            "false_alarms": 3,
+            "eligible_photos": 74,
+            "alarms_on_verified_negatives": 0,
+            "verified_negative_photos": 41
+          },
+          "clothing": {
+            "outside_person": {
+              "found": 0,
+              "total": 2
+            },
+            "overlap_person": {
+              "found": 25,
+              "total": 105
+            },
+            "additional_without_person": {
+              "found": 6,
+              "total": 45
+            }
+          }
+        },
+        "jacket": {
+          "cutoff": 0.21304953,
+          "evaluation": {
+            "found": 27,
+            "total": 85,
+            "false_alarms": 5,
+            "eligible_photos": 65,
+            "alarms_on_verified_negatives": 0,
+            "verified_negative_photos": 40,
+            "positive_photos_with_hit": 16,
+            "positive_photos": 27
+          },
+          "calibration": {
+            "found": 28,
+            "total": 93,
+            "false_alarms": 3,
+            "eligible_photos": 64,
+            "alarms_on_verified_negatives": 0,
+            "verified_negative_photos": 40
+          },
+          "clothing": {
+            "outside_person": {
+              "found": 0,
+              "total": 5
+            },
+            "overlap_person": {
+              "found": 27,
+              "total": 80
+            },
+            "additional_without_person": {
+              "found": 11,
+              "total": 48
+            }
+          }
+        },
+        "shoe": {
+          "cutoff": 0.20850107,
+          "evaluation": {
+            "found": 10,
+            "total": 140,
+            "false_alarms": 0,
+            "eligible_photos": 72,
+            "alarms_on_verified_negatives": 0,
+            "verified_negative_photos": 40,
+            "positive_photos_with_hit": 5,
+            "positive_photos": 36
+          },
+          "calibration": {
+            "found": 4,
+            "total": 150,
+            "false_alarms": 3,
+            "eligible_photos": 73,
+            "alarms_on_verified_negatives": 0,
+            "verified_negative_photos": 40
+          },
+          "clothing": {
+            "outside_person": {
+              "found": 0,
+              "total": 19
+            },
+            "overlap_person": {
+              "found": 10,
+              "total": 121
+            },
+            "additional_without_person": {
+              "found": 92,
+              "total": 124
+            }
+          }
+        }
+      }
+    }
+  }
+}

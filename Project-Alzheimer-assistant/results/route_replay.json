@@ -1,0 +1,458 @@
+{
+  "words_phrase": {
+    "counts": {
+      "right": 34,
+      "missed": 36,
+      "correct_abstention": 30
+    },
+    "errors": [
+      [
+        "I can't read the newspaper, where are my reading things",
+        "glasses",
+        null
+      ],
+      [
+        "everything looks blurry, I need the things for my eyes",
+        "glasses",
+        null
+      ],
+      [
+        "I want to read my book but I can't see the words",
+        "glasses",
+        null
+      ],
+      [
+        "where are the things I wear on my nose",
+        "glasses",
+        null
+      ],
+      [
+        "I need my lenses with the frames",
+        "glasses",
+        null
+      ],
+      [
+        "the letters are too small, where is my eyewear",
+        "glasses",
+        null
+      ],
+      [
+        "where are my glossies",
+        "glasses",
+        null
+      ],
+      [
+        "I can't find my classes",
+        "glasses",
+        null
+      ],
+      [
+        "I need to lock the front door but I can't find the thing to lock it",
+        "keys",
+        null
+      ],
+      [
+        "how do I open the door, where is the thing for the lock",
+        "keys",
+        null
+      ],
+      [
+        "I can't get into the shed, where did I put the bunch with the metal tag",
+        "keys",
+        null
+      ],
+      [
+        "where is the ring with all the little metal things for the doors",
+        "keys",
+        null
+      ],
+      [
+        "I want to start the car but I need the thing for the ignition",
+        "keys",
+        null
+      ],
+      [
+        "I can't find my kiss",
+        "keys",
+        null
+      ],
+      [
+        "where did I put the keez",
+        "keys",
+        null
+      ],
+      [
+        "I want to call my daughter but I don't know where the thing I call with is",
+        "phone",
+        null
+      ],
+      [
+        "where is the thing I send messages with",
+        "phone",
+        null
+      ],
+      [
+        "I need to ring my son, where did I leave it",
+        "phone",
+        null
+      ],
+      [
+        "where's the little screen I talk to my family on",
+        "phone",
+        null
+      ],
+      [
+        "I want to look at the photos of my grandchildren on my device",
+        "phone",
+        null
+      ],
+      [
+        "where is my fone",
+        "phone",
+        null
+      ],
+      [
+        "I can't find my foam",
+        "phone",
+        null
+      ],
+      [
+        "I want to change the channel, where is the thing for the TV",
+        "remote",
+        null
+      ],
+      [
+        "the television is too loud and I can't find the thing to turn it down",
+        "remote",
+        null
+      ],
+      [
+        "how do I switch on the telly, where is the little box with buttons",
+        "remote",
+        null
+      ],
+      [
+        "I want to watch the news, where's the thing with the buttons",
+        "remote",
+        null
+      ],
+      [
+        "where is the remoat",
+        "remote",
+        null
+      ],
+      [
+        "I can't find the re mote",
+        "remote",
+        null
+      ],
+      [
+        "I need to pay the delivery man, where is my money",
+        "wallet",
+        null
+      ],
+      [
+        "where did I put my cards and cash",
+        "wallet",
+        null
+      ],
+      [
+        "I want to go shopping but I can't find the thing with my bank card",
+        "wallet",
+        null
+      ],
+      [
+        "where is the leather thing I keep my money in",
+        "wallet",
+        null
+      ],
+      [
+        "I need my ID card, where's the thing I keep it in",
+        "wallet",
+        null
+      ],
+      [
+        "where is my wallit",
+        "wallet",
+        null
+      ],
+      [
+        "I can't find my walled",
+        "wallet",
+        null
+      ],
+      [
+        "where did I put my pers",
+        "wallet",
+        null
+      ]
+    ]
+  },
+  "words_heard": {
+    "counts": {
+      "right": 40,
+      "missed": 30,
+      "correct_abstention": 30
+    },
+    "errors": [
+      [
+        "I can't read the newspaper, where are my reading things?",
+        "glasses",
+        null
+      ],
+      [
+        "Everything looks blurry. I need the things for my eyes.",
+        "glasses",
+        null
+      ],
+      [
+        "I want to read my book but I can't see the words.",
+        "glasses",
+        null
+      ],
+      [
+        "Where are the things I wear on my nose?",
+        "glasses",
+        null
+      ],
+      [
+        "I need my lenses with the frames.",
+        "glasses",
+        null
+      ],
+      [
+        "The letters are too small. Where is my eye where?",
+        "glasses",
+        null
+      ],
+      [
+        "Where are my glosses?",
+        "glasses",
+        null
+      ],
+      [
+        "I can't find my classes.",
+        "glasses",
+        null
+      ],
+      [
+        "Have you seen my curing?",
+        "keys",
+        null
+      ],
+      [
+        "I need to lock the front door but I can't find the thing to lock it.",
+        "keys",
+        null
+      ],
+      [
+        "How do I open the door? Where is the thing for the lock?",
+        "keys",
+        null
+      ],
+      [
+        "I can't get into the shed, where did I put the bunch with the metal tag?",
+        "keys",
+        null
+      ],
+      [
+        "Where is the ring with all the little metal things for the doors?",
+        "keys",
+        null
+      ],
+      [
+        "I want to start the car but I need the thing for the ignition.",
+        "keys",
+        null
+      ],
+      [
+        "I can't find my kiss.",
+        "keys",
+        null
+      ],
+      [
+        "I want to call my daughter but I don't know where the thing I call with is.",
+        "phone",
+        null
+      ],
+      [
+        "Where is the thing I send messages with?",
+        "phone",
+        null
+      ],
+      [
+        "I need to ring my son, where did I leave it?",
+        "phone",
+        null
+      ],
+      [
+        "Where's the little screen I talk to my family on?",
+        "phone",
+        null
+      ],
+      [
+        "I want to look at the photos of my grandchildren on my device.",
+        "phone",
+        null
+      ],
+      [
+        "I want to change the channel. Where is the thing for the TV?",
+        "remote",
+        null
+      ],
+      [
+        "The television is too loud and I can't find the thing to turn it down.",
+        "remote",
+        null
+      ],
+      [
+        "How do I switch on the tele? Where is the little box with buttons?",
+        "remote",
+        null
+      ],
+      [
+        "I want to watch the news, where's the thing with the buttons?",
+        "remote",
+        null
+      ],
+      [
+        "I need to pay the delivery man. Where is my money?",
+        "wallet",
+        null
+      ],
+      [
+        "Where did I put my cards and cash?",
+        "wallet",
+        null
+      ],
+      [
+        "I want to go shopping but I can't find the thing with my bank card.",
+        "wallet",
+        null
+      ],
+      [
+        "Where is the leather thing I keep my money in?",
+        "wallet",
+        null
+      ],
+      [
+        "I need my ID card, where's the thing I keep it in?",
+        "wallet",
+        null
+      ],
+      [
+        "I can't find my walled.",
+        "wallet",
+        null
+      ]
+    ]
+  },
+  "words_minilm_phrase": {
+    "counts": {
+      "right": 58,
+      "missed": 12,
+      "correct_abstention": 30
+    },
+    "errors": [
+      [
+        "where are my glossies",
+        "glasses",
+        null
+      ],
+      [
+        "I can't find my classes",
+        "glasses",
+        null
+      ],
+      [
+        "I can't find my kiss",
+        "keys",
+        null
+      ],
+      [
+        "where did I put the keez",
+        "keys",
+        null
+      ],
+      [
+        "where is my fone",
+        "phone",
+        null
+      ],
+      [
+        "I can't find my foam",
+        "phone",
+        null
+      ],
+      [
+        "where is the remoat",
+        "remote",
+        null
+      ],
+      [
+        "I can't find the re mote",
+        "remote",
+        null
+      ],
+      [
+        "I need to pay the delivery man, where is my money",
+        "wallet",
+        null
+      ],
+      [
+        "where is my wallit",
+        "wallet",
+        null
+      ],
+      [
+        "I can't find my walled",
+        "wallet",
+        null
+      ],
+      [
+        "where did I put my pers",
+        "wallet",
+        null
+      ]
+    ]
+  },
+  "words_minilm_heard": {
+    "counts": {
+      "right": 64,
+      "missed": 6,
+      "correct_abstention": 30
+    },
+    "errors": [
+      [
+        "Where are my glosses?",
+        "glasses",
+        null
+      ],
+      [
+        "I can't find my classes.",
+        "glasses",
+        null
+      ],
+      [
+        "Have you seen my curing?",
+        "keys",
+        null
+      ],
+      [
+        "I can't find my kiss.",
+        "keys",
+        null
+      ],
+      [
+        "I need to pay the delivery man. Where is my money?",
+        "wallet",
+        null
+      ],
+      [
+        "I can't find my walled.",
+        "wallet",
+        null
+      ]
+    ]
+  }
+}

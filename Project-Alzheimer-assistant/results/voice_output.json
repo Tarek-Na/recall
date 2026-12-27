@@ -1,0 +1,226 @@
+{
+  "Microsoft David Desktop x1.0": {
+    "median_generation_s": 0.653333499999917,
+    "errors": 1,
+    "words": 63,
+    "words_per_minute": 164.89732125192896,
+    "samples": [
+      {
+        "input": "I can see your reading glasses now, on the dining table.",
+        "heard": "I can see your reading glasses now, on the dining table.",
+        "seconds": 0.7307670999998663,
+        "duration": 4.0587301587301585,
+        "errors": 0,
+        "words": 11
+      },
+      {
+        "input": "Are you looking for your door keys?",
+        "heard": "Are you looking for your door keys?",
+        "seconds": 0.5874770999998873,
+        "duration": 2.504126984126984,
+        "errors": 0,
+        "words": 7
+      },
+      {
+        "input": "I last saw your phone on the kitchen counter, about ten minutes ago.",
+        "heard": "I last saw your phone on the kitchen counter about 10 minutes ago.",
+        "seconds": 0.581247699999949,
+        "duration": 4.74875283446712,
+        "errors": 0,
+        "words": 13
+      },
+      {
+        "input": "I don't know where to find your wallet.",
+        "heard": "I don't know where to find your wallet.",
+        "seconds": 0.5064335000001847,
+        "duration": 2.834013605442177,
+        "errors": 0,
+        "words": 8
+      },
+      {
+        "input": "The TV remote should be around here, on the coffee table.",
+        "heard": "The TV remote should be around here, on the coffee table.",
+        "seconds": 0.7191898999999466,
+        "duration": 4.328843537414966,
+        "errors": 0,
+        "words": 11
+      },
+      {
+        "input": "I can see a phone on the sideboard, but I can't tell whose.",
+        "heard": "I can see a phone on the sideboard, but I can't tell who's.",
+        "seconds": 0.8423325000003388,
+        "duration": 4.448888888888889,
+        "errors": 1,
+        "words": 13
+      }
+    ]
+  },
+  "Microsoft Zira Desktop x1.0": {
+    "median_generation_s": 0.4773365000000922,
+    "errors": 1,
+    "words": 63,
+    "words_per_minute": 167.15868934784265,
+    "samples": [
+      {
+        "input": "I can see your reading glasses now, on the dining table.",
+        "heard": "I can see your reading glasses now, on the dining table.",
+        "seconds": 0.7173173000001043,
+        "duration": 4.078684807256236,
+        "errors": 0,
+        "words": 11
+      },
+      {
+        "input": "Are you looking for your door keys?",
+        "heard": "Are you looking for your door keys?",
+        "seconds": 0.5249226999999337,
+        "duration": 2.5941950113378685,
+        "errors": 0,
+        "words": 7
+      },
+      {
+        "input": "I last saw your phone on the kitchen counter, about ten minutes ago.",
+        "heard": "I last saw your phone on the kitchen counter about 10 minutes ago.",
+        "seconds": 0.46570500000007087,
+        "duration": 4.753741496598639,
+        "errors": 0,
+        "words": 13
+      },
+      {
+        "input": "I don't know where to find your wallet.",
+        "heard": "I don't know where to find your wallet.",
+        "seconds": 0.48896800000011353,
+        "duration": 2.684126984126984,
+        "errors": 0,
+        "words": 8
+      },
+      {
+        "input": "The TV remote should be around here, on the coffee table.",
+        "heard": "The TV remote should be around here, on the coffee table.",
+        "seconds": 0.45783510000001115,
+        "duration": 4.263809523809524,
+        "errors": 0,
+        "words": 11
+      },
+      {
+        "input": "I can see a phone on the sideboard, but I can't tell whose.",
+        "heard": "I can see a phone on the sideboard, but I can't tell who's.",
+        "seconds": 0.44212960000004387,
+        "duration": 4.238684807256236,
+        "errors": 1,
+        "words": 13
+      }
+    ]
+  },
+  "Piper Lessac x1.0": {
+    "median_generation_s": 1.7649008999999296,
+    "errors": 1,
+    "words": 63,
+    "words_per_minute": 245.9463367277384,
+    "samples": [
+      {
+        "input": "I can see your reading glasses now, on the dining table.",
+        "heard": "I can see your reading glasses now on the dining table.",
+        "seconds": 1.7674074999999903,
+        "duration": 2.914104308390023,
+        "errors": 0,
+        "words": 11
+      },
+      {
+        "input": "Are you looking for your door keys?",
+        "heard": "Are you looking for your door keys?",
+        "seconds": 1.573112300000048,
+        "duration": 1.799546485260771,
+        "errors": 0,
+        "words": 7
+      },
+      {
+        "input": "I last saw your phone on the kitchen counter, about ten minutes ago.",
+        "heard": "I last saw your phone on the kitchen counter about 10 minutes ago.",
+        "seconds": 2.1302623999999923,
+        "duration": 3.300861678004535,
+        "errors": 0,
+        "words": 13
+      },
+      {
+        "input": "I don't know where to find your wallet.",
+        "heard": "I don't know where to find your wallet.",
+        "seconds": 1.8153824999999415,
+        "duration": 1.6467573696145126,
+        "errors": 0,
+        "words": 8
+      },
+      {
+        "input": "The TV remote should be around here, on the coffee table.",
+        "heard": "The TV remote should be around here, on the coffee table.",
+        "seconds": 1.762394299999869,
+        "duration": 3.006984126984127,
+        "errors": 0,
+        "words": 11
+      },
+      {
+        "input": "I can see a phone on the sideboard, but I can't tell whose.",
+        "heard": "I can see a phone on the sideboard, but I can't tell who's.",
+        "seconds": 1.6720391999997446,
+        "duration": 2.7009523809523808,
+        "errors": 1,
+        "words": 13
+      }
+    ]
+  },
+  "Piper Lessac x0.9": {
+    "median_generation_s": 1.8322327500000029,
+    "errors": 1,
+    "words": 63,
+    "words_per_minute": 238.8606767848136,
+    "samples": [
+      {
+        "input": "I can see your reading glasses now, on the dining table.",
+        "heard": "I can see your reading glasses now on the dining table.",
+        "seconds": 1.7927475000001323,
+        "duration": 2.9373242630385485,
+        "errors": 0,
+        "words": 11
+      },
+      {
+        "input": "Are you looking for your door keys?",
+        "heard": "Are you looking for your door keys?",
+        "seconds": 1.5655664000000797,
+        "duration": 1.799546485260771,
+        "errors": 0,
+        "words": 7
+      },
+      {
+        "input": "I last saw your phone on the kitchen counter, about ten minutes ago.",
+        "heard": "I last saw your phone on the kitchen counter about 10 minutes ago.",
+        "seconds": 1.8974214999998367,
+        "duration": 3.2687528344671204,
+        "errors": 0,
+        "words": 13
+      },
+      {
+        "input": "I don't know where to find your wallet.",
+        "heard": "I don't know where to find your wallet.",
+        "seconds": 1.7125120999999126,
+        "duration": 1.8459863945578232,
+        "errors": 0,
+        "words": 8
+      },
+      {
+        "input": "The TV remote should be around here, on the coffee table.",
+        "heard": "The TV remote should be around here on the coffee table.",
+        "seconds": 1.9312396000000263,
+        "duration": 3.0650340136054424,
+        "errors": 0,
+        "words": 11
+      },
+      {
+        "input": "I can see a phone on the sideboard, but I can't tell whose.",
+        "heard": "I can see a phone on the sideboard, but I can't tell who's.",
+        "seconds": 1.8717179999998734,
+        "duration": 2.908480725623583,
+        "errors": 1,
+        "words": 13
+      }
+    ]
+  }
+}
