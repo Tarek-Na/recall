@@ -33,8 +33,12 @@ def scenarios():
             start = home.xy
             home.clock.advance(delay)
 
+            moved_at = []
+
             def move_remote(elapsed):
-                if elapsed == 2.:
+                # Fire once, on the first control step at or after 2 s.
+                if not moved_at and elapsed >= 2.:
+                    moved_at.append(elapsed)
                     home.pipeline.detector.move("remote", default_room().point_on("kitchen_counter"))
                 return True
 

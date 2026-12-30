@@ -4,26 +4,36 @@ Recall helps someone find a misplaced object in one room. Cameras estimate where
 
 ## Try it
 
-Open [Recall.html](Recall.html) directly in a browser. Select a request, then press **Play trip** or scrub the timeline. The page contains six recorded simulations. It needs no server, network or camera.
+Open [Recall.html](Recall.html) directly in a browser. Select a request, then press **Play trip** or scrub the timeline. The page contains seven recorded simulations. It needs no server, network or camera.
 
 Choose **Moved remote** to see the rover stop when the remote moves from the coffee table to the kitchen counter two seconds into the trip. The amber circle shows the original search area.
 
 ### Fresh checkout
 
-Use Python 3.13 and run these commands from the repository root in PowerShell.
+Use Python 3.13 or newer (development uses 3.14).
+Run these commands from the repository root in PowerShell.
 The simulator, SQLite storage and quick checks run locally with synthetic inputs.
 The perception package requires OpenCV 4 for iterative lens undistortion.
 
 ```powershell
 py -3.13 -m venv .venv
 $py = ".\.venv\Scripts\python.exe"
-& $py -m pip install -e ".\Project-Alzheimer[test]" Pillow
+& $py -m pip install -e ".\Project-Alzheimer[test]" -e ".\Project-Alzheimer-assistant[test]" -e ".\Project-Alzheimer-rover[test]" Pillow
 & $py verify_recall.py --quick
 & $py recall_demo.py --interactive
 ```
 
-On Linux or macOS, use `python3.13 -m venv .venv` and `.venv/bin/python`
-with the same arguments. Run `python verify_recall.py` in the activated
+On Linux or macOS, use Python 3.13 or newer (development uses 3.14).
+From the repository root, run the following commands.
+
+```bash
+python3 -m venv .venv
+.venv/bin/python -m pip install -e "./Project-Alzheimer[test]" -e "./Project-Alzheimer-assistant[test]" -e "./Project-Alzheimer-rover[test]" Pillow
+.venv/bin/python verify_recall.py --quick
+.venv/bin/python recall_demo.py --interactive
+```
+
+Run `python verify_recall.py` in the activated
 environment for the full suite. The three projects share this environment,
 but their tests run in separate processes to isolate the `experiments` modules.
 
@@ -49,7 +59,7 @@ The simulator checks the target before departure, once per simulated second duri
 
 One matching single-camera sighting can bridge one intermediate sweep. At arrival the simulator discards any pending views from the drive and collects fresh evidence while stationary. A conflicting position, lost identity or fewer than two working cameras stops the trip without an arrival announcement. A brief miss by one of two confirmed lookalikes leaves the identity unresolved.
 
-Run `& $py evaluate_guidance.py` to compare phone and remote scenarios on four furniture surfaces. An arrival counts only if the true item lies inside the requested area, the rover stops within 1 m and faces the item within 30 degrees. An arrival for an indistinguishable pair counts as wrong. The report's `injected` count records how often the trip reached the two-second mark when a move or camera failure was introduced.
+Run `& $py evaluate_guidance.py` to compare phone and remote scenarios on four furniture surfaces. An arrival counts only if the true item lies inside the requested area and the rover's simulated end pose is within 1 m of the item and faces it within 30 degrees. The rover turns in place toward the item before the arrival check, so that time is included in the trip. Localization is perfect in the simulator, so the heading criterion checks the planner and turn logic, not a real pose estimate. An arrival for an indistinguishable pair counts as wrong. The report's `injected` count records how often the trip reached the two-second mark when a move or camera failure was introduced.
 
 | Scenario | Correct arrivals | Stopped during mission | No destination |
 |---|---:|---:|---:|
@@ -59,14 +69,14 @@ Run `& $py evaluate_guidance.py` to compare phone and remote scenarios on four f
 | Ideal detections, all cameras offline | 0 | 8 | 0 |
 | Ideal detections, two identical phones | 0 | 0 | 4 |
 | Noisy detections, stationary phone | 15 | 3 | 2 |
-| Noisy detections, stationary remote | 16 | 4 | 0 |
+| Noisy detections, stationary remote | 15 | 5 | 0 |
 | Noisy detections, one camera blocked, phone | 8 | 10 | 2 |
-| Noisy detections, one camera blocked, remote | 11 | 9 | 0 |
+| Noisy detections, one camera blocked, remote | 10 | 10 | 0 |
 | Noisy detections, item moved across room | 0 | 38 | 2 |
 | Noisy detections, all cameras offline | 0 | 38 | 2 |
 | Noisy detections, two identical phones | 0 | 3 | 17 |
 
-The noisy tests use five seeds per surface, OWLv2 size curves, simulated appearance vectors and independent misses. Correct trips increased from 13 to 50 of 80 stationary and blocked-camera requests. The simulator stopped on all 34 noisy moves and all 34 noisy outages that actually occurred. The remaining six requests in each group ended before the event.
+The noisy tests use five seeds per surface, OWLv2 size curves, simulated appearance vectors and independent misses. Correct trips increased from 13 to 48 of 80 stationary and blocked-camera requests; the figure was 50 before the final turn was simulated, which adds one more confirmation sweep before arrival. The simulator stopped on all 34 noisy moves and all 34 noisy outages that actually occurred. The remaining six requests in each group ended before the event. The counts behind every table in this section are in [results/](results/), written with `--json`.
 
 ### Persistent misses and phone identity
 

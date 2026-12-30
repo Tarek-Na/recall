@@ -1,0 +1,55 @@
+{
+  "arguments": {
+    "correlated": false,
+    "seed_start": 0,
+    "tag_mm": 55,
+    "scale": 2,
+    "blur": 0.55
+  },
+  "results": [
+    {
+      "mode": "tag",
+      "label": "phone",
+      "case": "stationary",
+      "counts": {
+        "correct": 20
+      }
+    },
+    {
+      "mode": "tag",
+      "label": "phone",
+      "case": "one_blocked",
+      "counts": {
+        "correct": 17,
+        "target_lost": 3,
+        "injected": 20
+      }
+    },
+    {
+      "mode": "tag",
+      "label": "phone",
+      "case": "moved",
+      "counts": {
+        "target_lost": 20,
+        "injected": 20
+      }
+    },
+    {
+      "mode": "tag",
+      "label": "phone",
+      "case": "outage",
+      "counts": {
+        "target_lost": 20,
+        "injected": 20
+      }
+    },
+    {
+      "mode": "tag",
+      "label": "phone",
+      "case": "two_phones",
+      "counts": {
+        "correct": 20
+      }
+    }
+  ]
+}
