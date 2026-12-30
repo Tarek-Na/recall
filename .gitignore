@@ -51,3 +51,4 @@ Recall-voice-lines/
 
 # Claude -> Codex task handoffs
 .handoff/
+.pytest-*/

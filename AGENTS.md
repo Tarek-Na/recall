@@ -48,5 +48,5 @@ Claude Code plans and reviews; you implement. Tasks arrive as files in `.handoff
 1. Do only what the task asks. Stay inside the listed files unless the task allows otherwise; if you need to go outside them, stop and say why.
 2. For a behaviour fix, write a failing test first.
 3. Run the "Done when" commands and the related test files.
-4. Do not commit, push, change branches or install packages unless the task says so.
+4. Do not commit, push, change branches or install packages unless the task says so. Run pytest with `-p no:cacheprovider --basetemp=.handoff/tmp/pytest` (the sandbox cannot use the system temp folder), and delete `.handoff/tmp` and any other scratch folder you created before finishing: folders created by the sandbox cannot be deleted by the user's own account.
 5. Finish with a short report: files changed, tests run with their pass/fail counts, anything left undone or uncertain. If the task gave a result file path, write the report there too.

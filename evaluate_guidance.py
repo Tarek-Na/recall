@@ -3,18 +3,19 @@ import argparse
 from collections import Counter
 from dataclasses import replace
 from functools import partial
+import json
 import math
+from pathlib import Path
 
 import cv2
 import numpy as np
 
 from recall_demo import DEFAULT_ROOM_FILE, simulated_home
-from experiments.key_tag_geometry import ID, render
 from perception.config import RoomConfig
 from perception.detection.item_tags import ItemTagDetector
 from perception.detection.mock import DetectorProfile, MockDetector, SceneObject, TYPICAL_OBJECT_SIZES_M
 from perception.geometry.camera import CameraIntrinsics
-from perception.simulation import default_room
+from perception.simulation import PHONE_MARKER_ID, default_room, render_marker_view
 
 
 class TaggedPhoneScene(MockDetector):
@@ -25,15 +26,15 @@ class TaggedPhoneScene(MockDetector):
         self.side_m = side_m
         self.blur = blur
         self.angle = self.rng.uniform(0, 360)
-        self.reader = ItemTagDetector(MockDetector(self.cameras), {ID: ("phone", np.ones(1))},
-                                      "DICT_4X4_50")
+        self.reader = ItemTagDetector(MockDetector(self.cameras),
+                                      {PHONE_MARKER_ID: ("phone", np.ones(1))}, "DICT_4X4_50")
 
     def detect(self, frame, camera_name, timestamp):
         # The second phone is unmarked. It contributes no marker pixels.
         target = next(obj for obj in self.objects if obj.item_id == "target")
         centre = target.position_world + [0, 0, .015]
-        image = render(self.cameras[camera_name], centre, self.side_m, self.angle,
-                       self.rng, self.blur, 1.)
+        image = render_marker_view(self.cameras[camera_name], centre, self.side_m, self.angle,
+                                   self.rng, self.blur, 1.)
         return [] if image is None else self.reader.detect(image, camera_name, timestamp)
 
 
@@ -54,10 +55,10 @@ def outcome(trip, true_point):
     if trip.status != "arrived":
         assert trip.phrase is None
         return trip.status
-    x, y = trip.goal.xy
+    _, x, y = trip.trajectory[-1]
     bearing = math.atan2(true_point[1] - y, true_point[0] - x)
-    error = abs(math.degrees(math.remainder(bearing - trip.goal.yaw_rad, 2 * math.pi)))
-    correct = math.dist(trip.goal.xy, true_point[:2]) <= 1. and error <= 30
+    error = abs(math.degrees(math.remainder(bearing - trip.yaw_rad, 2 * math.pi)))
+    correct = math.dist((x, y), true_point[:2]) <= 1. and error <= 30
     return "correct" if correct else "wrong"
 
 
@@ -79,8 +80,8 @@ def trial(label, surface, case, seed, *, perfect, correlated=False, tag=None):
     with simulated_home(objects=objects, seed=seed, perfect=perfect, **options) as home:
         def change(elapsed):
             nonlocal point, injected
-            if elapsed == 2.:
-                injected = case in ("moved", "one_blocked", "outage")
+            if not injected and elapsed >= 2. and case in ("moved", "one_blocked", "outage"):
+                injected = True
                 if case == "moved":
                     point = other
                     home.pipeline.detector.move("target", point)
@@ -98,7 +99,17 @@ def trial(label, surface, case, seed, *, perfect, correlated=False, tag=None):
         return result, injected
 
 
-def run(*, correlated=False, seed_start=0, tag_mm=None, scale=1, blur=.55):
+def write_json(path, arguments, counts_by_case):
+    results = [
+        {"mode": mode, "label": label, "case": case, "counts": counts}
+        for (mode, label, case), counts in counts_by_case.items()
+    ]
+    document = {"arguments": arguments, "results": results}
+    Path(path).write_text(json.dumps(document, indent=2) + "\n", encoding="utf-8")
+
+
+def run(*, correlated=False, seed_start=0, tag_mm=None, scale=1, blur=.55, json_path=None):
+    counts_by_case = {}
     surfaces = ("coffee_table", "dining_table", "sideboard", "kitchen_counter")
     tag = tag_options(tag_mm, scale, blur) if tag_mm else None
     if tag:
@@ -121,6 +132,11 @@ def run(*, correlated=False, seed_start=0, tag_mm=None, scale=1, blur=.55):
                     counts["injected"] = sum(injected for _, injected in results)
                 mode = "tag" if tag else "perfect" if perfect else "correlated" if correlated else "noisy"
                 print(mode, label, case, dict(counts), flush=True)
+                counts_by_case[mode, label, case] = dict(counts)
+    if json_path is not None:
+        arguments = dict(correlated=correlated, seed_start=seed_start, tag_mm=tag_mm,
+                         scale=scale, blur=blur)
+        write_json(json_path, arguments, counts_by_case)
 
 
 if __name__ == "__main__":
@@ -132,5 +148,6 @@ if __name__ == "__main__":
     parser.add_argument("--scale", type=int, choices=[1, 2], default=1, help="Tag camera scale")
     parser.add_argument("--blur", type=float, default=.55, help="Tag image Gaussian blur in pixels")
     parser.add_argument("--seed-start", type=int, default=0, help="First of five noisy seeds")
+    parser.add_argument("--json", dest="json_path", type=Path, help="Write run arguments and counts to PATH")
     run(**vars(parser.parse_args()))
 

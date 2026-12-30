@@ -6,7 +6,6 @@ import numpy as np
 import pytest
 
 from experiments.key_camera_layouts import layouts
-from experiments.key_tag_geometry import render
 from perception.clock import ManualClock
 from perception.config import RoomConfig
 from perception.detection.base import Detection
@@ -15,7 +14,7 @@ from perception.geometry.calibration import marker_corner_points
 from perception.geometry.camera import CameraIntrinsics
 from perception.geometry.tag_position import estimate_tag_centre
 from perception.run import build_runtime
-from perception.simulation import default_room
+from perception.simulation import default_room, render_marker_view as render
 from perception.storage import ItemStore
 
 
