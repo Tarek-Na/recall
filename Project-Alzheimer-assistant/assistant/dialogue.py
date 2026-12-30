@@ -22,11 +22,6 @@ class Dialogue:
         pending, self.pending = self.pending, None
         if not 0 <= self.now() - self.started < self.timeout_s:
             pending = None
-        if ((words and words[0] in {"no", "not", "stop"})
-                or "cancel" in words
-                or i._has_any(words, ("do not find", "do not look", "do not need",
-                                      "do not want", "stop looking", "cancel search"))):
-            return self.assistant.answer(i.Intent(i.CANCEL, heard=text))
         items = self.assistant.store.items()
         if phrase in {"yes", "yes please", "correct", "that is right"}:
             if pending and pending.kind == i.CONFIRM and set(pending.item_ids) <= {

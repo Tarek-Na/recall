@@ -54,6 +54,44 @@ def test_found_or_never_mind_cancels(text):
     assert resolve(text).kind == I.CANCEL
 
 
+@pytest.mark.parametrize("text, item_id", [
+    ("Have you found my glasses?", "glasses_reading"),
+    ("Did you find my phone?", "phone_mobile"),
+    ("Has anyone found my keys?", "keys_house"),
+    ("Not sure where I put my keys", "keys_house"),
+    ("No, where are my keys?", "keys_house"),
+    ("Where are my glasses? I found my keys", "glasses_reading"),
+    ("I found my keys. Where are my glasses?", "glasses_reading"),
+    ("I found my keys where are my glasses", "glasses_reading"),
+    ("Where are my glasses and I found my keys", "glasses_reading"),
+])
+def test_search_requests_with_negative_or_found_phrases(text, item_id):
+    items = [
+        {"item_id": "glasses_reading", "label": "glasses"},
+        {"item_id": "keys_house", "label": "keys"},
+        {"item_id": "phone_mobile", "label": "phone"},
+    ]
+    result = resolve(text, items)
+    assert result.kind == I.FIND
+    assert result.item_ids == (item_id,)
+
+
+@pytest.mark.parametrize("text", [
+    "no", "no thanks", "not now", "stop", "stop looking", "no, that's not it",
+    "not my phone", "no phone", "stop looking for my phone",
+    "Where are my keys? I found my keys",
+    "Where are my keys? I found them",
+])
+def test_refusals_still_cancel(text):
+    assert resolve(text).kind == I.CANCEL
+
+
+def test_found_clause_cannot_select_a_pair_of_glasses():
+    result = resolve("Where are my glasses? I found my reading glasses", TWO_GLASSES)
+    assert result.kind == I.CLARIFY
+    assert set(result.options) == {"glasses_reading", "glasses_sun"}
+
+
 def test_an_untracked_thing_is_refused_not_guessed():
     assert resolve("where is my umbrella").kind == I.UNSUPPORTED
 
