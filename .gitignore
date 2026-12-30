@@ -48,3 +48,6 @@ Recall-voice-lines/
 *.db
 *.wav
 *.log
+
+# Claude -> Codex task handoffs
+.handoff/
