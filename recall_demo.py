@@ -11,6 +11,7 @@ import time
 import numpy as np
 
 ROOT = Path(__file__).resolve().parent
+# These path inserts only serve uninstalled checkouts.
 for project in ("Project-Alzheimer-assistant", "Project-Alzheimer-rover", "Project-Alzheimer"):
     sys.path.insert(0, str(ROOT / project))
 
