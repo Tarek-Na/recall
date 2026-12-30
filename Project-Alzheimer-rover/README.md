@@ -37,6 +37,23 @@ assistant.
   start is not free floor.
 - **Waits for people.** If a person stays in the way for `max_wait_s` (120 s),
   the result is `BLOCKED`, with no phrase and no squeezing past.
+  Person and target waits have separate timers. A successful move or turn
+  resets the person timer. A callback result other than `WAIT_FOR_TARGET`
+  resets the target timer. Reaching `max_wait_s` for target confirmation
+  ends the trip with `TARGET_LOST`.
+- **Trip limit.** `MissionConfig.max_duration_s` defaults to 600 seconds of
+  simulated time, including waits and turns. At the limit the rover stops
+  at its current pose with `BLOCKED` and reason "trip took too long".
+  It skips the arrival phrase.
+- **Final turn.** `Mission.run` accepts `start_yaw_rad` (default 0.0). The rover
+  faces each translation step's direction. At the last waypoint it turns in
+  place along the shortest arc toward `goal.yaw_rad`. The turn takes `dt_s`
+  steps at up to `MissionConfig.max_yaw_rate_rps` (default 1.0 rad/s).
+  Both limits must be finite and positive. Cancellation, target checks and
+  person stops apply throughout the turn. The arrival check starts once the
+  rover faces the item.
+  `result.headings` records one yaw in radians per `(t, x, y)` trajectory
+  entry. `result.yaw_rad` gives the last heading, or `None` on refusal.
 - Invalid person coordinates also produce `BLOCKED`. An optional
   `Mission.run(..., keep_going=callback)` checks the elapsed simulation time
   before each step, including waiting. Returning false stops the trip with
@@ -59,7 +76,7 @@ All distances are settings: `MissionConfig`, `StandoffPolicy`, and `Grid`
 Use the perception project's venv. The only dependency is numpy.
 
 ```bash
-python -m pytest                          # 44 tests
+python -m pytest
 python -m experiments.position_error      # results/POSITION_ERROR.md (several minutes)
 ```
 

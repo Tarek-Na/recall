@@ -5,7 +5,7 @@ import numpy as np
 import pytest
 
 from rover import Mission, MissionConfig, SimulatedPerson, load_room
-from rover.mission import ARRIVED, BLOCKED, REFUSED, phrase
+from rover.mission import ARRIVED, BLOCKED, CANCELLED, REFUSED, TARGET_LOST, WAIT_FOR_TARGET, phrase
 from rover.planner import StandoffPolicy
 from rover.world import Furniture, Grid, Room
 
@@ -226,3 +226,99 @@ def test_stop_if_occupancy_sensor_reports_invalid_data(mission):
     assert result.status == BLOCKED
     assert result.phrase is None
     assert all((x, y) == DOCK for _, x, y in result.trajectory)
+
+
+@pytest.mark.parametrize("target_first", [False, True])
+def test_person_and_target_have_independent_wait_budgets(room, target_first):
+    mission = Mission(room, MissionConfig(dt_s=1.0, max_wait_s=120.0))
+
+    def check_target(t, arriving):
+        if (t < 119 if target_first else t == 119):
+            return WAIT_FOR_TARGET
+
+    def position(t):
+        blocked = t == 120 if target_first else t <= 119
+        return DOCK if blocked else (4.8, 3.8)
+
+    result = mission.run(area((1.2, 3.1)), DOCK, SimulatedPerson(position),
+                         check_target=check_target)
+    assert result.status == ARRIVED, result.reason
+    assert result.waited_s == 120
+
+
+def test_confirmation_resets_target_wait_even_while_person_blocks(room):
+    mission = Mission(room, MissionConfig(dt_s=1.0, max_wait_s=2.0))
+    person = SimulatedPerson(lambda t: DOCK if t == 2 else (4.8, 3.8))
+    result = mission.run(area((1.2, 3.1)), DOCK, person,
+                         check_target=lambda t, arriving: WAIT_FOR_TARGET if t in (0, 2) else None)
+    assert result.status == ARRIVED
+    assert result.waited_s == 3
+
+
+def test_intermittent_blockage_hits_trip_limit(room):
+    mission = Mission(room, MissionConfig(dt_s=0.1, max_wait_s=1.0, max_duration_s=0.55))
+    person = SimulatedPerson(lambda t: DOCK if t in (0.1, 0.3, 0.5) else (4.8, 3.8))
+    result = mission.run(area((1.2, 3.1)), DOCK, person)
+    assert result.status == BLOCKED and result.reason == "trip took too long"
+    assert result.duration_s == result.trajectory[-1][0] == 0.55
+    assert result.phrase is None
+    assert result.waited_s == pytest.approx(0.3)
+    assert result.trajectory[-1][1:] == result.trajectory[-2][1:] != DOCK
+
+
+def test_half_turn_before_arrival(room):
+    cfg = MissionConfig(max_yaw_rate_rps=0.5)
+    mission = Mission(room, cfg)
+    request = area((1.2, 3.1))
+    goal, _, _ = mission.plan(request, DOCK)
+    start_yaw = goal.yaw_rad - math.pi
+    checks = []
+    result = mission.run(request, goal.xy, start_yaw_rad=start_yaw,
+                         check_target=lambda t, arriving: checks.append((t, arriving)))
+    assert result.status == ARRIVED
+    assert len(result.headings) == len(result.trajectory)
+    assert result.headings[0] == start_yaw
+    assert result.yaw_rad == result.headings[-1] == pytest.approx(goal.yaw_rad, abs=1e-6)
+    assert result.duration_s >= math.pi / cfg.max_yaw_rate_rps
+    assert all(step[1:] == goal.xy for step in result.trajectory)
+    assert checks == [(step[0], False) for step in result.trajectory[:-1]] + [(result.duration_s, True)]
+    for before, after in zip(result.headings, result.headings[1:]):
+        change = abs(math.remainder(after - before, math.tau))
+        assert change <= cfg.max_yaw_rate_rps * cfg.dt_s + 1e-9
+
+
+def test_turn_waits_for_person_and_target_then_can_be_cancelled(mission):
+    request = area((1.2, 3.1))
+    goal, _, _ = mission.plan(request, DOCK)
+    person = SimulatedPerson(lambda t: goal.xy if t == 0.1 else (4.8, 3.8))
+    result = mission.run(request, goal.xy, person, start_yaw_rad=goal.yaw_rad - 1,
+                         check_target=lambda t, arriving: WAIT_FOR_TARGET if t == 0.2 else None,
+                         keep_going=lambda t: t < 0.4)
+    assert result.status == CANCELLED and result.phrase is None
+    assert result.waited_s == pytest.approx(0.2)
+    assert result.headings[:2] == [goal.yaw_rad - 1] * 2
+    assert result.headings[2] == result.headings[3]
+    assert result.yaw_rad == pytest.approx(goal.yaw_rad - 0.8)
+
+
+def test_driving_tracks_step_direction(mission):
+    result = mission.run(area((1.2, 3.1)), DOCK, start_yaw_rad=0.7)
+    assert result.headings[0] == 0.7
+    for previous, step, yaw in zip(result.trajectory, result.trajectory[1:], result.headings[1:]):
+        if step[1:] != previous[1:]:
+            assert yaw == pytest.approx(math.atan2(step[2] - previous[2], step[1] - previous[1]))
+    assert result.yaw_rad == pytest.approx(result.goal.yaw_rad, abs=1e-6)
+
+
+@pytest.mark.parametrize("field", ["max_duration_s", "max_yaw_rate_rps"])
+@pytest.mark.parametrize("value", [0, -1, math.inf, math.nan])
+def test_new_mission_limits_must_be_finite_and_positive(field, value):
+    with pytest.raises(ValueError):
+        MissionConfig(**{field: value})
+
+
+@pytest.mark.parametrize("yaw", [math.inf, math.nan])
+def test_invalid_start_heading_refuses_without_motion(mission, yaw):
+    result = mission.run(area((1.2, 3.1)), DOCK, start_yaw_rad=yaw)
+    assert result.status == REFUSED
+    assert result.trajectory == result.headings == [] and result.yaw_rad is None
