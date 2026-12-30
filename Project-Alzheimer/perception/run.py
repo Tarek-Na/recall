@@ -34,6 +34,10 @@ from .storage import DEFAULT_VISIBLE_TIMEOUT_S, ItemStore
 log = logging.getLogger("perception")
 
 
+class SweepFailure(RuntimeError):
+    """Too many consecutive sweeps raised exceptions."""
+
+
 def _capture_cohort(times, max_skew):
     """Select the largest coherent group, preferring the latest group on ties."""
     ordered = sorted(times, key=times.get)
@@ -155,13 +159,21 @@ class Runtime:
     def run(self, sweeps: int | None = None, sleep: Callable = time.sleep) -> int:
         """Sweep until interrupted, or ``sweeps`` times. Returns how many ran."""
         interval = self.config.runtime.sweep_interval_s
+        limit = self.config.runtime.max_consecutive_failures
+        failures = 0
         done = 0
         while sweeps is None or done < sweeps:
             started = self.clock.now()
             try:
                 self.sweep()
-            except Exception:  # one bad frame or a detector hiccup must not end the night
+            except Exception as error:
+                failures += 1
+                if failures >= limit:
+                    log.exception("%d consecutive sweeps failed: %s", failures, error)
+                    raise SweepFailure(f"{failures} consecutive sweeps failed") from error
                 log.exception("sweep failed; continuing")
+            else:
+                failures = 0
             done += 1
             if sweeps is not None and done >= sweeps:
                 break
@@ -266,6 +278,11 @@ def build_runtime(config: RoomConfig, *, detector=None, sources=None, store=None
 
 
 def main(argv=None) -> int:
+    """Run the server and return its exit code.
+
+    1 means startup failed, 2 means the configuration is missing or invalid,
+    and 3 means consecutive sweep failures reached the configured limit.
+    """
     parser = argparse.ArgumentParser(prog="python -m perception.run", description=__doc__.splitlines()[0])
     parser.add_argument("--config", required=True, help="the installation's room.json")
     parser.add_argument("--sweeps", type=int, default=None, help="stop after this many sweeps")
@@ -304,6 +321,9 @@ def main(argv=None) -> int:
              f"a sweep every {config.runtime.sweep_interval_s:g} s, events to {config.runtime.database}")
     try:
         runtime.run(options.sweeps)
+    except SweepFailure as error:
+        log.error("stopping after %s", error)
+        return 3
     except KeyboardInterrupt:
         log.info("stopping")
     finally:

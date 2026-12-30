@@ -389,8 +389,11 @@ still there, with no new event, or looked for for `lost_after_s` and then
 recorded as gone. Each camera dropping out and coming back is logged once.
 "In view" means field of view only: furniture in the way is not modelled.
 
-A detector failure costs only the camera it happened on; any other failure in a
-sweep is logged and the loop carries on. On the development laptop's CPU one
+The server logs each exception that escapes a sweep. A successful sweep resets
+the failure count, even when every camera is skipped. After 10 consecutive
+failures by default, the server closes the streams and database and exits with
+code 3 so a service manager can restart it. Set `runtime.max_consecutive_failures`
+to a positive integer to change the limit. On the development laptop's CPU one
 sweep of four cameras takes about 45 s with OWLv2, so the live loop belongs on
 the RTX 4060/4070; `--sweeps` with video files is the way to try a
 configuration out anywhere.

@@ -198,8 +198,13 @@ class RuntimeConfig:
     aruco_dictionary: str = DEFAULT_DICTIONARY
     max_inter_camera_skew_s: float | None = None
     """Optional maximum capture-time spread for cameras fused in one sweep."""
+    max_consecutive_failures: int = 10
+    """Consecutive sweep exceptions that stop the server."""
 
     def __post_init__(self) -> None:
+        limit = self.max_consecutive_failures
+        if isinstance(limit, bool) or not isinstance(limit, int) or limit < 1:
+            raise ValueError(f"runtime max_consecutive_failures must be a positive integer, got {limit!r}")
         skew = self.max_inter_camera_skew_s
         if skew is not None and (
             isinstance(skew, bool) or not isinstance(skew, (int, float))
@@ -220,6 +225,7 @@ class RuntimeConfig:
         return {
             "streams": dict(self.streams),
             "sweep_interval_s": self.sweep_interval_s,
+            "max_consecutive_failures": self.max_consecutive_failures,
             "database": self.database,
             "max_frame_age_s": self.max_frame_age_s,
             "drift_check_interval_s": self.drift_check_interval_s,
@@ -236,6 +242,7 @@ class RuntimeConfig:
         return cls(
             streams={str(name): source for name, source in data.get("streams", {}).items()},
             sweep_interval_s=float(data.get("sweep_interval_s", defaults.sweep_interval_s)),
+            max_consecutive_failures=data.get("max_consecutive_failures", defaults.max_consecutive_failures),
             database=str(data.get("database", defaults.database)),
             max_frame_age_s=float(data.get("max_frame_age_s", defaults.max_frame_age_s)),
             drift_check_interval_s=float(data.get("drift_check_interval_s", defaults.drift_check_interval_s)),
