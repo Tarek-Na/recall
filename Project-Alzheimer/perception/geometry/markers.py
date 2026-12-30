@@ -27,7 +27,7 @@ def aruco_dictionary(name: str = DEFAULT_DICTIONARY):
         raise ValueError(f"unknown ArUco dictionary {name!r}, e.g. {DEFAULT_DICTIONARY}") from None
 
 
-def detect_markers(image, dictionary=None) -> dict[int, np.ndarray]:
+def detect_markers(image, dictionary=None, *, perimeter_reference_px=None) -> dict[int, np.ndarray]:
     """ArUco corners from pixels, in whatever order the detector returns them.
 
     ``dictionary`` is a dictionary name such as ``"DICT_4X4_50"`` or an OpenCV
@@ -47,6 +47,11 @@ def detect_markers(image, dictionary=None) -> dict[int, np.ndarray]:
     if dictionary is None or isinstance(dictionary, str):
         dictionary = aruco_dictionary(dictionary or DEFAULT_DICTIONARY)
     parameters = cv2.aruco.DetectorParameters()
+    if perimeter_reference_px is not None:
+        # OpenCV expresses the minimum contour perimeter as a fraction of the
+        # longer image dimension. Preserve the pixel floor on larger streams.
+        extent = max(image.shape[:2])
+        parameters.minMarkerPerimeterRate *= min(1., perimeter_reference_px / extent)
     parameters.cornerRefinementMethod = cv2.aruco.CORNER_REFINE_SUBPIX
     detector = cv2.aruco.ArucoDetector(dictionary, parameters)
     grey = image if image.ndim == 2 else cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)

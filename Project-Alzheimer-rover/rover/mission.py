@@ -26,6 +26,8 @@ ARRIVED = "arrived"
 REFUSED = "refused"
 BLOCKED = "blocked"
 CANCELLED = "cancelled"
+TARGET_LOST = "target_lost"
+WAIT_FOR_TARGET = "wait_for_target"
 
 # Clearance kept around the reported item spot while driving, beyond the
 # stand-off, so a straight move between grid cells cannot clip it.
@@ -100,7 +102,14 @@ class Mission:
         self.grid = grid or Grid(room)
 
     def run(self, area, start_xy, person: SimulatedPerson | None = None, *,
-            keep_going: Callable[[float], bool] | None = None) -> MissionResult:
+            keep_going: Callable[[float], bool] | None = None,
+            check_target: Callable[[float, bool], str | None] | None = None) -> MissionResult:
+        """Check the target before each step and again before speaking on arrival.
+
+        The callback receives elapsed seconds and an arrival flag. A reason
+        stops the trip at its current position. None permits it to continue.
+        WAIT_FOR_TARGET holds position and retries, including at arrival.
+        """
         planned = self.plan(area, start_xy)
         if isinstance(planned, MissionResult):
             return planned
@@ -108,12 +117,11 @@ class Mission:
         waypoints = [tuple(start_xy)] + [grid.centre(c) for c in path[1:]]
         if len(path) == 1:
             waypoints.append(goal.xy)
-        trajectory, waited, status = self._drive(waypoints, person, keep_going)
+        trajectory, waited, status, reason = self._drive(waypoints, person, keep_going, check_target)
         name = _field(area, "display_name") or _field(area, "item_id", "item").split("_")[0]
         return MissionResult(
             status=status,
-            reason={BLOCKED: "person in the way or invalid proximity data",
-                    CANCELLED: "mission cancelled"}.get(status),
+            reason=reason,
             goal=goal, path=path, trajectory=trajectory,
             phrase=phrase(name, _field(area, "surface_name")) if status == ARRIVED else None,
             waited_s=waited, duration_s=trajectory[-1][0],
@@ -172,16 +180,31 @@ class Mission:
             return MissionResult(REFUSED, "no path to the stand-off spot")
         return goal, path, grid
 
-    def _drive(self, waypoints, person, keep_going):
+    def _drive(self, waypoints, person, keep_going, check_target):
         cfg = self.config
         t, waited, waiting_run = 0.0, 0.0, 0.0
         x, y = waypoints[0]
         trajectory = [(0.0, x, y)]
         index = 1
         step_len = cfg.max_speed_mps * cfg.dt_s
-        while index < len(waypoints):
-            if keep_going is not None and not keep_going(t):
-                return trajectory, waited, CANCELLED
+        while True:
+            arriving = index == len(waypoints)
+            if keep_going is not None and (not arriving or check_target is not None) and not keep_going(t):
+                return trajectory, waited, CANCELLED, "mission cancelled"
+            if check_target is not None:
+                reason = check_target(t, arriving)
+                if reason == WAIT_FOR_TARGET:
+                    t = round(t + cfg.dt_s, 9)
+                    waited += cfg.dt_s
+                    waiting_run += cfg.dt_s
+                    trajectory.append((t, x, y))
+                    if waiting_run >= cfg.max_wait_s:
+                        return trajectory, waited, TARGET_LOST, "Target confirmation timed out"
+                    continue
+                if reason is not None:
+                    return trajectory, waited, TARGET_LOST, reason
+            if arriving:
+                return trajectory, waited, ARRIVED, None
             # Where one more step would take the robot.
             nx, ny, ni = x, y, index
             budget = step_len
@@ -200,9 +223,9 @@ class Mission:
                 try:
                     px, py = person.position(t)
                 except (TypeError, ValueError, OSError):
-                    return trajectory, waited, BLOCKED
+                    return trajectory, waited, BLOCKED, "person in the way or invalid proximity data"
                 if not _finite(px) or not _finite(py):
-                    return trajectory, waited, BLOCKED
+                    return trajectory, waited, BLOCKED, "person in the way or invalid proximity data"
                 blocked = min(math.dist((x, y), (px, py)),
                               math.dist((nx, ny), (px, py))) <= cfg.stop_distance_m
             if blocked:
@@ -210,9 +233,8 @@ class Mission:
                 waiting_run += cfg.dt_s
                 trajectory.append((t, x, y))
                 if waiting_run >= cfg.max_wait_s:
-                    return trajectory, waited, BLOCKED
+                    return trajectory, waited, BLOCKED, "person in the way or invalid proximity data"
                 continue
             waiting_run = 0.0
             x, y, index = nx, ny, ni
             trajectory.append((t, x, y))
-        return trajectory, waited, ARRIVED

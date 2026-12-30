@@ -3,6 +3,9 @@ import json
 from pathlib import Path
 
 from recall_demo import simulated_home, DEFAULT_ROOM_FILE
+from evaluate_guidance import tag_options
+from perception.detection import SceneObject
+from perception.simulation import default_room
 
 
 def scenarios():
@@ -10,14 +13,32 @@ def scenarios():
     for title, question, delay in [
         ("Glasses", "Where are my glasses?", 0),
         ("Remote", "Find the TV remote", 0),
+        ("Moved remote", "Find the TV remote", 0),
         ("Phone", "Where is my phone?", 0),
+        ("Marked phone", "Where is my phone?", 0),
         ("Keys", "Where are my keys?", 0),
         ("Stale sighting", "Where are my glasses?", 600),
     ]:
-        with simulated_home() as home:
+        moved = title == "Moved remote"
+        options = {}
+        if title == "Marked phone":
+            room = default_room()
+            options = tag_options(55, 2, .55)
+            options["objects"] = [
+                SceneObject("target", "phone", room.point_on("dining_table"), .15),
+                SceneObject("lookalike", "phone", room.point_on("kitchen_counter"), .15),
+            ]
+            options["seed"] = 0
+        with simulated_home(perfect=moved, **options) as home:
             start = home.xy
             home.clock.advance(delay)
-            response, result = home.ask(question)
+
+            def move_remote(elapsed):
+                if elapsed == 2.:
+                    home.pipeline.detector.move("remote", default_room().point_on("kitchen_counter"))
+                return True
+
+            response, result = home.ask(question, keep_going=move_remote if moved else None)
             area = response.area
             cases.append(dict(title=title, question=question, answer=response.text,
                               route=result.trajectory if result and result.trajectory else [(0, *start)],

@@ -562,7 +562,9 @@ class ObjectTracker:
                     if current is None or (previous is not None and not np.array_equal(current, previous)):
                         track.forget_appearance()
             if observations and self._confirms_precise_position(track, observations):
-                track.confirm(timestamp, embedding=_mean_embedding(observations))
+                view = observations[0]
+                track.confirm(timestamp, embedding=_mean_embedding(observations),
+                              view=(view.camera_name, view.detection.centroid_px))
                 if track.state is TrackState.LOST:
                     track.state = TrackState.CONFIRMED
                 continue
@@ -893,27 +895,32 @@ class ObjectTracker:
                 track.item_id = None
                 track.identity_basis = None
 
-        # One item, one track. The person owns one pair of reading glasses, so
-        # two tracks claiming it cannot both be right -- and the case is not
-        # hypothetical: an object carried across the room leaves a stale track
-        # where it used to be and starts a fresh one where it now is. Without
-        # this the stale track keeps answering, and the person is sent to the
-        # wrong room.
-        winners: dict[str, tuple[str, float]] = {}
-        for track_id, (item_id, similarity) in proposals.items():
-            incumbent = winners.get(item_id)
-            if incumbent is None or similarity > incumbent[1]:
-                winners[item_id] = (track_id, similarity)
+        # A confirmed rival remains a plausible match through a brief miss.
+        # Only tracks that have actually become LOST are excluded above.
+        claims: dict[str, list[Track]] = {}
+        for track in self._tracks:
+            if track.track_id in proposals:
+                item_id, _ = proposals[track.track_id]
+                claims.setdefault(item_id, []).append(track)
+
+        winners: dict[str, str] = {}
+        for item_id, candidates in claims.items():
+            ranked = sorted(candidates, key=lambda t: proposals[t.track_id][1], reverse=True)
+            best = ranked[0]
+            if len(ranked) > 1:
+                rival = ranked[1]
+                margin = proposals[best.track_id][1] - proposals[rival.track_id][1]
+                if margin < max(best.identity_margin_required, rival.identity_margin_required):
+                    continue
+            winners[item_id] = best.track_id
 
         for track in self._tracks:
             proposed = proposals.get(track.track_id)
             if proposed is not None:
                 item_id = proposed[0]
-                track.item_id = (
-                    item_id if winners[item_id][0] == track.track_id else None
-                )
+                track.item_id = item_id if winners.get(item_id) == track.track_id else None
                 track.identity_basis = "appearance" if track.item_id else None
-            elif track.item_id in winners:
+            elif track.item_id in claims:
                 # A lost track still holding an item that a live track has now
                 # claimed. Releasing it is what lets the answer move with the
                 # object rather than staying where it was last seen.

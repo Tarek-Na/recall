@@ -44,6 +44,12 @@ assistant.
   cannot listen for interruptions while the mission is running.
 - **No pronouns in the phrase.** "Glasses" is plural and "phone" is singular,
   so the phrase never uses "it" or "they".
+- **Recheck the destination.** The integrated demo passes a
+  `check_target(elapsed, arriving)` callback before each control step and
+  before announcing arrival. `WAIT_FOR_TARGET` holds position for another
+  check. Returning a reason ends the trip with `TARGET_LOST` and retains
+  the actual trajectory. A standalone mission with no callback uses its
+  original search area throughout.
 
 All distances are settings: `MissionConfig`, `StandoffPolicy`, and `Grid`
 (inflation and cell size).

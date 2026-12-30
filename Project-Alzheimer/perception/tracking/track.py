@@ -246,6 +246,14 @@ class Track:
     """
 
     _window: list[PositionFix] = field(default_factory=list, repr=False)
+    observed_fix: PositionFix | None = field(default=None, init=False, repr=False)
+    """Raw measurement for this sweep, including a possible move awaiting confirmation.
+
+    A miss, an unwatched frame or a single ray confirming a previous position
+    supplies no new position measurement.
+    """
+    confirming_view: tuple[str, np.ndarray] | None = field(default=None, init=False, repr=False)
+    """Camera and centroid for a single ray confirming this track in this sweep."""
     _pending_move: list[PositionFix] = field(default_factory=list, repr=False)
     _smoothed: np.ndarray | None = field(default=None, repr=False)
     _embeddings: list[np.ndarray] = field(default_factory=list, repr=False)
@@ -348,6 +356,8 @@ class Track:
         picks the wrong surface -- from dragging a stationary object's recorded
         position across the room.
         """
+        self.confirming_view = None
+        self.observed_fix = fix
         self.hits += 1
         self._looks.append(True)
         self.consecutive_misses = 0
@@ -395,7 +405,7 @@ class Track:
         """Whether any fix behind the current position was triangulated rather than surface-assumed."""
         return any(not fix.surface_assumed for fix in self._window)
 
-    def confirm(self, timestamp: float, *, embedding=None) -> None:
+    def confirm(self, timestamp: float, *, embedding=None, view=None) -> None:
         """A sighting that agrees with where the track already is, without a new position.
 
         One camera cannot measure depth. When its ray passes through a position
@@ -404,6 +414,8 @@ class Track:
         instead would put it on whatever surface the ray meets -- the floor
         behind a sofa -- and treat the disagreement as news.
         """
+        self.confirming_view = view
+        self.observed_fix = None
         self.hits += 1
         self.agreeing_hits += 1
         self._looks.append(True)
@@ -468,6 +480,8 @@ class Track:
         when it was last seen; :attr:`changed_misses` counts the misses in a row
         that came with that.
         """
+        self.confirming_view = None
+        self.observed_fix = None
         timestamp = float(timestamp)
         self.changed_misses = self.changed_misses + 1 if view_changed else 0
         if self.consecutive_misses == 0:
@@ -514,6 +528,8 @@ class Track:
         except that the frame is spent: the absence clock does not run through
         it, and the next miss counts only from here.
         """
+        self.confirming_view = None
+        self.observed_fix = None
         self._last_frame_at = float(timestamp)
 
     def _recompute(self) -> None:

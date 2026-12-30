@@ -4,7 +4,9 @@ Recall helps someone find a misplaced object in one room. Cameras estimate where
 
 ## Try it
 
-Open [Recall.html](Recall.html) directly in a browser. Select a request, then press **Play trip** or scrub the timeline. The page contains five recorded simulations. It needs no server, network or camera.
+Open [Recall.html](Recall.html) directly in a browser. Select a request, then press **Play trip** or scrub the timeline. The page contains six recorded simulations. It needs no server, network or camera.
+
+Choose **Moved remote** to see the rover stop when the remote moves from the coffee table to the kitchen counter two seconds into the trip. The amber circle shows the original search area.
 
 ### Fresh checkout
 
@@ -40,6 +42,45 @@ $py = ".\.venv\Scripts\python.exe"
 Try “Where are my glasses?”, “Find the remote”, “Where is my phone?” and “Where are my keys?”. Type `/observe` to take ten fresh simulated sweeps, `/wait` to advance ten minutes without cameras or a blank line to exit. The simulation clock also advances when the rover drives. The demo uses a disposable database, with separate writer and read-only connections. Nothing opens a real camera or robot.
 
 The glasses have a synthetic appearance vector. The remote is declared unique. The phone has no owner evidence. The keys are absent. A simulated person blocking the route is tested in [test_recall_demo.py](test_recall_demo.py). The replay uses the simulator output, including actual trajectory samples, projected into a plan view. Regenerate it with `& $py export_replay.py` after changing the example room or simulator.
+
+## Checking the destination during a trip
+
+The simulator checks the target before departure, once per simulated second during motion and again at arrival. When evidence is missing, the rover pauses and retries every half second for up to two seconds. A fresh pair can come from a single sweep or two distinct working cameras that saw the same confirmed track within one second. The second sighting must be current. The rays must agree geometrically and place the item on the original surface inside the original search area.
+
+One matching single-camera sighting can bridge one intermediate sweep. At arrival the simulator discards any pending views from the drive and collects fresh evidence while stationary. A conflicting position, lost identity or fewer than two working cameras stops the trip without an arrival announcement. A brief miss by one of two confirmed lookalikes leaves the identity unresolved.
+
+Run `& $py evaluate_guidance.py` to compare phone and remote scenarios on four furniture surfaces. An arrival counts only if the true item lies inside the requested area, the rover stops within 1 m and faces the item within 30 degrees. An arrival for an indistinguishable pair counts as wrong. The report's `injected` count records how often the trip reached the two-second mark when a move or camera failure was introduced.
+
+| Scenario | Correct arrivals | Stopped during mission | No destination |
+|---|---:|---:|---:|
+| Ideal detections, stationary phone or remote | 8 | 0 | 0 |
+| Ideal detections, one camera blocked | 32 | 0 | 0 |
+| Ideal detections, item moved across room | 0 | 8 | 0 |
+| Ideal detections, all cameras offline | 0 | 8 | 0 |
+| Ideal detections, two identical phones | 0 | 0 | 4 |
+| Noisy detections, stationary phone | 15 | 3 | 2 |
+| Noisy detections, stationary remote | 16 | 4 | 0 |
+| Noisy detections, one camera blocked, phone | 8 | 10 | 2 |
+| Noisy detections, one camera blocked, remote | 11 | 9 | 0 |
+| Noisy detections, item moved across room | 0 | 38 | 2 |
+| Noisy detections, all cameras offline | 0 | 38 | 2 |
+| Noisy detections, two identical phones | 0 | 3 | 17 |
+
+The noisy tests use five seeds per surface, OWLv2 size curves, simulated appearance vectors and independent misses. Correct trips increased from 13 to 50 of 80 stationary and blocked-camera requests. The simulator stopped on all 34 noisy moves and all 34 noisy outages that actually occurred. The remaining six requests in each group ended before the event.
+
+### Persistent misses and phone identity
+
+Run `& $py evaluate_guidance.py --correlated` to model persistent camera misses using the [repeat-image measurements](Project-Alzheimer/results/RESULTS.md). The assumed correlation times are 51 seconds for phones and 64 seconds for remotes. The stationary and blocked-camera tests yielded 2 and 0 correct phone trips and 9 and 6 correct remote trips, respectively, out of 20 each. The appearance-only test also produced two wrong arrivals in 20 lookalike trials. The cameras saw only the other phone, whose appearance matched the owner's reference.
+
+Run `& $py evaluate_guidance.py --tag-mm 55 --scale 2` to test an optional printed identifier. The simulator projects a 55 mm ArUco square with a white border onto a flat, face-up phone and uses the actual OpenCV reader. The second phone contributes no marker pixels. The rendered images use a plain background, mild blur and synthetic noise. They test code readability and geometry under controlled conditions.
+
+The item reader now preserves the 1280 px stream's minimum contour perimeter in pixels on wider streams. Calibration markers keep the original OpenCV setting. At 2560 × 1440, the same 20 initial scenes produced 3 usable two-camera detections before the change and 20 afterward. At 1280 × 720, only 3 of 20 stationary trips succeeded.
+
+If the first pass misses the registered marker, the reader tries a sharpened grayscale image. With 1.2 px blur and seeds 5–9, this recovered two-camera sightings in 14 of 20 initial scenes, up from 5. With 0.55 px blur both methods succeeded in all 20. The extra pass costs processing time when an enrolled marker is absent.
+
+At 2560 × 1440 with 0.55 px blur, the rover completed 20 of 20 stationary trips, 17 of 20 with one camera blocked and 20 of 20 with an unmarked lookalike. It stopped on all 20 moves and all 20 outages. These figures assume a visible, face-up marker and clean surroundings.
+
+Open [Recall.html](Recall.html) and select **Marked phone** to see a trip with a marked phone on the dining table and an unmarked phone on the kitchen counter. The live detector accepts `--item-tag phone_mobile=49` when that marker ID is reserved for the phone. The visible marker and calibrated camera geometry are essential to this mode.
 
 ## Speech
 
