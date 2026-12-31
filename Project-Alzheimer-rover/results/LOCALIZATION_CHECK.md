@@ -1,24 +1,31 @@
-# Lidar agreement at the estimated pose
+# Lidar agreement and alternative poses
 
-These scans are synthetic. Each seed used 1000 random free-floor poses with 360 beams, 0.01 m Gaussian range noise and a 12 m maximum range. Translations had random directions. Every estimate included Gaussian heading noise with a 2° standard deviation. The rotation case also turned the pose and heading 180° about the room centre.
+Each case used 200 simulated free-floor poses in the example room. The same 360-beam scans were reused across cases within each seed. Range noise had a 0.01 m standard deviation and the maximum range was 12 m. Every estimate included Gaussian heading noise with a 2° standard deviation. Translations used random directions. Wall shifts ran parallel to the closest wall toward the longer stretch of room. The rotation turned the position and heading 180° about the room centre.
 
-Seed A (101) selected the highest observed cutoff with at most 1% false-lost across the pooled 0–0.10 m cases. The cutoff was **0.6027777777777777** with 0.93% false-lost. Acceptance also requires at least 90 valid beams. A match is within 0.10 m of an occupied cell.
+The absolute check requires 90 valid beams and a match fraction of at least 0.6027777777777777 within 0.10 m of occupied cells. The combined check also rejects a pose if another free pose at least 0.30 m away or 20° apart fits better by more than **21.11%** of valid beams.
+
+Seed A (101) selected the smallest margin with at most 1% false-lost across 600 estimates with errors up to 0.10 m. The combined check rejected 1.00%, including 0.50% rejected by the absolute check.
 
 ## Held-out seed B (202)
 
-Pooled false-lost was 1.13%. False-lost counts rejected estimates up to 0.10 m. Missed-lost counts accepted estimates above 0.10 m or in the rotation case. Percentiles describe the fraction of valid beams that matched.
+False-lost through 0.10 m was 1.17% with the absolute check and 1.50% with the combined check. Passes above 0.10 m and for half-turns are missed losses.
 
-| Error | P01 | P05 | Median | P95 | P99 | False-lost | Missed-lost |
-|---|---:|---:|---:|---:|---:|---:|---:|
-| 0.00 m | 0.719 | 0.819 | 1.000 | 1.000 | 1.000 | 0.0% | — |
-| 0.05 m | 0.678 | 0.769 | 0.992 | 1.000 | 1.000 | 0.1% | — |
-| 0.10 m | 0.572 | 0.625 | 0.825 | 0.989 | 0.994 | 3.3% | — |
-| 0.15 m | 0.278 | 0.339 | 0.537 | 0.756 | 0.856 | — | 34.2% |
-| 0.20 m | 0.058 | 0.119 | 0.410 | 0.689 | 0.747 | — | 16.4% |
-| 0.30 m | 0.042 | 0.058 | 0.260 | 0.639 | 0.708 | — | 8.3% |
-| 0.50 m | 0.042 | 0.053 | 0.161 | 0.570 | 0.664 | — | 3.8% |
-| 1.00 m | 0.017 | 0.031 | 0.094 | 0.431 | 0.575 | — | 0.9% |
-| 2.00 m | 0.006 | 0.017 | 0.053 | 0.231 | 0.358 | — | 0.0% |
-| 180° rotation | 0.500 | 0.583 | 0.764 | 0.847 | 0.869 | — | 93.4% |
+| Error | Absolute passes / 200 | Combined passes / 200 |
+|---|---:|---:|
+| 0.00 m | 200 (100.0%) | 200 (100.0%) |
+| 0.05 m | 200 (100.0%) | 200 (100.0%) |
+| 0.10 m | 193 (96.5%) | 191 (95.5%) |
+| 0.15 m | 56 (28.0%) | 49 (24.5%) |
+| 0.20 m | 33 (16.5%) | 14 (7.0%) |
+| 0.30 m | 16 (8.0%) | 0 (0.0%) |
+| 0.50 m | 9 (4.5%) | 0 (0.0%) |
+| 1.00 m | 1 (0.5%) | 0 (0.0%) |
+| 2.00 m | 0 (0.0%) | 0 (0.0%) |
+| 180° rotation | 184 (92.0%) | 77 (38.5%) |
+| 0.5 m parallel to wall | 78 (39.0%) | 0 (0.0%) |
+| 1.0 m parallel to wall | 33 (16.5%) | 2 (1.0%) |
+| 1.5 m parallel to wall | 30 (15.0%) | 0 (0.0%) |
 
-**93.4% of rotated estimates passed.** The opposite walls line up after a half-turn, so many beams still match. The check can also miss shifts along a wall and small heading errors. Two poses with identical visible geometry produce indistinguishable scans. Agreement alone cannot establish a unique pose.
+A half-turn can align opposite walls and a parallel shift can preserve many wall returns. These errors can still pass when the improvement stays within the margin. Identical views tie. The coarse search can also miss a better match between sampled poses.
+
+On Intel64 Family 6 Model 140 Stepping 1, GenuineIntel, the search took 36.2 ms per scan on average (p95 53.6 ms) on seed B. The full experiment took 33.0 s with four processes.

@@ -141,7 +141,7 @@ def placements(surfaces, count, seed):
     for index in range(count):
         surface, other = surfaces[index % len(surfaces)], surfaces[(index + 1) % len(surfaces)]
         phone = spot(surface)
-        result.append({"surface": surface["name"], "phone": phone, "lookalike": spot(other),
+        result.append({"surface": surface["name"], "move": {"phone": phone, "lookalike": spot(other)},
                        "true_point": [phone[0], phone[1], phone[2] + PHONE_M[2]]})
     return result
 

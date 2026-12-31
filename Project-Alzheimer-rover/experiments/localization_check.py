@@ -1,22 +1,27 @@
 """Calibrate and evaluate scan agreement with synthetic lidar in the example room."""
 
 import json
+import platform
+from concurrent.futures import ProcessPoolExecutor
+from dataclasses import replace
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from time import perf_counter
 
 import numpy as np
 
-from rover.localization import LocalizationPolicy, ScanMap, localized
+from rover.localization import LocalizationPolicy, ScanMap, localized, localized_globally
 from rover.world import Grid, load_room
 from sim import generate_world
 
 
 ROOT = Path(__file__).resolve().parents[1]
 SEED_A, SEED_B = 101, 202
-POSES = 1000
+POSES = 200
 ERRORS_M = (0.0, 0.05, 0.10, 0.15, 0.20, 0.30, 0.50, 1.0, 2.0)
 NEAR_CASES = {f"{error:.2f} m" for error in ERRORS_M if error <= 0.10}
 ROTATED = "180° rotation"
+SHIFTS_M = (0.5, 1.0, 1.5)
 ANGLE_MIN = -np.pi
 ANGLE_STEP = 2 * np.pi / 360
 ANGLES = ANGLE_MIN + np.arange(360) * ANGLE_STEP
@@ -55,12 +60,16 @@ def ray_cast(x, y, yaw, rectangles):
     return np.min(np.where((entry >= 0) & (entry <= exit_), entry, np.inf), axis=1)
 
 
-def sample(seed, scan_map, grid, rectangles):
+def sample(seed, grid, rectangles):
     rng = np.random.default_rng(seed)
-    tolerance_m = LocalizationPolicy().tolerance_m
+    # Adding wall cases must not change the original scans or estimates.
+    wall_rng = np.random.default_rng([seed, 1])
     free = np.argwhere(grid.free)
     cases = {f"{error:.2f} m": [] for error in ERRORS_M}
     cases[ROTATED] = []
+    for shift in SHIFTS_M:
+        cases[f"{shift:.1f} m parallel to wall"] = []
+    width, depth = grid.room.width_m, grid.room.depth_m
     for cell in free[rng.integers(len(free), size=POSES)]:
         x, y = grid.centre(cell)
         yaw = rng.uniform(-np.pi, np.pi)
@@ -71,89 +80,140 @@ def sample(seed, scan_map, grid, rectangles):
             direction = rng.uniform(-np.pi, np.pi)
             estimates[f"{error:.2f} m"] = (x + error * np.cos(direction),
                                           y + error * np.sin(direction), yaw)
-        estimates[ROTATED] = (grid.room.width_m - x, grid.room.depth_m - y, yaw + np.pi)
+        estimates[ROTATED] = (width - x, depth - y, yaw + np.pi)
         for case, (px, py, heading) in estimates.items():
             pose = (px, py, heading + rng.normal(0, np.deg2rad(2)))
-            cases[case].append(scan_map.agreement(ranges, ANGLE_MIN, ANGLE_STEP, pose,
-                                                 range_min=0.10, range_max=12.0,
-                                                 tolerance_m=tolerance_m))
+            cases[case].append((ranges, pose))
+
+        # Move parallel to the closest wall, towards the longer stretch of room.
+        horizontal = min(y, depth - y) <= min(x, width - x)
+        for shift in SHIFTS_M:
+            dx = shift * (1 if x < width / 2 else -1) if horizontal else 0
+            dy = 0 if horizontal else shift * (1 if y < depth / 2 else -1)
+            pose = (x + dx, y + dy, yaw + wall_rng.normal(0, np.deg2rad(2)))
+            cases[f"{shift:.1f} m parallel to wall"].append((ranges, pose))
     return cases
 
 
+def evaluate_case(scan_map, samples):
+    limits = dict(range_min=0.10, range_max=12.0, tolerance_m=LocalizationPolicy().tolerance_m)
+    results = []
+    for ranges, pose in samples:
+        args = (ranges, ANGLE_MIN, ANGLE_STEP, pose)
+        agreement = scan_map.agreement(*args, **limits)
+        start = perf_counter()
+        alternative = scan_map.better_elsewhere(*args, **limits)
+        results.append((agreement, alternative, perf_counter() - start))
+    return results
+
+
+def evaluate(pool, scan_map, cases):
+    pending = {name: pool.submit(evaluate_case, scan_map, samples)
+               for name, samples in cases.items()}
+    return {name: job.result() for name, job in pending.items()}
+
+
 def calibrate(cases):
-    near = [a for case in NEAR_CASES for a in cases[case]]
-    # Highest observed cutoff with at most 1% strictly below it, including
-    # the mandatory beam-count check in the loss budget.
-    min_beams = LocalizationPolicy().min_beams
-    scores = sorted(a.fraction if a.beams >= min_beams else -1 for a in near)
-    policy = LocalizationPolicy(min_fraction=scores[len(near) // 100])
-    rate = sum(not localized(a, policy) for a in near) / len(near)
-    return policy, rate
+    near = [pair for case in NEAR_CASES for pair in cases[case]]
+    policy = LocalizationPolicy()
+    # Absolute failures spend part of the budget before the margin is applied.
+    advantages = sorted((b.fraction - a.fraction for a, b, _ in near
+                         if localized(a, policy)), reverse=True)
+    budget = len(near) // 100 - (len(near) - len(advantages))
+    if budget < 0:
+        raise ValueError("The fixed absolute check alone exceeds the 1% loss budget")
+    policy = replace(policy, max_advantage=max(0.0, float(advantages[budget])))
+    lost = sum(not localized_globally(a, b, policy) for a, b, _ in near)
+    return policy, lost / len(near)
 
 
 def summarize(cases, policy):
     rows = {}
-    for case, agreements in cases.items():
-        fractions = [a.fraction for a in agreements]
+    for case, pairs in cases.items():
+        fractions = [a.fraction for a, _, _ in pairs]
         percentiles = np.percentile(fractions, [1, 5, 50, 95, 99]).tolist()
-        accepted = sum(localized(a, policy) for a in agreements)
+        old = sum(localized(a, policy) for a, _, _ in pairs)
+        combined = sum(localized_globally(a, b, policy) for a, b, _ in pairs)
         near = case in NEAR_CASES
         rows[case] = {
             "fraction": dict(zip(("p01", "p05", "p50", "p95", "p99"), percentiles)),
-            "false_lost": (POSES - accepted) / POSES if near else None,
-            "missed_lost": accepted / POSES if not near else None,
+            "absolute_pass": old, "combined_pass": combined,
+            "false_lost": (POSES - old) / POSES if near else None,
+            "missed_lost": old / POSES if not near else None,
+            "combined_false_lost": (POSES - combined) / POSES if near else None,
+            "combined_missed_lost": combined / POSES if not near else None,
         }
     return rows
 
 
 def report(results):
     lines = [
-        "# Lidar agreement at the estimated pose", "",
-        f"These scans are synthetic. Each seed used {POSES} random free-floor poses "
-        "with 360 beams, 0.01 m Gaussian range noise and a 12 m maximum range. "
-        "Translations had random directions. Every estimate included Gaussian heading "
-        "noise with a 2° standard deviation. The rotation case also turned the pose "
-        "and heading 180° about the room centre.", "",
-        f"Seed A ({SEED_A}) selected the highest observed cutoff with at most 1% "
-        "false-lost across the pooled 0–0.10 m cases. "
-        f"The cutoff was **{results['min_fraction']}** "
-        f"with {results['calibration_false_lost']:.2%} false-lost. "
-        f"Acceptance also requires at least {results['min_beams']} valid beams. "
-        f"A match is within {results['tolerance_m']:.2f} m "
-        "of an occupied cell.", "",
+        "# Lidar agreement and alternative poses", "",
+        f"Each case used {POSES} simulated free-floor poses in the example room. "
+        "The same 360-beam scans were reused across cases within each seed. "
+        "Range noise had a 0.01 m standard deviation and the maximum range was 12 m. "
+        "Every estimate included Gaussian heading noise with a 2° standard deviation. "
+        "Translations used random directions. Wall shifts ran parallel to the closest wall "
+        "toward the longer stretch of room. The rotation turned the position and heading "
+        "180° about the room centre.", "",
+        f"The absolute check requires {results['min_beams']} valid beams and a match "
+        f"fraction of at least {results['min_fraction']} within {results['tolerance_m']:.2f} m "
+        "of occupied cells. The combined check also rejects a pose if another free pose "
+        "at least 0.30 m away or 20° apart fits better by more than "
+        f"**{results['max_advantage']:.2%}** of valid beams.", "",
+        f"Seed A ({SEED_A}) selected the smallest margin with at most 1% false-lost "
+        f"across {3 * POSES} estimates with errors up to 0.10 m. "
+        f"The combined check rejected {results['calibration_false_lost']:.2%}, "
+        f"including {results['calibration_absolute_false_lost']:.2%} rejected by the "
+        "absolute check.", "",
         f"## Held-out seed B ({SEED_B})", "",
-        f"Pooled false-lost was {results['held_out_false_lost']:.2%}. "
-        "False-lost counts rejected estimates up to 0.10 m. Missed-lost counts accepted "
-        "estimates above 0.10 m or in the rotation case. Percentiles describe the "
-        "fraction of valid beams that matched.", "",
-        "| Error | P01 | P05 | Median | P95 | P99 | False-lost | Missed-lost |",
-        "|---|---:|---:|---:|---:|---:|---:|---:|",
+        f"False-lost through 0.10 m was {results['held_out_false_lost']:.2%} with "
+        f"the absolute check and {results['held_out_combined_false_lost']:.2%} with "
+        "the combined check. Passes above 0.10 m and for half-turns are missed losses.", "",
+        f"| Error | Absolute passes / {POSES} | Combined passes / {POSES} |",
+        "|---|---:|---:|",
     ]
     for case, row in results["held_out"].items():
-        values = [f"{value:.3f}" for value in row["fraction"].values()]
-        for rate in (row["false_lost"], row["missed_lost"]):
-            values.append("—" if rate is None else f"{rate:.1%}")
-        lines.append("| " + " | ".join([case, *values]) + " |")
-    lines.extend(["", f"**{results['held_out'][ROTATED]['missed_lost']:.1%} of rotated "
-                  "estimates passed.** The opposite walls line up after a half-turn, "
-                  "so many beams still match. The check can also miss shifts along a "
-                  "wall and small heading errors. "
-                  "Two poses with identical visible geometry produce indistinguishable "
-                  "scans. Agreement alone cannot establish a unique pose.", ""])
+        old, combined = row["absolute_pass"], row["combined_pass"]
+        lines.append(f"| {case} | {old} ({old / POSES:.1%}) | "
+                     f"{combined} ({combined / POSES:.1%}) |")
+    lines.extend([
+        "", "A half-turn can align opposite walls and a parallel shift can preserve "
+        "many wall returns. These errors can still pass when the improvement stays "
+        "within the margin. Identical views tie. The coarse search can also miss "
+        "a better match between sampled poses.", "",
+        f"On {results['processor']}, the search took {results['search_mean_ms']:.1f} ms "
+        f"per scan on average (p95 {results['search_p95_ms']:.1f} ms) on seed B. "
+        f"The full experiment took {results['elapsed_s']:.1f} s with four processes.", "",
+    ])
     return "\n".join(lines)
 
 
 def main():
-    geometry = scene()
-    policy, rate = calibrate(sample(SEED_A, *geometry))
-    held_out = summarize(sample(SEED_B, *geometry), policy)
-    pooled_rate = sum(held_out[case]["false_lost"] for case in NEAR_CASES) / len(NEAR_CASES)
+    start = perf_counter()
+    scan_map, grid, rectangles = scene()
+    with ProcessPoolExecutor(max_workers=4) as pool:
+        samples = sample(SEED_A, grid, rectangles)
+        calibration = evaluate(pool, scan_map, {k: v for k, v in samples.items()
+                                                if k in NEAR_CASES})
+        policy, rate = calibrate(calibration)
+        held = evaluate(pool, scan_map, sample(SEED_B, grid, rectangles))
+    held_out = summarize(held, policy)
+    times = [seconds * 1000 for pairs in held.values() for _, _, seconds in pairs]
     results = {
         "seed_a": SEED_A, "seed_b": SEED_B, "poses_per_case": POSES,
         "min_fraction": policy.min_fraction, "min_beams": policy.min_beams,
-        "tolerance_m": policy.tolerance_m, "calibration_false_lost": rate,
-        "held_out_false_lost": pooled_rate,
-        "held_out": held_out,
+        "tolerance_m": policy.tolerance_m, "max_advantage": policy.max_advantage,
+        "calibration_false_lost": rate,
+        "calibration_absolute_false_lost": sum(
+            not localized(a, policy) for pairs in calibration.values() for a, _, _ in pairs
+        ) / (POSES * len(NEAR_CASES)),
+        "held_out_false_lost": np.mean([held_out[k]["false_lost"] for k in NEAR_CASES]),
+        "held_out_combined_false_lost": np.mean(
+            [held_out[k]["combined_false_lost"] for k in NEAR_CASES]),
+        "held_out": held_out, "processor": platform.processor(),
+        "search_mean_ms": np.mean(times), "search_p95_ms": np.percentile(times, 95),
+        "elapsed_s": perf_counter() - start,
     }
     output = ROOT / "results"
     (output / "localization_check.json").write_text(json.dumps(results, indent=2) + "\n",

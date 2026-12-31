@@ -34,7 +34,7 @@ from tf2_ros import Buffer, TransformException, TransformListener
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from rover import Mission, MissionConfig, load_room  # noqa: E402
-from rover.localization import LocalizationPolicy, ScanMap, localized  # noqa: E402
+from rover.localization import LocalizationPolicy, ScanMap, localized_globally  # noqa: E402
 
 SCAN_MAP = os.path.join(os.path.dirname(os.path.abspath(__file__)), "build", "room_scan_map.yaml")
 
@@ -118,7 +118,7 @@ class Observer:
         return None
 
     def scan_agreement(self, since_ns=0):
-        """(stamp in ns, how well the newest usable scan fits the map at the robot's own estimate).
+        """(stamp in ns, fit of the newest usable scan at the robot's own estimate, best fit elsewhere).
 
         Uses only what the real robot has: its lidar, its map and its belief.
         None until a scan at or after ``since_ns`` can be placed on the map.
@@ -131,11 +131,12 @@ class Observer:
                 t = self.buffer.lookup_transform("map", scan.header.frame_id, stamp).transform
             except TransformException:
                 continue
-            return stamp.nanoseconds, self.scan_map.agreement(
-                scan.ranges, scan.angle_min, scan.angle_increment,
-                (t.translation.x, t.translation.y, yaw_of(t.rotation)),
-                range_min=scan.range_min, range_max=scan.range_max,
-                tolerance_m=LocalizationPolicy().tolerance_m)
+            pose = (t.translation.x, t.translation.y, yaw_of(t.rotation))
+            scan_args = (scan.ranges, scan.angle_min, scan.angle_increment, pose)
+            limits = {"range_min": scan.range_min, "range_max": scan.range_max,
+                      "tolerance_m": LocalizationPolicy().tolerance_m}
+            return (stamp.nanoseconds, self.scan_map.agreement(*scan_args, **limits),
+                    self.scan_map.better_elsewhere(*scan_args, **limits))
         return None
 
     def scan_agreement_after(self, nanoseconds, timeout_s=60.0):
@@ -143,7 +144,7 @@ class Observer:
         while time.monotonic() < end:
             result = self.scan_agreement(nanoseconds)
             if result is not None:
-                return result[1]
+                return result[1:]
             time.sleep(0.05)
         raise RuntimeError("no usable lidar scan: is the simulation still running?")
 
@@ -202,11 +203,12 @@ def trip(navigator, observer, centre, *, surface=None, item="item", radius=0.20,
             "surface_name": surface, "age_seconds": 0.0, "surface_assumed": False}
     base = {"item": item, "surface": surface, "centre": list(centre)}
     policy = LocalizationPolicy()
-    fit = observer.scan_agreement_after(observer.stamp.nanoseconds)
-    if not localized(fit, policy):
+    fit, elsewhere = observer.scan_agreement_after(observer.stamp.nanoseconds)
+    if not localized_globally(fit, elsewhere, policy):
         # A robot that does not know where it is must not start driving.
         return {**base, "status": "lost", "moved": False, "correct": False,
-                "scan_agreement": round(fit.fraction, 3), "reason": "the lidar does not fit the map here"}
+                "scan_agreement": round(fit.fraction, 3), "best_elsewhere": round(elsewhere.fraction, 3),
+                "reason": "the lidar does not fit the map here, or fits clearly better elsewhere"}
     planned = Mission(load_room(), MissionConfig()).plan(area, observer.matched()[2][:2], with_path=False)
     if not isinstance(planned, tuple):
         return {**base, "status": "refused", "correct": False, "reason": planned.reason}
@@ -231,8 +233,8 @@ def trip(navigator, observer, centre, *, surface=None, item="item", radius=0.20,
         collided = collided or observer.clearance <= CONTACT_CENTRE_M
         latest = observer.scan_agreement(checked + 1)
         if latest is not None:
-            checked, fit = latest
-            if localized(fit, policy):
+            checked, fit, elsewhere = latest
+            if localized_globally(fit, elsewhere, policy):
                 doubt_since = None
             else:
                 doubt_since = checked if doubt_since is None else doubt_since
@@ -249,7 +251,8 @@ def trip(navigator, observer, centre, *, surface=None, item="item", radius=0.20,
     duration = (finished - started).nanoseconds / 1e9
     path_length = observer.path_length - path_before
     _, (tx, ty, tyaw), (ex, ey, eyaw) = settled
-    fit = observer.scan_agreement_after(settled[0].nanoseconds)
+    if not lost:
+        fit, elsewhere = observer.scan_agreement_after(settled[0].nanoseconds)
     item_bearing = math.atan2(centre[1] - ty, centre[0] - tx)
     distance_to_item = math.dist((tx, ty), centre)
     bearing_error = angle_deg(item_bearing - tyaw)
@@ -260,7 +263,7 @@ def trip(navigator, observer, centre, *, surface=None, item="item", radius=0.20,
     nav2_status = status
     if collided:
         status = "collided"
-    elif lost or (status == "arrived" and not localized(fit, policy)):
+    elif lost or (status == "arrived" and not localized_globally(fit, elsewhere, policy)):
         status = "lost"
     return {
         **base,
@@ -268,6 +271,7 @@ def trip(navigator, observer, centre, *, surface=None, item="item", radius=0.20,
         "nav2_status": nav2_status,
         "closest_approach_m": round(observer.clearance, 3),
         "scan_agreement": round(fit.fraction, 3),
+        "best_elsewhere": round(elsewhere.fraction, 3),
         "near_item": distance_to_item <= CORRECT_DISTANCE_M and bearing_error <= CORRECT_BEARING_DEG,
         "correct": status == "arrived" and distance_to_item <= CORRECT_DISTANCE_M
                    and bearing_error <= CORRECT_BEARING_DEG,

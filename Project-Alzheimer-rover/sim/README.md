@@ -52,7 +52,8 @@ estimated end poses, and the localization error at the end.
 | `route_room.json` | One stop per furniture surface, for `recall_trip.py --route` |
 | `make_nav2_params.py` | Nav2 parameters from the installed release's defaults, with this robot's limits (0.2 m/s, 1 rad/s, radius 0.14 m) and AMCL's omnidirectional motion model |
 | `recall_sim.launch.py` | Gazebo, robot spawn, ROS–Gazebo bridge, Nav2, keepout filter, rosbridge (port 9090) |
-| `camera_world.py`, `run_cameras.sh`, `capture_cameras.py`, `locate_phone.py` | The ceiling-camera test |
+| `camera_world.py`, `run_cameras.sh`, `capture_cameras.py`, `locate_phone.py` | The ceiling-camera test with a marked phone |
+| `item_world.py`, `locate_items.py` | The same cameras with OWLv2 and unmarked items |
 | `run_sim.sh`, `stop_sim.sh` | Generate and launch; stop everything |
 | `recall_trip.py` | One trip to a search area, scored against ground truth |
 
@@ -62,12 +63,23 @@ estimated end poses, and the localization error at the end.
 start, 12 of 12 correct, no contact, true position error 5-12 cm at arrival,
 centre never closer than 18 cm to furniture or a wall. One seed, one room.
 
-**Being lost.** `recall_trip.py` compares the lidar with the map at the robot's
+**Being lost.** `recall_trip.py` checks the lidar against the map at the robot's
 own estimate before moving, while driving and on arrival
-(`rover/localization.py`, `results/LOCALIZATION_CHECK.md`). `--mislead DX DY
-DEG` shifts the robot's belief to test it. A 0.6 m error across the room was
-refused before moving. **A 1 m error along a wall was not caught**: the scan
-still fitted 64% against a 60% cutoff, and the robot drove into a no-go area.
+(`rover/localization.py`, `results/LOCALIZATION_CHECK.md`). It refuses when the
+scan fits badly, or fits clearly better somewhere else. `--mislead DX DY DEG`
+shifts the robot's belief to test it. One Gazebo run each, from beside the
+dining table:
+
+| False belief | Fit at belief | Best fit elsewhere | Result |
+|---|---:|---:|---|
+| 1 m along the wall | 65% | 100% | refused to move |
+| 0.6 m across the room | 31% | 100% | refused to move |
+| half turn on the spot | 7% | 100% | refused to move |
+| half turn about the room centre | 66% | 100% | refused to move |
+
+Six trips with an honest belief all arrived. With the first check alone the 1 m
+case passed and the robot drove into a no-go area. The synthetic study still
+lets 38% of half-turn errors through, so this is not a complete defence.
 
 ## Ceiling cameras
 
@@ -96,6 +108,39 @@ answered that it did not know.
 
 The error figures are **not** real-world accuracy: calibration is perfect, the
 lens has no distortion or blur, and the phone always lies face up.
+
+## Ceiling cameras with the AI detector
+
+```bash
+python Project-Alzheimer-rover/sim/item_world.py                              # project environment
+CAMERA_SCENE=items bash Project-Alzheimer-rover/sim/run_cameras.sh            # ROS 2 / WSL
+python Project-Alzheimer-rover/sim/locate_items.py                            # project environment
+```
+
+No markers: OWLv2 Base has to recognise modelled glasses, keys, a remote and a
+phone in 48 photos (12 random layouts, 3840 x 2160), next to two scanned decoys
+from Google Scanned Objects (CC BY 4.0). Results are in
+`results/camera_items.json`.
+
+| Item | Recognised, camera views | Located within 20 cm, layouts | Median error, cm |
+|---|---:|---:|---:|
+| TV remote | 27 of 46 | 9 of 12 | 0.1 |
+| Phone | 12 of 46 | 3 of 12 | 0.2 |
+| Glasses | 7 of 48 | 1 of 12 | 0.7 |
+| Keys | 0 of 47 | 0 of 12 | - |
+
+These are **not** recognition rates for real belongings: the items are simple 3D
+models. What the test shows is the chain behind the detector:
+
+- Two correct boxes give an accurate position. Recognition is the weak link.
+- The detector called the phone a remote in 19 views and the mouse a phone in
+  10. Asked for the TV remote in each layout, the assistant sent the rover 5
+  times, always to the remote, and declined 7 times.
+- When it declines it may still add "I can see a remote control on the ...",
+  which was sometimes the phone. A person could act on that.
+- OWLv2 shrinks every photo to 960 px. A 960 px tile at full resolution
+  recovered 2 of 5 missed glasses and 0 of 5 missed keys (a spot check), so
+  tiling alone will not make keys findable.
 
 ## Connecting Claude (MCP)
 

@@ -1,122 +1,214 @@
 {
   "seed_a": 101,
   "seed_b": 202,
-  "poses_per_case": 1000,
+  "poses_per_case": 200,
   "min_fraction": 0.6027777777777777,
   "min_beams": 90,
   "tolerance_m": 0.1,
-  "calibration_false_lost": 0.009333333333333334,
-  "held_out_false_lost": 0.011333333333333334,
+  "max_advantage": 0.21111111111111114,
+  "calibration_false_lost": 0.01,
+  "calibration_absolute_false_lost": 0.005,
+  "held_out_false_lost": 0.011666666666666667,
+  "held_out_combined_false_lost": 0.015,
   "held_out": {
     "0.00 m": {
       "fraction": {
-        "p01": 0.7193888888888889,
-        "p05": 0.8193055555555555,
+        "p01": 0.7109722222222222,
+        "p05": 0.8461111111111111,
         "p50": 1.0,
         "p95": 1.0,
         "p99": 1.0
       },
+      "absolute_pass": 200,
+      "combined_pass": 200,
       "false_lost": 0.0,
-      "missed_lost": null
+      "missed_lost": null,
+      "combined_false_lost": 0.0,
+      "combined_missed_lost": null
     },
     "0.05 m": {
       "fraction": {
-        "p01": 0.6777500000000001,
-        "p05": 0.7691666666666667,
-        "p50": 0.9916666666666667,
+        "p01": 0.7110555555555556,
+        "p05": 0.7830555555555555,
+        "p50": 0.9819444444444444,
         "p95": 1.0,
         "p99": 1.0
       },
-      "false_lost": 0.001,
-      "missed_lost": null
+      "absolute_pass": 200,
+      "combined_pass": 200,
+      "false_lost": 0.0,
+      "missed_lost": null,
+      "combined_false_lost": 0.0,
+      "combined_missed_lost": null
     },
     "0.10 m": {
       "fraction": {
-        "p01": 0.5722222222222222,
-        "p05": 0.625,
-        "p50": 0.825,
-        "p95": 0.9888888888888889,
-        "p99": 0.9944722222222222
+        "p01": 0.5610833333333334,
+        "p05": 0.6330555555555555,
+        "p50": 0.8222222222222222,
+        "p95": 0.9834722222222221,
+        "p99": 0.9944444444444445
       },
-      "false_lost": 0.033,
-      "missed_lost": null
+      "absolute_pass": 193,
+      "combined_pass": 191,
+      "false_lost": 0.035,
+      "missed_lost": null,
+      "combined_false_lost": 0.045,
+      "combined_missed_lost": null
     },
     "0.15 m": {
       "fraction": {
-        "p01": 0.2777777777777778,
-        "p05": 0.33875000000000005,
-        "p50": 0.5375,
-        "p95": 0.7556944444444443,
-        "p99": 0.8555833333333333
+        "p01": 0.29408333333333336,
+        "p05": 0.3526388888888889,
+        "p50": 0.5319444444444444,
+        "p95": 0.7279166666666665,
+        "p99": 0.7751111111111111
       },
+      "absolute_pass": 56,
+      "combined_pass": 49,
       "false_lost": null,
-      "missed_lost": 0.342
+      "missed_lost": 0.28,
+      "combined_false_lost": null,
+      "combined_missed_lost": 0.245
     },
     "0.20 m": {
       "fraction": {
-        "p01": 0.058305555555555555,
-        "p05": 0.11944444444444445,
-        "p50": 0.4097222222222222,
-        "p95": 0.6888888888888889,
-        "p99": 0.74725
+        "p01": 0.06661111111111111,
+        "p05": 0.11930555555555557,
+        "p50": 0.4041666666666667,
+        "p95": 0.6779166666666666,
+        "p99": 0.7390277777777777
       },
+      "absolute_pass": 33,
+      "combined_pass": 14,
       "false_lost": null,
-      "missed_lost": 0.164
+      "missed_lost": 0.165,
+      "combined_false_lost": null,
+      "combined_missed_lost": 0.07
     },
     "0.30 m": {
       "fraction": {
-        "p01": 0.041638888888888885,
-        "p05": 0.058333333333333334,
-        "p50": 0.25972222222222224,
-        "p95": 0.6390277777777776,
-        "p99": 0.7084166666666666
+        "p01": 0.04716666666666666,
+        "p05": 0.06652777777777778,
+        "p50": 0.2777777777777778,
+        "p95": 0.6558333333333333,
+        "p99": 0.6835833333333331
       },
+      "absolute_pass": 16,
+      "combined_pass": 0,
       "false_lost": null,
-      "missed_lost": 0.083
+      "missed_lost": 0.08,
+      "combined_false_lost": null,
+      "combined_missed_lost": 0.0
     },
     "0.50 m": {
       "fraction": {
-        "p01": 0.041666666666666664,
-        "p05": 0.05277777777777778,
-        "p50": 0.16111111111111112,
-        "p95": 0.5695833333333332,
-        "p99": 0.6639166666666666
+        "p01": 0.04441666666666667,
+        "p05": 0.05819444444444445,
+        "p50": 0.17083333333333334,
+        "p95": 0.5919444444444444,
+        "p99": 0.655611111111111
       },
+      "absolute_pass": 9,
+      "combined_pass": 0,
       "false_lost": null,
-      "missed_lost": 0.038
+      "missed_lost": 0.045,
+      "combined_false_lost": null,
+      "combined_missed_lost": 0.0
     },
     "1.00 m": {
       "fraction": {
-        "p01": 0.016666666666666666,
-        "p05": 0.030555555555555555,
-        "p50": 0.09444444444444444,
-        "p95": 0.4305555555555556,
-        "p99": 0.5751388888888888
+        "p01": 0.03047222222222222,
+        "p05": 0.03333333333333333,
+        "p50": 0.09166666666666666,
+        "p95": 0.3834722222222222,
+        "p99": 0.5750833333333332
       },
+      "absolute_pass": 1,
+      "combined_pass": 0,
       "false_lost": null,
-      "missed_lost": 0.009
+      "missed_lost": 0.005,
+      "combined_false_lost": null,
+      "combined_missed_lost": 0.0
     },
     "2.00 m": {
       "fraction": {
-        "p01": 0.005555555555555556,
-        "p05": 0.016666666666666666,
-        "p50": 0.05277777777777778,
-        "p95": 0.23069444444444434,
-        "p99": 0.3583611111111111
+        "p01": 0.008305555555555556,
+        "p05": 0.013888888888888888,
+        "p50": 0.04861111111111111,
+        "p95": 0.30083333333333306,
+        "p99": 0.3780277777777775
       },
+      "absolute_pass": 0,
+      "combined_pass": 0,
       "false_lost": null,
-      "missed_lost": 0.0
+      "missed_lost": 0.0,
+      "combined_false_lost": null,
+      "combined_missed_lost": 0.0
     },
     "180\u00b0 rotation": {
       "fraction": {
-        "p01": 0.5,
-        "p05": 0.5833333333333334,
-        "p50": 0.7638888888888888,
-        "p95": 0.8472222222222222,
-        "p99": 0.8694722222222222
+        "p01": 0.4887222222222222,
+        "p05": 0.5802777777777778,
+        "p50": 0.7555555555555555,
+        "p95": 0.8444444444444444,
+        "p99": 0.858361111111111
       },
+      "absolute_pass": 184,
+      "combined_pass": 77,
       "false_lost": null,
-      "missed_lost": 0.934
+      "missed_lost": 0.92,
+      "combined_false_lost": null,
+      "combined_missed_lost": 0.385
+    },
+    "0.5 m parallel to wall": {
+      "fraction": {
+        "p01": 0.3665555555555555,
+        "p05": 0.38055555555555554,
+        "p50": 0.5819444444444445,
+        "p95": 0.6861111111111111,
+        "p99": 0.7027777777777777
+      },
+      "absolute_pass": 78,
+      "combined_pass": 0,
+      "false_lost": null,
+      "missed_lost": 0.39,
+      "combined_false_lost": null,
+      "combined_missed_lost": 0.0
+    },
+    "1.0 m parallel to wall": {
+      "fraction": {
+        "p01": 0.28330555555555553,
+        "p05": 0.31652777777777774,
+        "p50": 0.5125,
+        "p95": 0.6805555555555556,
+        "p99": 0.744944444444444
+      },
+      "absolute_pass": 33,
+      "combined_pass": 2,
+      "false_lost": null,
+      "missed_lost": 0.165,
+      "combined_false_lost": null,
+      "combined_missed_lost": 0.01
+    },
+    "1.5 m parallel to wall": {
+      "fraction": {
+        "p01": 0.186,
+        "p05": 0.21666666666666667,
+        "p50": 0.46944444444444444,
+        "p95": 0.6390277777777776,
+        "p99": 0.7253055555555552
+      },
+      "absolute_pass": 30,
+      "combined_pass": 0,
+      "false_lost": null,
+      "missed_lost": 0.15,
+      "combined_false_lost": null,
+      "combined_missed_lost": 0.0
     }
-  }
+  },
+  "processor": "Intel64 Family 6 Model 140 Stepping 1, GenuineIntel",
+  "search_mean_ms": 36.19448392308046,
+  "search_p95_ms": 53.587634999939816,
+  "elapsed_s": 33.043234899999334
 }

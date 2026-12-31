@@ -1,10 +1,11 @@
-"""Photograph the phone at every planned spot with the four simulated cameras.
+"""Photograph every planned scene with the four simulated cameras.
 
 Step 2 of 3. Runs in ROS 2 (WSL), started by run_cameras.sh. Writes
 build/cameras/images/NN_<camera>.png. The images are synthetic and stay local.
 """
 import json
 import math
+import os
 import sys
 import time
 from pathlib import Path
@@ -17,7 +18,8 @@ from ros_gz_interfaces.srv import SetEntityPose
 from sensor_msgs.msg import Image
 from std_msgs.msg import Bool
 
-BUILD = Path(__file__).resolve().parent / "build" / "cameras"
+# "cameras" (camera_world.py) or "items" (item_world.py).
+BUILD = Path(__file__).resolve().parent / "build" / os.environ.get("CAMERA_SCENE", "cameras")
 
 
 class Studio(Node):
@@ -67,8 +69,8 @@ def main():
     studio.shoot(60.0)  # warm up: the first render loads textures
     started = time.monotonic()
     for index, spot in enumerate(plan["placements"]):
-        studio.move("phone", *spot["phone"])
-        studio.move("lookalike", *spot["lookalike"])
+        for name, pose in spot["move"].items():
+            studio.move(name, *pose)
         studio.shoot()  # may have been rendered as the phone moved
         for name, image in studio.shoot().items():
             cv2.imwrite(str(images / f"{index:02d}_{name}.png"), image)
