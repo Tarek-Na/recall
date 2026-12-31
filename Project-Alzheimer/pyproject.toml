@@ -21,6 +21,10 @@ dependencies = [
 
 [project.optional-dependencies]
 test = ["pytest>=8"]
+models = [
+    "torch>=2.4",         # BSD-3-Clause
+    "transformers>=5",    # Apache-2.0
+]
 # Final phase only. See docs/DETECTOR_SELECTION.md for why these and not YOLO:
 # Ultralytics YOLO is AGPL-3.0 and YOLO-World is GPL-3.0, either of which
 # would force this entire project under the same terms (spec §2).

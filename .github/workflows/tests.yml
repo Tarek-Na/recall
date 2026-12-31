@@ -19,6 +19,6 @@ jobs:
             Project-Alzheimer-assistant/pyproject.toml
             Project-Alzheimer-rover/pyproject.toml
       - name: Install projects and test dependencies
-        run: python -m pip install -e ".\Project-Alzheimer[test]" -e ".\Project-Alzheimer-assistant[test]" -e ".\Project-Alzheimer-rover[test]" Pillow
+        run: python -m pip install -e ".\Project-Alzheimer[test,models]" -e ".\Project-Alzheimer-assistant[test]" -e ".\Project-Alzheimer-rover[test]" Pillow
       - name: Run full suite
         run: python verify_recall.py

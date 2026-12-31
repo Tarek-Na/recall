@@ -36,6 +36,9 @@ python3 -m venv .venv
 Run `python verify_recall.py` in the activated
 environment for the full suite. The three projects share this environment,
 but their tests run in separate processes to isolate the `experiments` modules.
+The full suite skips model tests unless you install the perception package's
+`models` extra. To include them, use `Project-Alzheimer[test,models]` in the
+install command above, as CI does.
 
 ### Local demos
 
