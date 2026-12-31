@@ -33,7 +33,7 @@ from sensor_msgs.msg import LaserScan
 from tf2_ros import Buffer, TransformException, TransformListener
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from rover import Mission, MissionConfig, load_room  # noqa: E402
+from rover import Mission, MissionConfig, StandoffPolicy, load_room  # noqa: E402
 from rover.localization import LocalizationPolicy, ScanMap, localized_globally  # noqa: E402
 
 SCAN_MAP = os.path.join(os.path.dirname(os.path.abspath(__file__)), "build", "room_scan_map.yaml")
@@ -196,7 +196,7 @@ def connect():
     return navigator, observer
 
 
-def trip(navigator, observer, centre, *, surface=None, item="item", radius=0.20, timeout_s=600.0):
+def trip(navigator, observer, centre, *, surface=None, item="item", radius=0.20, standoff=None, timeout_s=600.0):
     """Drive to one search area; return the scored report as a dict."""
     centre = (float(centre[0]), float(centre[1]))
     area = {"item_id": item, "centre_xy": centre, "radius_m": radius,
@@ -209,7 +209,8 @@ def trip(navigator, observer, centre, *, surface=None, item="item", radius=0.20,
         return {**base, "status": "lost", "moved": False, "correct": False,
                 "scan_agreement": round(fit.fraction, 3), "best_elsewhere": round(elsewhere.fraction, 3),
                 "reason": "the lidar does not fit the map here, or fits clearly better elsewhere"}
-    planned = Mission(load_room(), MissionConfig()).plan(area, observer.matched()[2][:2], with_path=False)
+    policy_for_goal = StandoffPolicy(min_standoff_m=standoff) if standoff else StandoffPolicy()
+    planned = Mission(load_room(), MissionConfig(standoff=policy_for_goal)).plan(area, observer.matched()[2][:2], with_path=False)
     if not isinstance(planned, tuple):
         return {**base, "status": "refused", "correct": False, "reason": planned.reason}
     goal = planned[0]
@@ -298,6 +299,7 @@ def main():
     target.add_argument("--centre", nargs=2, type=float, metavar=("X", "Y"))
     target.add_argument("--route", help="JSON list of {centre, surface, item} stops, driven in order")
     parser.add_argument("--radius", type=float, default=0.20)
+    parser.add_argument("--standoff", type=float, help="stop at least this far from the centre (large floor items)")
     parser.add_argument("--surface", default=None)
     parser.add_argument("--item", default="item")
     parser.add_argument("--repeat", type=int, default=1, help="drive the route this many times")
@@ -322,7 +324,8 @@ def main():
                 dx, dy, dyaw = args.mislead
                 observer.mislead(dx, dy, math.radians(dyaw))
             report = trip(navigator, observer, stop["centre"], surface=stop.get("surface"),
-                          item=stop.get("item", "item"), radius=args.radius, timeout_s=args.timeout)
+                          item=stop.get("item", "item"), radius=args.radius, standoff=args.standoff,
+                          timeout_s=args.timeout)
             reports.append(report)
             print(json.dumps(report), flush=True)
     except RuntimeError as error:

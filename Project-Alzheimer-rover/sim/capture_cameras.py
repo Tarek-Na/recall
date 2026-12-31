@@ -58,7 +58,20 @@ class Studio(Node):
                 for n, m in self.latest.items()}
 
 
+def once(folder):
+    """One photo from each camera of the scene as it is now, for demo.py."""
+    folder.mkdir(parents=True, exist_ok=True)
+    rclpy.init()
+    studio = Studio(["cam_sw", "cam_ne", "cam_se", "cam_nw"])
+    for name, image in studio.shoot(120.0).items():
+        cv2.imwrite(str(folder / f"{name}.png"), image)
+    print("photos taken", flush=True)
+    rclpy.shutdown()
+
+
 def main():
+    if sys.argv[1:2] == ["--once"]:
+        return once(Path(sys.argv[2]))
     plan = json.loads((BUILD / "plan.json").read_text())
     images = BUILD / "images"
     images.mkdir(exist_ok=True)

@@ -19,7 +19,10 @@ BUILD = os.path.join(HERE, "build")
 
 def generate_launch_description():
     gui, x, y, yaw = (LaunchConfiguration(n) for n in ("gui", "x", "y", "yaw"))
-    world = os.path.join(BUILD, "room.sdf")
+    world = os.path.join(BUILD, os.environ.get("SIM_WORLD", "room.sdf"))
+    cameras = [] if world.endswith("room.sdf") else [
+        "/cameras/trigger@std_msgs/msg/Bool]gz.msgs.Boolean",
+        *(f"/cam_{c}/image@sensor_msgs/msg/Image[gz.msgs.Image" for c in ("sw", "ne", "se", "nw"))]
     gz_launch = os.path.join(get_package_share_directory("ros_gz_sim"), "launch", "gz_sim.launch.py")
     nav2_launch = os.path.join(get_package_share_directory("nav2_bringup"), "launch", "bringup_launch.py")
 
@@ -43,6 +46,7 @@ def generate_launch_description():
         "/odom_exact@nav_msgs/msg/Odometry[gz.msgs.Odometry",
         "/scan@sensor_msgs/msg/LaserScan[gz.msgs.LaserScan",
         "/model/mentorpi/pose@geometry_msgs/msg/Pose[gz.msgs.Pose",
+        *cameras,
     ], remappings=[("/model/mentorpi/pose", "/ground_truth/pose")],
         parameters=[{"use_sim_time": True}])
 

@@ -23,4 +23,6 @@ done
 
 python3 "$HERE/generate_world.py" --out "$HERE/build"
 python3 "$HERE/make_nav2_params.py" "$HERE/build/nav2_params.yaml" --start "$x" "$y" "$yaw"
+# SIM_WORLD picks another world under build/, e.g. big/demo.sdf (demo_world.py).
+export SIM_WORLD="${SIM_WORLD:-room.sdf}"
 exec ros2 launch "$HERE/recall_sim.launch.py" "$@"

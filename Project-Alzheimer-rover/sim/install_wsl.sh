@@ -37,4 +37,11 @@ apt-get install -y \
   python3-colcon-common-extensions \
   python3-pip
 
+# WSL already follows the Windows clock. If that differs from internet time,
+# timesyncd fights it and the clock jumps back and forth (30 s, every few
+# seconds, on the development laptop), which stalls Nav2 and ROS discovery.
+if grep -qi microsoft /proc/version; then
+  systemctl disable --now systemd-timesyncd 2>/dev/null || true
+fi
+
 echo "Installed. Add 'source /opt/ros/jazzy/setup.bash' to your shell."

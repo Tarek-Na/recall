@@ -53,9 +53,41 @@ estimated end poses, and the localization error at the end.
 | `make_nav2_params.py` | Nav2 parameters from the installed release's defaults, with this robot's limits (0.2 m/s, 1 rad/s, radius 0.14 m) and AMCL's omnidirectional motion model |
 | `recall_sim.launch.py` | Gazebo, robot spawn, ROS–Gazebo bridge, Nav2, keepout filter, rosbridge (port 9090) |
 | `camera_world.py`, `run_cameras.sh`, `capture_cameras.py`, `locate_phone.py` | The ceiling-camera test with a marked phone |
+| `demo_world.py`, `demo.py`, `fast_owl.py`, `big_world.py` | The full demo, its world, OWLv2 on the CPU through OpenVINO, and random layouts of large items |
 | `item_world.py`, `locate_items.py` | The same cameras with OWLv2 and unmarked items |
 | `run_sim.sh`, `stop_sim.sh` | Generate and launch; stop everything |
 | `recall_trip.py` | One trip to a search area, scored against ground truth |
+
+## The full demo: question to rover
+
+```bash
+python Project-Alzheimer-rover/sim/demo_world.py                                  # project environment, once
+SIM_WORLD=big/demo.sdf bash Project-Alzheimer-rover/sim/run_sim.sh gui:=true      # ROS 2 / WSL
+python Project-Alzheimer-rover/sim/demo.py "Where is my backpack?"                # project environment
+```
+
+Four simulated ceiling cameras photograph the room, OWLv2 finds the enrolled
+items, the production pipeline triangulates them, the production assistant
+answers, and Nav2 drives the rover there. No position is typed in. Items:
+backpack, suitcase, chair, hat, laptop. `build/big/demo_seen.png` shows what
+the detector saw. The first run exports the model, which takes a few minutes.
+
+The cameras match the ones on the purchase list (Dahua IPC-HDW2441T-S, 2.8 mm:
+2688 x 1520, about 95 degrees), without their lens distortion.
+
+Three questions in one fixed layout, each asked once:
+
+| Question | Position error | Stopped from the item |
+|---|---:|---:|
+| Where is my backpack? | 5 cm | 0.63 m |
+| Where is my hat? | 1 cm | 0.58 m |
+| Where is my laptop? | 1 cm | 0.77 m |
+
+![What OWLv2 sees through the four cameras](../results/demo_seen.jpg)
+
+Known gaps: perception names no surface for tall items, because it measures
+their middle; the demo looks up what is underneath. Shoes are left out of the
+demo: they sit below the 12 cm lidar, so the robot would not see them.
 
 ## Results so far (simulation only)
 
@@ -184,6 +216,10 @@ Each of these failed silently or misleadingly first:
 - **Lifecycle bonds use wall-clock time.** When the simulation falls behind
   real time, the default 4 s bond timeout shuts the whole stack down mid-trip.
   The launch sets 20 s.
+- **Two services were fighting over the clock.** WSL follows Windows time while
+  `systemd-timesyncd` sets internet time. With Windows 30 s off, the clock
+  jumped by 30 s every few seconds, and Nav2 stalled in ways that looked like
+  overload. `install_wsl.sh` now turns timesyncd off inside WSL.
 - **WSL2 renders on the CPU unless told otherwise.** `run_sim.sh` sets
   `GALLIUM_DRIVER=d3d12` so the Gazebo window uses the Windows GPU. The
   user must be in the `render` group.
