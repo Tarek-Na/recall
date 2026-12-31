@@ -33,7 +33,7 @@ def scene():
     furniture = [s for s in config["surfaces"] if s["name"] != "floor"]
     height = generate_world.LIDAR_HEIGHT_M
     pgm = generate_world.build_map(room, furniture, lidar_height_m=height)
-    with TemporaryDirectory(dir=ROOT.parent / ".handoff") as tmp:
+    with TemporaryDirectory() as tmp:
         _, path = generate_world.write_map(Path(tmp), "room_scan_map", pgm)
         scan_map = ScanMap.load(path)
 

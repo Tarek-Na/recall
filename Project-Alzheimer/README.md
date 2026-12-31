@@ -335,7 +335,7 @@ The validation this file gets:
   stream, and cameras that cannot see any permanent marker, so a knock would
   go unnoticed.
 
-Items take one more field, off by default:
+Items can have two optional fields:
 
 ```json
 { "item_id": "remote_tv", "label": "remote", "display_name": "the TV remote",
@@ -348,6 +348,12 @@ OWLv2 gives no appearance signal that could tell two apart. It is a statement,
 not evidence — a visitor's remote would be reported as this one — so the
 tracker refuses it the moment the evidence disagrees (two remotes in view at
 once), and the loader refuses it on a label two items share.
+
+For `size_m`, give the three outer dimensions in metres in any order, for
+example `"size_m": [0.6, 0.4, 0.2]` for a suitcase. If every item of that
+label has a size, the tracker sets aside a track whose largest view is below
+70% of every item's diagonal. It keeps following the track without reporting
+or binding it. A match by appearance takes precedence.
 
 ---
 

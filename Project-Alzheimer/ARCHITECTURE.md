@@ -189,6 +189,7 @@ Position (smoothed, inverse-variance weighted by fix precision), lifecycle
 is what it is (`identity_basis`: `appearance`, `unique_in_home`, or `None`).
 `item_id` is `None` whenever the evidence does not decide — the spec §7
 requirement, and the reason this type records margins rather than just answers.
+Before `unique_in_home` binding, the tracker sets aside tracks too small for every measured item of their label.
 
 ### 4.4 `ItemStatus` / `Sighting` — what a question gets back
 

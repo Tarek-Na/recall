@@ -39,6 +39,9 @@ from perception.storage import ItemStore  # noqa: E402
 BUILD = SIM / "build" / "big"
 WORDS = {"backpack": ("a blue backpack", 0.3), "suitcase": ("suitcase", 0.3), "chair": ("chair", 0.3),
          "hat": ("hat", 0.3), "laptop": ("laptop", 0.3)}
+SIZES = {"backpack": (0.36, 0.37, 0.44), "suitcase": (0.29, 0.49, 0.77), "chair": (0.71, 0.70, 1.14),
+         "hat": (0.38, 0.40, 0.17), "laptop": (0.33, 0.38, 0.19)}
+"""Outer dimensions in metres, as a tape measure would give them (the laptop is open)."""
 FLOOR_STANDOFF_M = 0.55
 """From the middle of a large floor item: half its width, half the robot, and a margin."""
 
@@ -106,7 +109,8 @@ def main():
 
     config = RoomConfig.load(BUILD / "room.json")
     config = replace(config, detector=None, items=[
-        ItemConfig(item_id=n, label=n, display_name=f"your {n}", unique_in_home=True) for n in WORDS])
+        ItemConfig(item_id=n, label=n, display_name=f"your {n}", unique_in_home=True, size_m=SIZES[n])
+        for n in WORDS])
     response = understand(args.question, config, by_camera, frames)
     if response.area is None:
         say(f"Recall: {response.text}")

@@ -58,21 +58,31 @@ class ItemConfig:
     """
 
     aliases: tuple[str, ...] = ()
+    size_m: tuple[float, float, float] | None = None
 
     def __post_init__(self):
         if not isinstance(self.aliases, (list, tuple)) or any(
                 not isinstance(name, str) or not name.strip() for name in self.aliases):
             raise ValueError("aliases must be a list of nonempty names")
         self.aliases = tuple(dict.fromkeys(name.strip() for name in self.aliases))
+        if self.size_m is not None:
+            if not isinstance(self.size_m, (list, tuple)) or len(self.size_m) != 3 or not all(
+                    type(value) in (int, float) and 0 < value <= 3.0 for value in self.size_m):
+                raise ValueError("size_m must give three finite dimensions in metres, not centimetres, "
+                                 "each greater than 0 and at most 3.0")
+            self.size_m = tuple(float(value) for value in self.size_m)
 
     def to_dict(self) -> dict:
-        return {
+        data = {
             "item_id": self.item_id,
             "label": self.label,
             "display_name": self.display_name,
             "unique_in_home": self.unique_in_home,
             "aliases": list(self.aliases),
         }
+        if self.size_m is not None:
+            data["size_m"] = list(self.size_m)
+        return data
 
     @classmethod
     def from_dict(cls, data: dict) -> "ItemConfig":
@@ -83,6 +93,7 @@ class ItemConfig:
             display_name=str(data.get("display_name", item_id)),
             unique_in_home=_strict_bool(data.get("unique_in_home", False), "unique_in_home"),
             aliases=data.get("aliases", ()),
+            size_m=data.get("size_m"),
         )
 
 

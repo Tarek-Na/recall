@@ -269,6 +269,9 @@ class Track:
     appearance_window: int = DEFAULT_APPEARANCE_WINDOW
     move_reset_m: float = DEFAULT_MOVE_RESET_M
     move_confirm_count: int = DEFAULT_MOVE_CONFIRM_COUNT
+    largest_view_m: float = 0.0
+    """Largest apparent diagonal ever seen, retained through partial occlusion."""
+    too_small: bool = False
 
     def __post_init__(self) -> None:
         if self.last_seen == 0.0:
@@ -433,6 +436,7 @@ class Track:
         if self.item_id is None and other.item_id is not None:
             self.item_id, self.identity_basis = other.item_id, other.identity_basis
         self.max_cameras_seen = max(self.max_cameras_seen, other.max_cameras_seen)
+        self.largest_view_m = max(self.largest_view_m, other.largest_view_m)
         self.observation_count += other.observation_count
         self.created_at = min(self.created_at, other.created_at)
         self._embeddings = (other._embeddings + self._embeddings)[-self.appearance_window:]
@@ -644,7 +648,7 @@ class Track:
     def is_reportable(self) -> bool:
         """Whether downstream layers should be told about this track at all."""
         return (self.state in (TrackState.CONFIRMED, TrackState.LOST)
-                and not self.dismissed and not self.outvoted)
+                and not self.dismissed and not self.outvoted and not self.too_small)
 
     def age_s(self, now: float) -> float:
         """Seconds since this track was last seen."""

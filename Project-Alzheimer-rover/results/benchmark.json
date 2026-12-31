@@ -1,0 +1,7417 @@
+{
+ "seed": 100,
+ "summary": [
+  {
+   "room": "tidy",
+   "quality": "clear",
+   "present": 80,
+   "right_place": 74,
+   "right_place_95": [
+    85,
+    97
+   ],
+   "declined": 6,
+   "wrong_place": 0,
+   "missing": 20,
+   "sent_for_missing": 0,
+   "median_error_cm": 2.0,
+   "per_item": {
+    "backpack": "16/16",
+    "suitcase": "15/16",
+    "chair": "11/16",
+    "hat": "16/16",
+    "laptop": "16/16"
+   }
+  },
+  {
+   "room": "cluttered",
+   "quality": "clear",
+   "present": 80,
+   "right_place": 73,
+   "right_place_95": [
+    83,
+    96
+   ],
+   "declined": 7,
+   "wrong_place": 0,
+   "missing": 20,
+   "sent_for_missing": 0,
+   "median_error_cm": 2.1,
+   "per_item": {
+    "backpack": "16/16",
+    "suitcase": "14/16",
+    "chair": "11/16",
+    "hat": "16/16",
+    "laptop": "16/16"
+   }
+  },
+  {
+   "room": "tidy",
+   "quality": "dim",
+   "present": 80,
+   "right_place": 73,
+   "right_place_95": [
+    83,
+    96
+   ],
+   "declined": 7,
+   "wrong_place": 0,
+   "missing": 20,
+   "sent_for_missing": 0,
+   "median_error_cm": 2.4,
+   "per_item": {
+    "backpack": "15/16",
+    "suitcase": "16/16",
+    "chair": "15/16",
+    "hat": "11/16",
+    "laptop": "16/16"
+   }
+  },
+  {
+   "room": "cluttered",
+   "quality": "dim",
+   "present": 80,
+   "right_place": 69,
+   "right_place_95": [
+    77,
+    92
+   ],
+   "declined": 11,
+   "wrong_place": 0,
+   "missing": 20,
+   "sent_for_missing": 0,
+   "median_error_cm": 2.7,
+   "per_item": {
+    "backpack": "14/16",
+    "suitcase": "15/16",
+    "chair": "15/16",
+    "hat": "9/16",
+    "laptop": "16/16"
+   }
+  },
+  {
+   "room": "tidy",
+   "quality": "blurry",
+   "present": 80,
+   "right_place": 66,
+   "right_place_95": [
+    73,
+    89
+   ],
+   "declined": 14,
+   "wrong_place": 0,
+   "missing": 20,
+   "sent_for_missing": 0,
+   "median_error_cm": 2.0,
+   "per_item": {
+    "backpack": "10/16",
+    "suitcase": "15/16",
+    "chair": "11/16",
+    "hat": "14/16",
+    "laptop": "16/16"
+   }
+  },
+  {
+   "room": "cluttered",
+   "quality": "blurry",
+   "present": 80,
+   "right_place": 71,
+   "right_place_95": [
+    80,
+    94
+   ],
+   "declined": 9,
+   "wrong_place": 0,
+   "missing": 20,
+   "sent_for_missing": 0,
+   "median_error_cm": 2.1,
+   "per_item": {
+    "backpack": "13/16",
+    "suitcase": "15/16",
+    "chair": "13/16",
+    "hat": "14/16",
+    "laptop": "16/16"
+   }
+  }
+ ],
+ "questions": [
+  {
+   "room": "tidy",
+   "quality": "clear",
+   "layout": 0,
+   "item": "backpack",
+   "result": "correctly said no",
+   "error_cm": null,
+   "sent_to": null,
+   "cameras": 0
+  },
+  {
+   "room": "tidy",
+   "quality": "clear",
+   "layout": 0,
+   "item": "suitcase",
+   "result": "right place",
+   "error_cm": 1.7,
+   "sent_to": [
+    4.61,
+    2.32
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "tidy",
+   "quality": "clear",
+   "layout": 0,
+   "item": "chair",
+   "result": "declined",
+   "error_cm": null,
+   "sent_to": null,
+   "cameras": 4
+  },
+  {
+   "room": "tidy",
+   "quality": "clear",
+   "layout": 0,
+   "item": "hat",
+   "result": "right place",
+   "error_cm": 1.2,
+   "sent_to": [
+    1.18,
+    3.38
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "tidy",
+   "quality": "clear",
+   "layout": 0,
+   "item": "laptop",
+   "result": "right place",
+   "error_cm": 0.7,
+   "sent_to": [
+    0.25,
+    1.81
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "cluttered",
+   "quality": "clear",
+   "layout": 0,
+   "item": "backpack",
+   "result": "correctly said no",
+   "error_cm": null,
+   "sent_to": null,
+   "cameras": 1
+  },
+  {
+   "room": "cluttered",
+   "quality": "clear",
+   "layout": 0,
+   "item": "suitcase",
+   "result": "right place",
+   "error_cm": 1.7,
+   "sent_to": [
+    4.6,
+    2.32
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "cluttered",
+   "quality": "clear",
+   "layout": 0,
+   "item": "chair",
+   "result": "declined",
+   "error_cm": null,
+   "sent_to": null,
+   "cameras": 4
+  },
+  {
+   "room": "cluttered",
+   "quality": "clear",
+   "layout": 0,
+   "item": "hat",
+   "result": "right place",
+   "error_cm": 1.3,
+   "sent_to": [
+    1.19,
+    3.39
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "cluttered",
+   "quality": "clear",
+   "layout": 0,
+   "item": "laptop",
+   "result": "right place",
+   "error_cm": 0.9,
+   "sent_to": [
+    0.25,
+    1.81
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "tidy",
+   "quality": "clear",
+   "layout": 1,
+   "item": "backpack",
+   "result": "right place",
+   "error_cm": 2.8,
+   "sent_to": [
+    3.87,
+    2.64
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "tidy",
+   "quality": "clear",
+   "layout": 1,
+   "item": "suitcase",
+   "result": "correctly said no",
+   "error_cm": null,
+   "sent_to": null,
+   "cameras": 0
+  },
+  {
+   "room": "tidy",
+   "quality": "clear",
+   "layout": 1,
+   "item": "chair",
+   "result": "right place",
+   "error_cm": 16.0,
+   "sent_to": [
+    0.91,
+    0.53
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "tidy",
+   "quality": "clear",
+   "layout": 1,
+   "item": "hat",
+   "result": "right place",
+   "error_cm": 1.7,
+   "sent_to": [
+    2.25,
+    1.03
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "tidy",
+   "quality": "clear",
+   "layout": 1,
+   "item": "laptop",
+   "result": "right place",
+   "error_cm": 2.2,
+   "sent_to": [
+    2.35,
+    1.51
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "cluttered",
+   "quality": "clear",
+   "layout": 1,
+   "item": "backpack",
+   "result": "right place",
+   "error_cm": 2.7,
+   "sent_to": [
+    3.87,
+    2.63
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "cluttered",
+   "quality": "clear",
+   "layout": 1,
+   "item": "suitcase",
+   "result": "correctly said no",
+   "error_cm": null,
+   "sent_to": null,
+   "cameras": 3
+  },
+  {
+   "room": "cluttered",
+   "quality": "clear",
+   "layout": 1,
+   "item": "chair",
+   "result": "right place",
+   "error_cm": 16.3,
+   "sent_to": [
+    0.9,
+    0.55
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "cluttered",
+   "quality": "clear",
+   "layout": 1,
+   "item": "hat",
+   "result": "right place",
+   "error_cm": 1.9,
+   "sent_to": [
+    2.24,
+    1.03
+   ],
+   "cameras": 3
+  },
+  {
+   "room": "cluttered",
+   "quality": "clear",
+   "layout": 1,
+   "item": "laptop",
+   "result": "right place",
+   "error_cm": 2.3,
+   "sent_to": [
+    2.35,
+    1.52
+   ],
+   "cameras": 3
+  },
+  {
+   "room": "tidy",
+   "quality": "clear",
+   "layout": 2,
+   "item": "backpack",
+   "result": "right place",
+   "error_cm": 2.6,
+   "sent_to": [
+    0.28,
+    2.11
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "tidy",
+   "quality": "clear",
+   "layout": 2,
+   "item": "suitcase",
+   "result": "right place",
+   "error_cm": 1.3,
+   "sent_to": [
+    4.55,
+    3.09
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "tidy",
+   "quality": "clear",
+   "layout": 2,
+   "item": "chair",
+   "result": "correctly said no",
+   "error_cm": null,
+   "sent_to": null,
+   "cameras": 0
+  },
+  {
+   "room": "tidy",
+   "quality": "clear",
+   "layout": 2,
+   "item": "hat",
+   "result": "right place",
+   "error_cm": 2.0,
+   "sent_to": [
+    4.31,
+    0.27
+   ],
+   "cameras": 3
+  },
+  {
+   "room": "tidy",
+   "quality": "clear",
+   "layout": 2,
+   "item": "laptop",
+   "result": "right place",
+   "error_cm": 1.0,
+   "sent_to": [
+    1.68,
+    1.43
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "cluttered",
+   "quality": "clear",
+   "layout": 2,
+   "item": "backpack",
+   "result": "right place",
+   "error_cm": 2.5,
+   "sent_to": [
+    0.28,
+    2.11
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "cluttered",
+   "quality": "clear",
+   "layout": 2,
+   "item": "suitcase",
+   "result": "right place",
+   "error_cm": 0.9,
+   "sent_to": [
+    4.54,
+    3.09
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "cluttered",
+   "quality": "clear",
+   "layout": 2,
+   "item": "chair",
+   "result": "correctly said no",
+   "error_cm": null,
+   "sent_to": null,
+   "cameras": 0
+  },
+  {
+   "room": "cluttered",
+   "quality": "clear",
+   "layout": 2,
+   "item": "hat",
+   "result": "right place",
+   "error_cm": 3.5,
+   "sent_to": [
+    4.31,
+    0.28
+   ],
+   "cameras": 3
+  },
+  {
+   "room": "cluttered",
+   "quality": "clear",
+   "layout": 2,
+   "item": "laptop",
+   "result": "right place",
+   "error_cm": 0.9,
+   "sent_to": [
+    1.68,
+    1.43
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "tidy",
+   "quality": "clear",
+   "layout": 3,
+   "item": "backpack",
+   "result": "right place",
+   "error_cm": 1.4,
+   "sent_to": [
+    2.9,
+    2.39
+   ],
+   "cameras": 3
+  },
+  {
+   "room": "tidy",
+   "quality": "clear",
+   "layout": 3,
+   "item": "suitcase",
+   "result": "right place",
+   "error_cm": 2.5,
+   "sent_to": [
+    4.15,
+    2.39
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "tidy",
+   "quality": "clear",
+   "layout": 3,
+   "item": "chair",
+   "result": "right place",
+   "error_cm": 12.8,
+   "sent_to": [
+    3.61,
+    3.68
+   ],
+   "cameras": 3
+  },
+  {
+   "room": "tidy",
+   "quality": "clear",
+   "layout": 3,
+   "item": "hat",
+   "result": "correctly said no",
+   "error_cm": null,
+   "sent_to": null,
+   "cameras": 0
+  },
+  {
+   "room": "tidy",
+   "quality": "clear",
+   "layout": 3,
+   "item": "laptop",
+   "result": "right place",
+   "error_cm": 1.3,
+   "sent_to": [
+    0.25,
+    1.99
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "cluttered",
+   "quality": "clear",
+   "layout": 3,
+   "item": "backpack",
+   "result": "right place",
+   "error_cm": 1.9,
+   "sent_to": [
+    2.9,
+    2.39
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "cluttered",
+   "quality": "clear",
+   "layout": 3,
+   "item": "suitcase",
+   "result": "right place",
+   "error_cm": 2.0,
+   "sent_to": [
+    4.14,
+    2.39
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "cluttered",
+   "quality": "clear",
+   "layout": 3,
+   "item": "chair",
+   "result": "right place",
+   "error_cm": 13.1,
+   "sent_to": [
+    3.61,
+    3.69
+   ],
+   "cameras": 3
+  },
+  {
+   "room": "cluttered",
+   "quality": "clear",
+   "layout": 3,
+   "item": "hat",
+   "result": "correctly said no",
+   "error_cm": null,
+   "sent_to": null,
+   "cameras": 0
+  },
+  {
+   "room": "cluttered",
+   "quality": "clear",
+   "layout": 3,
+   "item": "laptop",
+   "result": "right place",
+   "error_cm": 1.1,
+   "sent_to": [
+    0.25,
+    1.98
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "tidy",
+   "quality": "clear",
+   "layout": 4,
+   "item": "backpack",
+   "result": "right place",
+   "error_cm": 2.3,
+   "sent_to": [
+    4.37,
+    0.54
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "tidy",
+   "quality": "clear",
+   "layout": 4,
+   "item": "suitcase",
+   "result": "right place",
+   "error_cm": 3.5,
+   "sent_to": [
+    3.72,
+    1.91
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "tidy",
+   "quality": "clear",
+   "layout": 4,
+   "item": "chair",
+   "result": "declined",
+   "error_cm": null,
+   "sent_to": null,
+   "cameras": 4
+  },
+  {
+   "room": "tidy",
+   "quality": "clear",
+   "layout": 4,
+   "item": "hat",
+   "result": "right place",
+   "error_cm": 1.6,
+   "sent_to": [
+    0.24,
+    2.11
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "tidy",
+   "quality": "clear",
+   "layout": 4,
+   "item": "laptop",
+   "result": "correctly said no",
+   "error_cm": null,
+   "sent_to": null,
+   "cameras": 0
+  },
+  {
+   "room": "cluttered",
+   "quality": "clear",
+   "layout": 4,
+   "item": "backpack",
+   "result": "right place",
+   "error_cm": 2.3,
+   "sent_to": [
+    4.37,
+    0.54
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "cluttered",
+   "quality": "clear",
+   "layout": 4,
+   "item": "suitcase",
+   "result": "right place",
+   "error_cm": 4.6,
+   "sent_to": [
+    3.73,
+    1.91
+   ],
+   "cameras": 3
+  },
+  {
+   "room": "cluttered",
+   "quality": "clear",
+   "layout": 4,
+   "item": "chair",
+   "result": "right place",
+   "error_cm": 14.3,
+   "sent_to": [
+    2.95,
+    2.89
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "cluttered",
+   "quality": "clear",
+   "layout": 4,
+   "item": "hat",
+   "result": "right place",
+   "error_cm": 1.7,
+   "sent_to": [
+    0.24,
+    2.12
+   ],
+   "cameras": 3
+  },
+  {
+   "room": "cluttered",
+   "quality": "clear",
+   "layout": 4,
+   "item": "laptop",
+   "result": "correctly said no",
+   "error_cm": null,
+   "sent_to": null,
+   "cameras": 0
+  },
+  {
+   "room": "tidy",
+   "quality": "clear",
+   "layout": 5,
+   "item": "backpack",
+   "result": "correctly said no",
+   "error_cm": null,
+   "sent_to": null,
+   "cameras": 0
+  },
+  {
+   "room": "tidy",
+   "quality": "clear",
+   "layout": 5,
+   "item": "suitcase",
+   "result": "right place",
+   "error_cm": 1.8,
+   "sent_to": [
+    2.77,
+    2.33
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "tidy",
+   "quality": "clear",
+   "layout": 5,
+   "item": "chair",
+   "result": "right place",
+   "error_cm": 15.9,
+   "sent_to": [
+    4.74,
+    1.88
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "tidy",
+   "quality": "clear",
+   "layout": 5,
+   "item": "hat",
+   "result": "right place",
+   "error_cm": 1.5,
+   "sent_to": [
+    1.1,
+    3.2
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "tidy",
+   "quality": "clear",
+   "layout": 5,
+   "item": "laptop",
+   "result": "right place",
+   "error_cm": 2.0,
+   "sent_to": [
+    0.25,
+    1.92
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "cluttered",
+   "quality": "clear",
+   "layout": 5,
+   "item": "backpack",
+   "result": "correctly said no",
+   "error_cm": null,
+   "sent_to": null,
+   "cameras": 0
+  },
+  {
+   "room": "cluttered",
+   "quality": "clear",
+   "layout": 5,
+   "item": "suitcase",
+   "result": "right place",
+   "error_cm": 2.1,
+   "sent_to": [
+    2.77,
+    2.33
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "cluttered",
+   "quality": "clear",
+   "layout": 5,
+   "item": "chair",
+   "result": "declined",
+   "error_cm": null,
+   "sent_to": null,
+   "cameras": 4
+  },
+  {
+   "room": "cluttered",
+   "quality": "clear",
+   "layout": 5,
+   "item": "hat",
+   "result": "right place",
+   "error_cm": 2.0,
+   "sent_to": [
+    1.09,
+    3.2
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "cluttered",
+   "quality": "clear",
+   "layout": 5,
+   "item": "laptop",
+   "result": "right place",
+   "error_cm": 2.0,
+   "sent_to": [
+    0.25,
+    1.92
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "tidy",
+   "quality": "clear",
+   "layout": 6,
+   "item": "backpack",
+   "result": "right place",
+   "error_cm": 3.1,
+   "sent_to": [
+    1.02,
+    3.15
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "tidy",
+   "quality": "clear",
+   "layout": 6,
+   "item": "suitcase",
+   "result": "correctly said no",
+   "error_cm": null,
+   "sent_to": null,
+   "cameras": 0
+  },
+  {
+   "room": "tidy",
+   "quality": "clear",
+   "layout": 6,
+   "item": "chair",
+   "result": "right place",
+   "error_cm": 14.9,
+   "sent_to": [
+    3.98,
+    2.27
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "tidy",
+   "quality": "clear",
+   "layout": 6,
+   "item": "hat",
+   "result": "right place",
+   "error_cm": 1.7,
+   "sent_to": [
+    4.52,
+    0.31
+   ],
+   "cameras": 3
+  },
+  {
+   "room": "tidy",
+   "quality": "clear",
+   "layout": 6,
+   "item": "laptop",
+   "result": "right place",
+   "error_cm": 0.5,
+   "sent_to": [
+    2.17,
+    1.04
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "cluttered",
+   "quality": "clear",
+   "layout": 6,
+   "item": "backpack",
+   "result": "right place",
+   "error_cm": 3.2,
+   "sent_to": [
+    1.02,
+    3.15
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "cluttered",
+   "quality": "clear",
+   "layout": 6,
+   "item": "suitcase",
+   "result": "correctly said no",
+   "error_cm": null,
+   "sent_to": null,
+   "cameras": 2
+  },
+  {
+   "room": "cluttered",
+   "quality": "clear",
+   "layout": 6,
+   "item": "chair",
+   "result": "declined",
+   "error_cm": null,
+   "sent_to": null,
+   "cameras": 4
+  },
+  {
+   "room": "cluttered",
+   "quality": "clear",
+   "layout": 6,
+   "item": "hat",
+   "result": "right place",
+   "error_cm": 2.3,
+   "sent_to": [
+    4.52,
+    0.32
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "cluttered",
+   "quality": "clear",
+   "layout": 6,
+   "item": "laptop",
+   "result": "right place",
+   "error_cm": 1.9,
+   "sent_to": [
+    2.19,
+    1.05
+   ],
+   "cameras": 3
+  },
+  {
+   "room": "tidy",
+   "quality": "clear",
+   "layout": 7,
+   "item": "backpack",
+   "result": "right place",
+   "error_cm": 0.6,
+   "sent_to": [
+    2.2,
+    2.59
+   ],
+   "cameras": 3
+  },
+  {
+   "room": "tidy",
+   "quality": "clear",
+   "layout": 7,
+   "item": "suitcase",
+   "result": "right place",
+   "error_cm": 3.2,
+   "sent_to": [
+    1.55,
+    2.29
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "tidy",
+   "quality": "clear",
+   "layout": 7,
+   "item": "chair",
+   "result": "correctly said no",
+   "error_cm": null,
+   "sent_to": null,
+   "cameras": 0
+  },
+  {
+   "room": "tidy",
+   "quality": "clear",
+   "layout": 7,
+   "item": "hat",
+   "result": "right place",
+   "error_cm": 1.1,
+   "sent_to": [
+    3.87,
+    0.24
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "tidy",
+   "quality": "clear",
+   "layout": 7,
+   "item": "laptop",
+   "result": "right place",
+   "error_cm": 0.8,
+   "sent_to": [
+    1.95,
+    1.04
+   ],
+   "cameras": 3
+  },
+  {
+   "room": "cluttered",
+   "quality": "clear",
+   "layout": 7,
+   "item": "backpack",
+   "result": "right place",
+   "error_cm": 1.4,
+   "sent_to": [
+    2.19,
+    2.6
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "cluttered",
+   "quality": "clear",
+   "layout": 7,
+   "item": "suitcase",
+   "result": "right place",
+   "error_cm": 3.3,
+   "sent_to": [
+    1.55,
+    2.3
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "cluttered",
+   "quality": "clear",
+   "layout": 7,
+   "item": "chair",
+   "result": "correctly said no",
+   "error_cm": null,
+   "sent_to": null,
+   "cameras": 0
+  },
+  {
+   "room": "cluttered",
+   "quality": "clear",
+   "layout": 7,
+   "item": "hat",
+   "result": "right place",
+   "error_cm": 1.2,
+   "sent_to": [
+    3.87,
+    0.25
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "cluttered",
+   "quality": "clear",
+   "layout": 7,
+   "item": "laptop",
+   "result": "right place",
+   "error_cm": 2.2,
+   "sent_to": [
+    1.96,
+    1.03
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "tidy",
+   "quality": "clear",
+   "layout": 8,
+   "item": "backpack",
+   "result": "right place",
+   "error_cm": 2.0,
+   "sent_to": [
+    1.72,
+    1.46
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "tidy",
+   "quality": "clear",
+   "layout": 8,
+   "item": "suitcase",
+   "result": "right place",
+   "error_cm": 1.9,
+   "sent_to": [
+    4.16,
+    2.12
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "tidy",
+   "quality": "clear",
+   "layout": 8,
+   "item": "chair",
+   "result": "declined",
+   "error_cm": null,
+   "sent_to": null,
+   "cameras": 4
+  },
+  {
+   "room": "tidy",
+   "quality": "clear",
+   "layout": 8,
+   "item": "hat",
+   "result": "correctly said no",
+   "error_cm": null,
+   "sent_to": null,
+   "cameras": 0
+  },
+  {
+   "room": "tidy",
+   "quality": "clear",
+   "layout": 8,
+   "item": "laptop",
+   "result": "right place",
+   "error_cm": 1.8,
+   "sent_to": [
+    0.23,
+    2.33
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "cluttered",
+   "quality": "clear",
+   "layout": 8,
+   "item": "backpack",
+   "result": "right place",
+   "error_cm": 2.1,
+   "sent_to": [
+    1.72,
+    1.46
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "cluttered",
+   "quality": "clear",
+   "layout": 8,
+   "item": "suitcase",
+   "result": "declined",
+   "error_cm": null,
+   "sent_to": null,
+   "cameras": 4
+  },
+  {
+   "room": "cluttered",
+   "quality": "clear",
+   "layout": 8,
+   "item": "chair",
+   "result": "right place",
+   "error_cm": 11.0,
+   "sent_to": [
+    2.93,
+    2.54
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "cluttered",
+   "quality": "clear",
+   "layout": 8,
+   "item": "hat",
+   "result": "correctly said no",
+   "error_cm": null,
+   "sent_to": null,
+   "cameras": 0
+  },
+  {
+   "room": "cluttered",
+   "quality": "clear",
+   "layout": 8,
+   "item": "laptop",
+   "result": "right place",
+   "error_cm": 1.7,
+   "sent_to": [
+    0.23,
+    2.33
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "tidy",
+   "quality": "clear",
+   "layout": 9,
+   "item": "backpack",
+   "result": "right place",
+   "error_cm": 2.2,
+   "sent_to": [
+    3.83,
+    1.84
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "tidy",
+   "quality": "clear",
+   "layout": 9,
+   "item": "suitcase",
+   "result": "right place",
+   "error_cm": 2.7,
+   "sent_to": [
+    2.86,
+    3.32
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "tidy",
+   "quality": "clear",
+   "layout": 9,
+   "item": "chair",
+   "result": "right place",
+   "error_cm": 11.3,
+   "sent_to": [
+    4.45,
+    2.62
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "tidy",
+   "quality": "clear",
+   "layout": 9,
+   "item": "hat",
+   "result": "right place",
+   "error_cm": 1.0,
+   "sent_to": [
+    1.53,
+    2.87
+   ],
+   "cameras": 3
+  },
+  {
+   "room": "tidy",
+   "quality": "clear",
+   "layout": 9,
+   "item": "laptop",
+   "result": "correctly said no",
+   "error_cm": null,
+   "sent_to": null,
+   "cameras": 0
+  },
+  {
+   "room": "cluttered",
+   "quality": "clear",
+   "layout": 9,
+   "item": "backpack",
+   "result": "right place",
+   "error_cm": 1.5,
+   "sent_to": [
+    3.84,
+    1.84
+   ],
+   "cameras": 3
+  },
+  {
+   "room": "cluttered",
+   "quality": "clear",
+   "layout": 9,
+   "item": "suitcase",
+   "result": "right place",
+   "error_cm": 2.5,
+   "sent_to": [
+    2.86,
+    3.31
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "cluttered",
+   "quality": "clear",
+   "layout": 9,
+   "item": "chair",
+   "result": "right place",
+   "error_cm": 14.2,
+   "sent_to": [
+    4.44,
+    2.66
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "cluttered",
+   "quality": "clear",
+   "layout": 9,
+   "item": "hat",
+   "result": "right place",
+   "error_cm": 1.6,
+   "sent_to": [
+    1.52,
+    2.86
+   ],
+   "cameras": 3
+  },
+  {
+   "room": "cluttered",
+   "quality": "clear",
+   "layout": 9,
+   "item": "laptop",
+   "result": "correctly said no",
+   "error_cm": null,
+   "sent_to": null,
+   "cameras": 0
+  },
+  {
+   "room": "tidy",
+   "quality": "clear",
+   "layout": 10,
+   "item": "backpack",
+   "result": "correctly said no",
+   "error_cm": null,
+   "sent_to": null,
+   "cameras": 0
+  },
+  {
+   "room": "tidy",
+   "quality": "clear",
+   "layout": 10,
+   "item": "suitcase",
+   "result": "right place",
+   "error_cm": 2.6,
+   "sent_to": [
+    4.26,
+    2.7
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "tidy",
+   "quality": "clear",
+   "layout": 10,
+   "item": "chair",
+   "result": "right place",
+   "error_cm": 13.4,
+   "sent_to": [
+    4.23,
+    1.45
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "tidy",
+   "quality": "clear",
+   "layout": 10,
+   "item": "hat",
+   "result": "right place",
+   "error_cm": 0.3,
+   "sent_to": [
+    2.25,
+    1.14
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "tidy",
+   "quality": "clear",
+   "layout": 10,
+   "item": "laptop",
+   "result": "right place",
+   "error_cm": 2.1,
+   "sent_to": [
+    4.18,
+    0.38
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "cluttered",
+   "quality": "clear",
+   "layout": 10,
+   "item": "backpack",
+   "result": "correctly said no",
+   "error_cm": null,
+   "sent_to": null,
+   "cameras": 0
+  },
+  {
+   "room": "cluttered",
+   "quality": "clear",
+   "layout": 10,
+   "item": "suitcase",
+   "result": "right place",
+   "error_cm": 2.7,
+   "sent_to": [
+    4.26,
+    2.7
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "cluttered",
+   "quality": "clear",
+   "layout": 10,
+   "item": "chair",
+   "result": "declined",
+   "error_cm": null,
+   "sent_to": null,
+   "cameras": 4
+  },
+  {
+   "room": "cluttered",
+   "quality": "clear",
+   "layout": 10,
+   "item": "hat",
+   "result": "right place",
+   "error_cm": 1.0,
+   "sent_to": [
+    2.26,
+    1.14
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "cluttered",
+   "quality": "clear",
+   "layout": 10,
+   "item": "laptop",
+   "result": "right place",
+   "error_cm": 2.1,
+   "sent_to": [
+    4.18,
+    0.38
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "tidy",
+   "quality": "clear",
+   "layout": 11,
+   "item": "backpack",
+   "result": "right place",
+   "error_cm": 3.7,
+   "sent_to": [
+    1.51,
+    0.44
+   ],
+   "cameras": 2
+  },
+  {
+   "room": "tidy",
+   "quality": "clear",
+   "layout": 11,
+   "item": "suitcase",
+   "result": "correctly said no",
+   "error_cm": null,
+   "sent_to": null,
+   "cameras": 0
+  },
+  {
+   "room": "tidy",
+   "quality": "clear",
+   "layout": 11,
+   "item": "chair",
+   "result": "right place",
+   "error_cm": 13.9,
+   "sent_to": [
+    4.59,
+    1.59
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "tidy",
+   "quality": "clear",
+   "layout": 11,
+   "item": "hat",
+   "result": "right place",
+   "error_cm": 0.7,
+   "sent_to": [
+    1.05,
+    2.96
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "tidy",
+   "quality": "clear",
+   "layout": 11,
+   "item": "laptop",
+   "result": "right place",
+   "error_cm": 1.0,
+   "sent_to": [
+    4.45,
+    0.38
+   ],
+   "cameras": 3
+  },
+  {
+   "room": "cluttered",
+   "quality": "clear",
+   "layout": 11,
+   "item": "backpack",
+   "result": "right place",
+   "error_cm": 3.7,
+   "sent_to": [
+    1.51,
+    0.44
+   ],
+   "cameras": 2
+  },
+  {
+   "room": "cluttered",
+   "quality": "clear",
+   "layout": 11,
+   "item": "suitcase",
+   "result": "correctly said no",
+   "error_cm": null,
+   "sent_to": null,
+   "cameras": 2
+  },
+  {
+   "room": "cluttered",
+   "quality": "clear",
+   "layout": 11,
+   "item": "chair",
+   "result": "right place",
+   "error_cm": 16.4,
+   "sent_to": [
+    4.61,
+    1.59
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "cluttered",
+   "quality": "clear",
+   "layout": 11,
+   "item": "hat",
+   "result": "right place",
+   "error_cm": 0.4,
+   "sent_to": [
+    1.04,
+    2.95
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "cluttered",
+   "quality": "clear",
+   "layout": 11,
+   "item": "laptop",
+   "result": "right place",
+   "error_cm": 0.8,
+   "sent_to": [
+    4.45,
+    0.38
+   ],
+   "cameras": 3
+  },
+  {
+   "room": "tidy",
+   "quality": "clear",
+   "layout": 12,
+   "item": "backpack",
+   "result": "right place",
+   "error_cm": 2.4,
+   "sent_to": [
+    4.56,
+    0.31
+   ],
+   "cameras": 3
+  },
+  {
+   "room": "tidy",
+   "quality": "clear",
+   "layout": 12,
+   "item": "suitcase",
+   "result": "right place",
+   "error_cm": 0.8,
+   "sent_to": [
+    3.38,
+    1.45
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "tidy",
+   "quality": "clear",
+   "layout": 12,
+   "item": "chair",
+   "result": "correctly said no",
+   "error_cm": null,
+   "sent_to": null,
+   "cameras": 0
+  },
+  {
+   "room": "tidy",
+   "quality": "clear",
+   "layout": 12,
+   "item": "hat",
+   "result": "right place",
+   "error_cm": 1.1,
+   "sent_to": [
+    0.26,
+    2.74
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "tidy",
+   "quality": "clear",
+   "layout": 12,
+   "item": "laptop",
+   "result": "right place",
+   "error_cm": 1.8,
+   "sent_to": [
+    2.41,
+    1.36
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "cluttered",
+   "quality": "clear",
+   "layout": 12,
+   "item": "backpack",
+   "result": "right place",
+   "error_cm": 2.7,
+   "sent_to": [
+    4.56,
+    0.31
+   ],
+   "cameras": 3
+  },
+  {
+   "room": "cluttered",
+   "quality": "clear",
+   "layout": 12,
+   "item": "suitcase",
+   "result": "right place",
+   "error_cm": 0.9,
+   "sent_to": [
+    3.38,
+    1.45
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "cluttered",
+   "quality": "clear",
+   "layout": 12,
+   "item": "chair",
+   "result": "correctly said no",
+   "error_cm": null,
+   "sent_to": null,
+   "cameras": 0
+  },
+  {
+   "room": "cluttered",
+   "quality": "clear",
+   "layout": 12,
+   "item": "hat",
+   "result": "right place",
+   "error_cm": 1.0,
+   "sent_to": [
+    0.26,
+    2.74
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "cluttered",
+   "quality": "clear",
+   "layout": 12,
+   "item": "laptop",
+   "result": "right place",
+   "error_cm": 2.3,
+   "sent_to": [
+    2.4,
+    1.36
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "tidy",
+   "quality": "clear",
+   "layout": 13,
+   "item": "backpack",
+   "result": "right place",
+   "error_cm": 2.6,
+   "sent_to": [
+    4.07,
+    1.25
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "tidy",
+   "quality": "clear",
+   "layout": 13,
+   "item": "suitcase",
+   "result": "right place",
+   "error_cm": 6.3,
+   "sent_to": [
+    0.4,
+    0.74
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "tidy",
+   "quality": "clear",
+   "layout": 13,
+   "item": "chair",
+   "result": "right place",
+   "error_cm": 11.5,
+   "sent_to": [
+    4.29,
+    1.94
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "tidy",
+   "quality": "clear",
+   "layout": 13,
+   "item": "hat",
+   "result": "correctly said no",
+   "error_cm": null,
+   "sent_to": null,
+   "cameras": 0
+  },
+  {
+   "room": "tidy",
+   "quality": "clear",
+   "layout": 13,
+   "item": "laptop",
+   "result": "right place",
+   "error_cm": 3.2,
+   "sent_to": [
+    4.43,
+    0.56
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "cluttered",
+   "quality": "clear",
+   "layout": 13,
+   "item": "backpack",
+   "result": "right place",
+   "error_cm": 0.9,
+   "sent_to": [
+    4.09,
+    1.27
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "cluttered",
+   "quality": "clear",
+   "layout": 13,
+   "item": "suitcase",
+   "result": "right place",
+   "error_cm": 6.2,
+   "sent_to": [
+    0.4,
+    0.75
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "cluttered",
+   "quality": "clear",
+   "layout": 13,
+   "item": "chair",
+   "result": "right place",
+   "error_cm": 9.0,
+   "sent_to": [
+    4.3,
+    1.9
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "cluttered",
+   "quality": "clear",
+   "layout": 13,
+   "item": "hat",
+   "result": "correctly said no",
+   "error_cm": null,
+   "sent_to": null,
+   "cameras": 0
+  },
+  {
+   "room": "cluttered",
+   "quality": "clear",
+   "layout": 13,
+   "item": "laptop",
+   "result": "right place",
+   "error_cm": 3.7,
+   "sent_to": [
+    4.42,
+    0.55
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "tidy",
+   "quality": "clear",
+   "layout": 14,
+   "item": "backpack",
+   "result": "right place",
+   "error_cm": 3.1,
+   "sent_to": [
+    0.2,
+    1.86
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "tidy",
+   "quality": "clear",
+   "layout": 14,
+   "item": "suitcase",
+   "result": "right place",
+   "error_cm": 2.1,
+   "sent_to": [
+    4.51,
+    2.76
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "tidy",
+   "quality": "clear",
+   "layout": 14,
+   "item": "chair",
+   "result": "right place",
+   "error_cm": 9.9,
+   "sent_to": [
+    2.29,
+    2.79
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "tidy",
+   "quality": "clear",
+   "layout": 14,
+   "item": "hat",
+   "result": "right place",
+   "error_cm": 0.5,
+   "sent_to": [
+    0.26,
+    2.72
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "tidy",
+   "quality": "clear",
+   "layout": 14,
+   "item": "laptop",
+   "result": "correctly said no",
+   "error_cm": null,
+   "sent_to": null,
+   "cameras": 0
+  },
+  {
+   "room": "cluttered",
+   "quality": "clear",
+   "layout": 14,
+   "item": "backpack",
+   "result": "right place",
+   "error_cm": 2.9,
+   "sent_to": [
+    0.2,
+    1.86
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "cluttered",
+   "quality": "clear",
+   "layout": 14,
+   "item": "suitcase",
+   "result": "right place",
+   "error_cm": 2.1,
+   "sent_to": [
+    4.51,
+    2.76
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "cluttered",
+   "quality": "clear",
+   "layout": 14,
+   "item": "chair",
+   "result": "right place",
+   "error_cm": 10.3,
+   "sent_to": [
+    2.28,
+    2.78
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "cluttered",
+   "quality": "clear",
+   "layout": 14,
+   "item": "hat",
+   "result": "right place",
+   "error_cm": 0.3,
+   "sent_to": [
+    0.27,
+    2.72
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "cluttered",
+   "quality": "clear",
+   "layout": 14,
+   "item": "laptop",
+   "result": "correctly said no",
+   "error_cm": null,
+   "sent_to": null,
+   "cameras": 0
+  },
+  {
+   "room": "tidy",
+   "quality": "clear",
+   "layout": 15,
+   "item": "backpack",
+   "result": "correctly said no",
+   "error_cm": null,
+   "sent_to": null,
+   "cameras": 0
+  },
+  {
+   "room": "tidy",
+   "quality": "clear",
+   "layout": 15,
+   "item": "suitcase",
+   "result": "declined",
+   "error_cm": null,
+   "sent_to": null,
+   "cameras": 4
+  },
+  {
+   "room": "tidy",
+   "quality": "clear",
+   "layout": 15,
+   "item": "chair",
+   "result": "right place",
+   "error_cm": 12.4,
+   "sent_to": [
+    2.6,
+    3.68
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "tidy",
+   "quality": "clear",
+   "layout": 15,
+   "item": "hat",
+   "result": "right place",
+   "error_cm": 0.9,
+   "sent_to": [
+    0.25,
+    2.57
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "tidy",
+   "quality": "clear",
+   "layout": 15,
+   "item": "laptop",
+   "result": "right place",
+   "error_cm": 1.0,
+   "sent_to": [
+    2.18,
+    1.09
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "cluttered",
+   "quality": "clear",
+   "layout": 15,
+   "item": "backpack",
+   "result": "correctly said no",
+   "error_cm": null,
+   "sent_to": null,
+   "cameras": 0
+  },
+  {
+   "room": "cluttered",
+   "quality": "clear",
+   "layout": 15,
+   "item": "suitcase",
+   "result": "declined",
+   "error_cm": null,
+   "sent_to": null,
+   "cameras": 4
+  },
+  {
+   "room": "cluttered",
+   "quality": "clear",
+   "layout": 15,
+   "item": "chair",
+   "result": "right place",
+   "error_cm": 14.4,
+   "sent_to": [
+    2.62,
+    3.68
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "cluttered",
+   "quality": "clear",
+   "layout": 15,
+   "item": "hat",
+   "result": "right place",
+   "error_cm": 0.8,
+   "sent_to": [
+    0.25,
+    2.57
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "cluttered",
+   "quality": "clear",
+   "layout": 15,
+   "item": "laptop",
+   "result": "right place",
+   "error_cm": 2.8,
+   "sent_to": [
+    2.16,
+    1.08
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "tidy",
+   "quality": "clear",
+   "layout": 16,
+   "item": "backpack",
+   "result": "right place",
+   "error_cm": 2.2,
+   "sent_to": [
+    1.82,
+    1.08
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "tidy",
+   "quality": "clear",
+   "layout": 16,
+   "item": "suitcase",
+   "result": "correctly said no",
+   "error_cm": null,
+   "sent_to": null,
+   "cameras": 0
+  },
+  {
+   "room": "tidy",
+   "quality": "clear",
+   "layout": 16,
+   "item": "chair",
+   "result": "declined",
+   "error_cm": null,
+   "sent_to": null,
+   "cameras": 4
+  },
+  {
+   "room": "tidy",
+   "quality": "clear",
+   "layout": 16,
+   "item": "hat",
+   "result": "right place",
+   "error_cm": 0.7,
+   "sent_to": [
+    3.99,
+    0.41
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "tidy",
+   "quality": "clear",
+   "layout": 16,
+   "item": "laptop",
+   "result": "right place",
+   "error_cm": 0.7,
+   "sent_to": [
+    1.18,
+    3.02
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "cluttered",
+   "quality": "clear",
+   "layout": 16,
+   "item": "backpack",
+   "result": "right place",
+   "error_cm": 3.6,
+   "sent_to": [
+    1.81,
+    1.09
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "cluttered",
+   "quality": "clear",
+   "layout": 16,
+   "item": "suitcase",
+   "result": "correctly said no",
+   "error_cm": null,
+   "sent_to": null,
+   "cameras": 3
+  },
+  {
+   "room": "cluttered",
+   "quality": "clear",
+   "layout": 16,
+   "item": "chair",
+   "result": "declined",
+   "error_cm": null,
+   "sent_to": null,
+   "cameras": 4
+  },
+  {
+   "room": "cluttered",
+   "quality": "clear",
+   "layout": 16,
+   "item": "hat",
+   "result": "right place",
+   "error_cm": 2.3,
+   "sent_to": [
+    4.01,
+    0.41
+   ],
+   "cameras": 3
+  },
+  {
+   "room": "cluttered",
+   "quality": "clear",
+   "layout": 16,
+   "item": "laptop",
+   "result": "right place",
+   "error_cm": 1.0,
+   "sent_to": [
+    1.18,
+    3.03
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "tidy",
+   "quality": "clear",
+   "layout": 17,
+   "item": "backpack",
+   "result": "right place",
+   "error_cm": 3.2,
+   "sent_to": [
+    3.91,
+    1.62
+   ],
+   "cameras": 3
+  },
+  {
+   "room": "tidy",
+   "quality": "clear",
+   "layout": 17,
+   "item": "suitcase",
+   "result": "right place",
+   "error_cm": 0.9,
+   "sent_to": [
+    3.69,
+    3.46
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "tidy",
+   "quality": "clear",
+   "layout": 17,
+   "item": "chair",
+   "result": "correctly said no",
+   "error_cm": null,
+   "sent_to": null,
+   "cameras": 0
+  },
+  {
+   "room": "tidy",
+   "quality": "clear",
+   "layout": 17,
+   "item": "hat",
+   "result": "right place",
+   "error_cm": 0.8,
+   "sent_to": [
+    0.85,
+    2.95
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "tidy",
+   "quality": "clear",
+   "layout": 17,
+   "item": "laptop",
+   "result": "right place",
+   "error_cm": 1.5,
+   "sent_to": [
+    4.17,
+    0.5
+   ],
+   "cameras": 3
+  },
+  {
+   "room": "cluttered",
+   "quality": "clear",
+   "layout": 17,
+   "item": "backpack",
+   "result": "right place",
+   "error_cm": 2.9,
+   "sent_to": [
+    3.91,
+    1.62
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "cluttered",
+   "quality": "clear",
+   "layout": 17,
+   "item": "suitcase",
+   "result": "right place",
+   "error_cm": 0.7,
+   "sent_to": [
+    3.69,
+    3.46
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "cluttered",
+   "quality": "clear",
+   "layout": 17,
+   "item": "chair",
+   "result": "correctly said no",
+   "error_cm": null,
+   "sent_to": null,
+   "cameras": 0
+  },
+  {
+   "room": "cluttered",
+   "quality": "clear",
+   "layout": 17,
+   "item": "hat",
+   "result": "right place",
+   "error_cm": 2.1,
+   "sent_to": [
+    0.84,
+    2.96
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "cluttered",
+   "quality": "clear",
+   "layout": 17,
+   "item": "laptop",
+   "result": "right place",
+   "error_cm": 1.3,
+   "sent_to": [
+    4.16,
+    0.5
+   ],
+   "cameras": 3
+  },
+  {
+   "room": "tidy",
+   "quality": "clear",
+   "layout": 18,
+   "item": "backpack",
+   "result": "right place",
+   "error_cm": 1.5,
+   "sent_to": [
+    1.94,
+    1.16
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "tidy",
+   "quality": "clear",
+   "layout": 18,
+   "item": "suitcase",
+   "result": "right place",
+   "error_cm": 2.2,
+   "sent_to": [
+    4.24,
+    3.18
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "tidy",
+   "quality": "clear",
+   "layout": 18,
+   "item": "chair",
+   "result": "declined",
+   "error_cm": null,
+   "sent_to": null,
+   "cameras": 4
+  },
+  {
+   "room": "tidy",
+   "quality": "clear",
+   "layout": 18,
+   "item": "hat",
+   "result": "correctly said no",
+   "error_cm": null,
+   "sent_to": null,
+   "cameras": 0
+  },
+  {
+   "room": "tidy",
+   "quality": "clear",
+   "layout": 18,
+   "item": "laptop",
+   "result": "right place",
+   "error_cm": 2.1,
+   "sent_to": [
+    0.2,
+    1.83
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "cluttered",
+   "quality": "clear",
+   "layout": 18,
+   "item": "backpack",
+   "result": "right place",
+   "error_cm": 1.2,
+   "sent_to": [
+    1.95,
+    1.16
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "cluttered",
+   "quality": "clear",
+   "layout": 18,
+   "item": "suitcase",
+   "result": "right place",
+   "error_cm": 2.0,
+   "sent_to": [
+    4.23,
+    3.18
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "cluttered",
+   "quality": "clear",
+   "layout": 18,
+   "item": "chair",
+   "result": "right place",
+   "error_cm": 12.3,
+   "sent_to": [
+    2.22,
+    2.63
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "cluttered",
+   "quality": "clear",
+   "layout": 18,
+   "item": "hat",
+   "result": "correctly said no",
+   "error_cm": null,
+   "sent_to": null,
+   "cameras": 2
+  },
+  {
+   "room": "cluttered",
+   "quality": "clear",
+   "layout": 18,
+   "item": "laptop",
+   "result": "right place",
+   "error_cm": 1.9,
+   "sent_to": [
+    0.2,
+    1.83
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "tidy",
+   "quality": "clear",
+   "layout": 19,
+   "item": "backpack",
+   "result": "right place",
+   "error_cm": 2.9,
+   "sent_to": [
+    4.38,
+    2.56
+   ],
+   "cameras": 3
+  },
+  {
+   "room": "tidy",
+   "quality": "clear",
+   "layout": 19,
+   "item": "suitcase",
+   "result": "right place",
+   "error_cm": 1.9,
+   "sent_to": [
+    3.98,
+    3.59
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "tidy",
+   "quality": "clear",
+   "layout": 19,
+   "item": "chair",
+   "result": "right place",
+   "error_cm": 13.1,
+   "sent_to": [
+    3.43,
+    2.85
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "tidy",
+   "quality": "clear",
+   "layout": 19,
+   "item": "hat",
+   "result": "right place",
+   "error_cm": 0.8,
+   "sent_to": [
+    0.84,
+    3.31
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "tidy",
+   "quality": "clear",
+   "layout": 19,
+   "item": "laptop",
+   "result": "correctly said no",
+   "error_cm": null,
+   "sent_to": null,
+   "cameras": 0
+  },
+  {
+   "room": "cluttered",
+   "quality": "clear",
+   "layout": 19,
+   "item": "backpack",
+   "result": "right place",
+   "error_cm": 2.8,
+   "sent_to": [
+    4.38,
+    2.55
+   ],
+   "cameras": 3
+  },
+  {
+   "room": "cluttered",
+   "quality": "clear",
+   "layout": 19,
+   "item": "suitcase",
+   "result": "right place",
+   "error_cm": 2.1,
+   "sent_to": [
+    3.98,
+    3.59
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "cluttered",
+   "quality": "clear",
+   "layout": 19,
+   "item": "chair",
+   "result": "right place",
+   "error_cm": 14.0,
+   "sent_to": [
+    3.43,
+    2.84
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "cluttered",
+   "quality": "clear",
+   "layout": 19,
+   "item": "hat",
+   "result": "right place",
+   "error_cm": 1.3,
+   "sent_to": [
+    0.83,
+    3.3
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "cluttered",
+   "quality": "clear",
+   "layout": 19,
+   "item": "laptop",
+   "result": "correctly said no",
+   "error_cm": null,
+   "sent_to": null,
+   "cameras": 1
+  },
+  {
+   "room": "tidy",
+   "quality": "dim",
+   "layout": 0,
+   "item": "backpack",
+   "result": "correctly said no",
+   "error_cm": null,
+   "sent_to": null,
+   "cameras": 0
+  },
+  {
+   "room": "tidy",
+   "quality": "dim",
+   "layout": 0,
+   "item": "suitcase",
+   "result": "right place",
+   "error_cm": 1.7,
+   "sent_to": [
+    4.61,
+    2.33
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "tidy",
+   "quality": "dim",
+   "layout": 0,
+   "item": "chair",
+   "result": "right place",
+   "error_cm": 11.8,
+   "sent_to": [
+    2.83,
+    2.53
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "tidy",
+   "quality": "dim",
+   "layout": 0,
+   "item": "hat",
+   "result": "declined",
+   "error_cm": null,
+   "sent_to": null,
+   "cameras": 0
+  },
+  {
+   "room": "tidy",
+   "quality": "dim",
+   "layout": 0,
+   "item": "laptop",
+   "result": "right place",
+   "error_cm": 1.0,
+   "sent_to": [
+    0.25,
+    1.81
+   ],
+   "cameras": 2
+  },
+  {
+   "room": "cluttered",
+   "quality": "dim",
+   "layout": 0,
+   "item": "backpack",
+   "result": "correctly said no",
+   "error_cm": null,
+   "sent_to": null,
+   "cameras": 0
+  },
+  {
+   "room": "cluttered",
+   "quality": "dim",
+   "layout": 0,
+   "item": "suitcase",
+   "result": "right place",
+   "error_cm": 1.1,
+   "sent_to": [
+    4.6,
+    2.32
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "cluttered",
+   "quality": "dim",
+   "layout": 0,
+   "item": "chair",
+   "result": "right place",
+   "error_cm": 12.5,
+   "sent_to": [
+    2.86,
+    2.53
+   ],
+   "cameras": 3
+  },
+  {
+   "room": "cluttered",
+   "quality": "dim",
+   "layout": 0,
+   "item": "hat",
+   "result": "declined",
+   "error_cm": null,
+   "sent_to": null,
+   "cameras": 2
+  },
+  {
+   "room": "cluttered",
+   "quality": "dim",
+   "layout": 0,
+   "item": "laptop",
+   "result": "right place",
+   "error_cm": 1.1,
+   "sent_to": [
+    0.25,
+    1.81
+   ],
+   "cameras": 2
+  },
+  {
+   "room": "tidy",
+   "quality": "dim",
+   "layout": 1,
+   "item": "backpack",
+   "result": "right place",
+   "error_cm": 2.7,
+   "sent_to": [
+    3.87,
+    2.64
+   ],
+   "cameras": 2
+  },
+  {
+   "room": "tidy",
+   "quality": "dim",
+   "layout": 1,
+   "item": "suitcase",
+   "result": "correctly said no",
+   "error_cm": null,
+   "sent_to": null,
+   "cameras": 0
+  },
+  {
+   "room": "tidy",
+   "quality": "dim",
+   "layout": 1,
+   "item": "chair",
+   "result": "right place",
+   "error_cm": 15.2,
+   "sent_to": [
+    0.9,
+    0.53
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "tidy",
+   "quality": "dim",
+   "layout": 1,
+   "item": "hat",
+   "result": "declined",
+   "error_cm": null,
+   "sent_to": null,
+   "cameras": 1
+  },
+  {
+   "room": "tidy",
+   "quality": "dim",
+   "layout": 1,
+   "item": "laptop",
+   "result": "right place",
+   "error_cm": 0.9,
+   "sent_to": [
+    2.38,
+    1.53
+   ],
+   "cameras": 2
+  },
+  {
+   "room": "cluttered",
+   "quality": "dim",
+   "layout": 1,
+   "item": "backpack",
+   "result": "right place",
+   "error_cm": 3.4,
+   "sent_to": [
+    3.88,
+    2.63
+   ],
+   "cameras": 2
+  },
+  {
+   "room": "cluttered",
+   "quality": "dim",
+   "layout": 1,
+   "item": "suitcase",
+   "result": "correctly said no",
+   "error_cm": null,
+   "sent_to": null,
+   "cameras": 2
+  },
+  {
+   "room": "cluttered",
+   "quality": "dim",
+   "layout": 1,
+   "item": "chair",
+   "result": "right place",
+   "error_cm": 15.0,
+   "sent_to": [
+    0.89,
+    0.54
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "cluttered",
+   "quality": "dim",
+   "layout": 1,
+   "item": "hat",
+   "result": "declined",
+   "error_cm": null,
+   "sent_to": null,
+   "cameras": 0
+  },
+  {
+   "room": "cluttered",
+   "quality": "dim",
+   "layout": 1,
+   "item": "laptop",
+   "result": "right place",
+   "error_cm": 0.6,
+   "sent_to": [
+    2.37,
+    1.53
+   ],
+   "cameras": 2
+  },
+  {
+   "room": "tidy",
+   "quality": "dim",
+   "layout": 2,
+   "item": "backpack",
+   "result": "right place",
+   "error_cm": 2.9,
+   "sent_to": [
+    0.28,
+    2.12
+   ],
+   "cameras": 3
+  },
+  {
+   "room": "tidy",
+   "quality": "dim",
+   "layout": 2,
+   "item": "suitcase",
+   "result": "right place",
+   "error_cm": 2.1,
+   "sent_to": [
+    4.55,
+    3.11
+   ],
+   "cameras": 3
+  },
+  {
+   "room": "tidy",
+   "quality": "dim",
+   "layout": 2,
+   "item": "chair",
+   "result": "correctly said no",
+   "error_cm": null,
+   "sent_to": null,
+   "cameras": 0
+  },
+  {
+   "room": "tidy",
+   "quality": "dim",
+   "layout": 2,
+   "item": "hat",
+   "result": "declined",
+   "error_cm": null,
+   "sent_to": null,
+   "cameras": 1
+  },
+  {
+   "room": "tidy",
+   "quality": "dim",
+   "layout": 2,
+   "item": "laptop",
+   "result": "right place",
+   "error_cm": 2.5,
+   "sent_to": [
+    1.65,
+    1.45
+   ],
+   "cameras": 3
+  },
+  {
+   "room": "cluttered",
+   "quality": "dim",
+   "layout": 2,
+   "item": "backpack",
+   "result": "right place",
+   "error_cm": 2.7,
+   "sent_to": [
+    0.28,
+    2.12
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "cluttered",
+   "quality": "dim",
+   "layout": 2,
+   "item": "suitcase",
+   "result": "right place",
+   "error_cm": 1.1,
+   "sent_to": [
+    4.54,
+    3.09
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "cluttered",
+   "quality": "dim",
+   "layout": 2,
+   "item": "chair",
+   "result": "correctly said no",
+   "error_cm": null,
+   "sent_to": null,
+   "cameras": 0
+  },
+  {
+   "room": "cluttered",
+   "quality": "dim",
+   "layout": 2,
+   "item": "hat",
+   "result": "right place",
+   "error_cm": 1.7,
+   "sent_to": [
+    4.32,
+    0.27
+   ],
+   "cameras": 2
+  },
+  {
+   "room": "cluttered",
+   "quality": "dim",
+   "layout": 2,
+   "item": "laptop",
+   "result": "right place",
+   "error_cm": 0.5,
+   "sent_to": [
+    1.67,
+    1.44
+   ],
+   "cameras": 3
+  },
+  {
+   "room": "tidy",
+   "quality": "dim",
+   "layout": 3,
+   "item": "backpack",
+   "result": "right place",
+   "error_cm": 3.4,
+   "sent_to": [
+    2.91,
+    2.41
+   ],
+   "cameras": 3
+  },
+  {
+   "room": "tidy",
+   "quality": "dim",
+   "layout": 3,
+   "item": "suitcase",
+   "result": "right place",
+   "error_cm": 3.0,
+   "sent_to": [
+    4.15,
+    2.39
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "tidy",
+   "quality": "dim",
+   "layout": 3,
+   "item": "chair",
+   "result": "right place",
+   "error_cm": 12.6,
+   "sent_to": [
+    3.6,
+    3.69
+   ],
+   "cameras": 3
+  },
+  {
+   "room": "tidy",
+   "quality": "dim",
+   "layout": 3,
+   "item": "hat",
+   "result": "correctly said no",
+   "error_cm": null,
+   "sent_to": null,
+   "cameras": 0
+  },
+  {
+   "room": "tidy",
+   "quality": "dim",
+   "layout": 3,
+   "item": "laptop",
+   "result": "right place",
+   "error_cm": 2.2,
+   "sent_to": [
+    0.24,
+    1.99
+   ],
+   "cameras": 3
+  },
+  {
+   "room": "cluttered",
+   "quality": "dim",
+   "layout": 3,
+   "item": "backpack",
+   "result": "right place",
+   "error_cm": 3.4,
+   "sent_to": [
+    2.91,
+    2.41
+   ],
+   "cameras": 3
+  },
+  {
+   "room": "cluttered",
+   "quality": "dim",
+   "layout": 3,
+   "item": "suitcase",
+   "result": "right place",
+   "error_cm": 2.9,
+   "sent_to": [
+    4.15,
+    2.39
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "cluttered",
+   "quality": "dim",
+   "layout": 3,
+   "item": "chair",
+   "result": "right place",
+   "error_cm": 14.2,
+   "sent_to": [
+    3.62,
+    3.7
+   ],
+   "cameras": 2
+  },
+  {
+   "room": "cluttered",
+   "quality": "dim",
+   "layout": 3,
+   "item": "hat",
+   "result": "correctly said no",
+   "error_cm": null,
+   "sent_to": null,
+   "cameras": 0
+  },
+  {
+   "room": "cluttered",
+   "quality": "dim",
+   "layout": 3,
+   "item": "laptop",
+   "result": "right place",
+   "error_cm": 1.7,
+   "sent_to": [
+    0.26,
+    1.97
+   ],
+   "cameras": 3
+  },
+  {
+   "room": "tidy",
+   "quality": "dim",
+   "layout": 4,
+   "item": "backpack",
+   "result": "right place",
+   "error_cm": 2.1,
+   "sent_to": [
+    4.37,
+    0.54
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "tidy",
+   "quality": "dim",
+   "layout": 4,
+   "item": "suitcase",
+   "result": "right place",
+   "error_cm": 4.2,
+   "sent_to": [
+    3.72,
+    1.91
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "tidy",
+   "quality": "dim",
+   "layout": 4,
+   "item": "chair",
+   "result": "right place",
+   "error_cm": 13.8,
+   "sent_to": [
+    2.97,
+    2.91
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "tidy",
+   "quality": "dim",
+   "layout": 4,
+   "item": "hat",
+   "result": "right place",
+   "error_cm": 1.5,
+   "sent_to": [
+    0.24,
+    2.11
+   ],
+   "cameras": 2
+  },
+  {
+   "room": "tidy",
+   "quality": "dim",
+   "layout": 4,
+   "item": "laptop",
+   "result": "correctly said no",
+   "error_cm": null,
+   "sent_to": null,
+   "cameras": 0
+  },
+  {
+   "room": "cluttered",
+   "quality": "dim",
+   "layout": 4,
+   "item": "backpack",
+   "result": "right place",
+   "error_cm": 2.3,
+   "sent_to": [
+    4.37,
+    0.54
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "cluttered",
+   "quality": "dim",
+   "layout": 4,
+   "item": "suitcase",
+   "result": "right place",
+   "error_cm": 5.2,
+   "sent_to": [
+    3.73,
+    1.89
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "cluttered",
+   "quality": "dim",
+   "layout": 4,
+   "item": "chair",
+   "result": "right place",
+   "error_cm": 18.3,
+   "sent_to": [
+    2.94,
+    2.94
+   ],
+   "cameras": 3
+  },
+  {
+   "room": "cluttered",
+   "quality": "dim",
+   "layout": 4,
+   "item": "hat",
+   "result": "right place",
+   "error_cm": 1.7,
+   "sent_to": [
+    0.24,
+    2.11
+   ],
+   "cameras": 2
+  },
+  {
+   "room": "cluttered",
+   "quality": "dim",
+   "layout": 4,
+   "item": "laptop",
+   "result": "correctly said no",
+   "error_cm": null,
+   "sent_to": null,
+   "cameras": 0
+  },
+  {
+   "room": "tidy",
+   "quality": "dim",
+   "layout": 5,
+   "item": "backpack",
+   "result": "correctly said no",
+   "error_cm": null,
+   "sent_to": null,
+   "cameras": 0
+  },
+  {
+   "room": "tidy",
+   "quality": "dim",
+   "layout": 5,
+   "item": "suitcase",
+   "result": "right place",
+   "error_cm": 2.6,
+   "sent_to": [
+    2.77,
+    2.34
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "tidy",
+   "quality": "dim",
+   "layout": 5,
+   "item": "chair",
+   "result": "right place",
+   "error_cm": 10.4,
+   "sent_to": [
+    4.68,
+    1.88
+   ],
+   "cameras": 2
+  },
+  {
+   "room": "tidy",
+   "quality": "dim",
+   "layout": 5,
+   "item": "hat",
+   "result": "right place",
+   "error_cm": 1.0,
+   "sent_to": [
+    1.11,
+    3.21
+   ],
+   "cameras": 2
+  },
+  {
+   "room": "tidy",
+   "quality": "dim",
+   "layout": 5,
+   "item": "laptop",
+   "result": "right place",
+   "error_cm": 1.6,
+   "sent_to": [
+    0.25,
+    1.92
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "cluttered",
+   "quality": "dim",
+   "layout": 5,
+   "item": "backpack",
+   "result": "correctly said no",
+   "error_cm": null,
+   "sent_to": null,
+   "cameras": 0
+  },
+  {
+   "room": "cluttered",
+   "quality": "dim",
+   "layout": 5,
+   "item": "suitcase",
+   "result": "right place",
+   "error_cm": 3.4,
+   "sent_to": [
+    2.78,
+    2.34
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "cluttered",
+   "quality": "dim",
+   "layout": 5,
+   "item": "chair",
+   "result": "right place",
+   "error_cm": 16.0,
+   "sent_to": [
+    4.74,
+    1.9
+   ],
+   "cameras": 2
+  },
+  {
+   "room": "cluttered",
+   "quality": "dim",
+   "layout": 5,
+   "item": "hat",
+   "result": "declined",
+   "error_cm": null,
+   "sent_to": null,
+   "cameras": 1
+  },
+  {
+   "room": "cluttered",
+   "quality": "dim",
+   "layout": 5,
+   "item": "laptop",
+   "result": "right place",
+   "error_cm": 1.7,
+   "sent_to": [
+    0.25,
+    1.92
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "tidy",
+   "quality": "dim",
+   "layout": 6,
+   "item": "backpack",
+   "result": "right place",
+   "error_cm": 2.0,
+   "sent_to": [
+    1.02,
+    3.14
+   ],
+   "cameras": 3
+  },
+  {
+   "room": "tidy",
+   "quality": "dim",
+   "layout": 6,
+   "item": "suitcase",
+   "result": "correctly said no",
+   "error_cm": null,
+   "sent_to": null,
+   "cameras": 0
+  },
+  {
+   "room": "tidy",
+   "quality": "dim",
+   "layout": 6,
+   "item": "chair",
+   "result": "right place",
+   "error_cm": 18.1,
+   "sent_to": [
+    4.01,
+    2.29
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "tidy",
+   "quality": "dim",
+   "layout": 6,
+   "item": "hat",
+   "result": "right place",
+   "error_cm": 1.1,
+   "sent_to": [
+    4.52,
+    0.31
+   ],
+   "cameras": 3
+  },
+  {
+   "room": "tidy",
+   "quality": "dim",
+   "layout": 6,
+   "item": "laptop",
+   "result": "right place",
+   "error_cm": 1.2,
+   "sent_to": [
+    2.19,
+    1.04
+   ],
+   "cameras": 3
+  },
+  {
+   "room": "cluttered",
+   "quality": "dim",
+   "layout": 6,
+   "item": "backpack",
+   "result": "right place",
+   "error_cm": 2.7,
+   "sent_to": [
+    1.04,
+    3.15
+   ],
+   "cameras": 3
+  },
+  {
+   "room": "cluttered",
+   "quality": "dim",
+   "layout": 6,
+   "item": "suitcase",
+   "result": "correctly said no",
+   "error_cm": null,
+   "sent_to": null,
+   "cameras": 0
+  },
+  {
+   "room": "cluttered",
+   "quality": "dim",
+   "layout": 6,
+   "item": "chair",
+   "result": "right place",
+   "error_cm": 10.4,
+   "sent_to": [
+    3.94,
+    2.24
+   ],
+   "cameras": 3
+  },
+  {
+   "room": "cluttered",
+   "quality": "dim",
+   "layout": 6,
+   "item": "hat",
+   "result": "declined",
+   "error_cm": null,
+   "sent_to": null,
+   "cameras": 1
+  },
+  {
+   "room": "cluttered",
+   "quality": "dim",
+   "layout": 6,
+   "item": "laptop",
+   "result": "right place",
+   "error_cm": 2.0,
+   "sent_to": [
+    2.2,
+    1.04
+   ],
+   "cameras": 3
+  },
+  {
+   "room": "tidy",
+   "quality": "dim",
+   "layout": 7,
+   "item": "backpack",
+   "result": "right place",
+   "error_cm": 1.0,
+   "sent_to": [
+    2.2,
+    2.59
+   ],
+   "cameras": 3
+  },
+  {
+   "room": "tidy",
+   "quality": "dim",
+   "layout": 7,
+   "item": "suitcase",
+   "result": "right place",
+   "error_cm": 4.2,
+   "sent_to": [
+    1.54,
+    2.3
+   ],
+   "cameras": 3
+  },
+  {
+   "room": "tidy",
+   "quality": "dim",
+   "layout": 7,
+   "item": "chair",
+   "result": "correctly said no",
+   "error_cm": null,
+   "sent_to": null,
+   "cameras": 0
+  },
+  {
+   "room": "tidy",
+   "quality": "dim",
+   "layout": 7,
+   "item": "hat",
+   "result": "right place",
+   "error_cm": 0.9,
+   "sent_to": [
+    3.87,
+    0.24
+   ],
+   "cameras": 3
+  },
+  {
+   "room": "tidy",
+   "quality": "dim",
+   "layout": 7,
+   "item": "laptop",
+   "result": "right place",
+   "error_cm": 1.8,
+   "sent_to": [
+    1.95,
+    1.03
+   ],
+   "cameras": 3
+  },
+  {
+   "room": "cluttered",
+   "quality": "dim",
+   "layout": 7,
+   "item": "backpack",
+   "result": "right place",
+   "error_cm": 1.2,
+   "sent_to": [
+    2.19,
+    2.59
+   ],
+   "cameras": 3
+  },
+  {
+   "room": "cluttered",
+   "quality": "dim",
+   "layout": 7,
+   "item": "suitcase",
+   "result": "right place",
+   "error_cm": 3.7,
+   "sent_to": [
+    1.55,
+    2.28
+   ],
+   "cameras": 3
+  },
+  {
+   "room": "cluttered",
+   "quality": "dim",
+   "layout": 7,
+   "item": "chair",
+   "result": "correctly said no",
+   "error_cm": null,
+   "sent_to": null,
+   "cameras": 0
+  },
+  {
+   "room": "cluttered",
+   "quality": "dim",
+   "layout": 7,
+   "item": "hat",
+   "result": "right place",
+   "error_cm": 1.0,
+   "sent_to": [
+    3.87,
+    0.25
+   ],
+   "cameras": 3
+  },
+  {
+   "room": "cluttered",
+   "quality": "dim",
+   "layout": 7,
+   "item": "laptop",
+   "result": "right place",
+   "error_cm": 1.6,
+   "sent_to": [
+    1.95,
+    1.03
+   ],
+   "cameras": 3
+  },
+  {
+   "room": "tidy",
+   "quality": "dim",
+   "layout": 8,
+   "item": "backpack",
+   "result": "right place",
+   "error_cm": 2.4,
+   "sent_to": [
+    1.72,
+    1.46
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "tidy",
+   "quality": "dim",
+   "layout": 8,
+   "item": "suitcase",
+   "result": "right place",
+   "error_cm": 2.6,
+   "sent_to": [
+    4.17,
+    2.11
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "tidy",
+   "quality": "dim",
+   "layout": 8,
+   "item": "chair",
+   "result": "right place",
+   "error_cm": 9.0,
+   "sent_to": [
+    3.03,
+    2.52
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "tidy",
+   "quality": "dim",
+   "layout": 8,
+   "item": "hat",
+   "result": "correctly said no",
+   "error_cm": null,
+   "sent_to": null,
+   "cameras": 0
+  },
+  {
+   "room": "tidy",
+   "quality": "dim",
+   "layout": 8,
+   "item": "laptop",
+   "result": "right place",
+   "error_cm": 2.1,
+   "sent_to": [
+    0.23,
+    2.32
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "cluttered",
+   "quality": "dim",
+   "layout": 8,
+   "item": "backpack",
+   "result": "right place",
+   "error_cm": 2.2,
+   "sent_to": [
+    1.72,
+    1.46
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "cluttered",
+   "quality": "dim",
+   "layout": 8,
+   "item": "suitcase",
+   "result": "right place",
+   "error_cm": 2.2,
+   "sent_to": [
+    4.16,
+    2.11
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "cluttered",
+   "quality": "dim",
+   "layout": 8,
+   "item": "chair",
+   "result": "right place",
+   "error_cm": 13.3,
+   "sent_to": [
+    3.01,
+    2.57
+   ],
+   "cameras": 3
+  },
+  {
+   "room": "cluttered",
+   "quality": "dim",
+   "layout": 8,
+   "item": "hat",
+   "result": "correctly said no",
+   "error_cm": null,
+   "sent_to": null,
+   "cameras": 0
+  },
+  {
+   "room": "cluttered",
+   "quality": "dim",
+   "layout": 8,
+   "item": "laptop",
+   "result": "right place",
+   "error_cm": 2.1,
+   "sent_to": [
+    0.23,
+    2.31
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "tidy",
+   "quality": "dim",
+   "layout": 9,
+   "item": "backpack",
+   "result": "right place",
+   "error_cm": 1.8,
+   "sent_to": [
+    3.84,
+    1.84
+   ],
+   "cameras": 2
+  },
+  {
+   "room": "tidy",
+   "quality": "dim",
+   "layout": 9,
+   "item": "suitcase",
+   "result": "right place",
+   "error_cm": 3.2,
+   "sent_to": [
+    2.86,
+    3.32
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "tidy",
+   "quality": "dim",
+   "layout": 9,
+   "item": "chair",
+   "result": "right place",
+   "error_cm": 11.2,
+   "sent_to": [
+    4.42,
+    2.63
+   ],
+   "cameras": 3
+  },
+  {
+   "room": "tidy",
+   "quality": "dim",
+   "layout": 9,
+   "item": "hat",
+   "result": "declined",
+   "error_cm": null,
+   "sent_to": null,
+   "cameras": 1
+  },
+  {
+   "room": "tidy",
+   "quality": "dim",
+   "layout": 9,
+   "item": "laptop",
+   "result": "correctly said no",
+   "error_cm": null,
+   "sent_to": null,
+   "cameras": 0
+  },
+  {
+   "room": "cluttered",
+   "quality": "dim",
+   "layout": 9,
+   "item": "backpack",
+   "result": "declined",
+   "error_cm": null,
+   "sent_to": null,
+   "cameras": 1
+  },
+  {
+   "room": "cluttered",
+   "quality": "dim",
+   "layout": 9,
+   "item": "suitcase",
+   "result": "declined",
+   "error_cm": null,
+   "sent_to": null,
+   "cameras": 4
+  },
+  {
+   "room": "cluttered",
+   "quality": "dim",
+   "layout": 9,
+   "item": "chair",
+   "result": "right place",
+   "error_cm": 14.5,
+   "sent_to": [
+    4.41,
+    2.66
+   ],
+   "cameras": 2
+  },
+  {
+   "room": "cluttered",
+   "quality": "dim",
+   "layout": 9,
+   "item": "hat",
+   "result": "declined",
+   "error_cm": null,
+   "sent_to": null,
+   "cameras": 0
+  },
+  {
+   "room": "cluttered",
+   "quality": "dim",
+   "layout": 9,
+   "item": "laptop",
+   "result": "correctly said no",
+   "error_cm": null,
+   "sent_to": null,
+   "cameras": 0
+  },
+  {
+   "room": "tidy",
+   "quality": "dim",
+   "layout": 10,
+   "item": "backpack",
+   "result": "correctly said no",
+   "error_cm": null,
+   "sent_to": null,
+   "cameras": 0
+  },
+  {
+   "room": "tidy",
+   "quality": "dim",
+   "layout": 10,
+   "item": "suitcase",
+   "result": "right place",
+   "error_cm": 3.3,
+   "sent_to": [
+    4.26,
+    2.71
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "tidy",
+   "quality": "dim",
+   "layout": 10,
+   "item": "chair",
+   "result": "right place",
+   "error_cm": 13.9,
+   "sent_to": [
+    4.24,
+    1.45
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "tidy",
+   "quality": "dim",
+   "layout": 10,
+   "item": "hat",
+   "result": "right place",
+   "error_cm": 0.9,
+   "sent_to": [
+    2.24,
+    1.15
+   ],
+   "cameras": 2
+  },
+  {
+   "room": "tidy",
+   "quality": "dim",
+   "layout": 10,
+   "item": "laptop",
+   "result": "right place",
+   "error_cm": 1.9,
+   "sent_to": [
+    4.18,
+    0.38
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "cluttered",
+   "quality": "dim",
+   "layout": 10,
+   "item": "backpack",
+   "result": "correctly said no",
+   "error_cm": null,
+   "sent_to": null,
+   "cameras": 0
+  },
+  {
+   "room": "cluttered",
+   "quality": "dim",
+   "layout": 10,
+   "item": "suitcase",
+   "result": "right place",
+   "error_cm": 3.6,
+   "sent_to": [
+    4.26,
+    2.72
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "cluttered",
+   "quality": "dim",
+   "layout": 10,
+   "item": "chair",
+   "result": "right place",
+   "error_cm": 11.4,
+   "sent_to": [
+    4.22,
+    1.47
+   ],
+   "cameras": 3
+  },
+  {
+   "room": "cluttered",
+   "quality": "dim",
+   "layout": 10,
+   "item": "hat",
+   "result": "right place",
+   "error_cm": 1.5,
+   "sent_to": [
+    2.24,
+    1.16
+   ],
+   "cameras": 2
+  },
+  {
+   "room": "cluttered",
+   "quality": "dim",
+   "layout": 10,
+   "item": "laptop",
+   "result": "right place",
+   "error_cm": 1.7,
+   "sent_to": [
+    4.18,
+    0.39
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "tidy",
+   "quality": "dim",
+   "layout": 11,
+   "item": "backpack",
+   "result": "declined",
+   "error_cm": null,
+   "sent_to": null,
+   "cameras": 1
+  },
+  {
+   "room": "tidy",
+   "quality": "dim",
+   "layout": 11,
+   "item": "suitcase",
+   "result": "correctly said no",
+   "error_cm": null,
+   "sent_to": null,
+   "cameras": 0
+  },
+  {
+   "room": "tidy",
+   "quality": "dim",
+   "layout": 11,
+   "item": "chair",
+   "result": "right place",
+   "error_cm": 12.0,
+   "sent_to": [
+    4.56,
+    1.58
+   ],
+   "cameras": 3
+  },
+  {
+   "room": "tidy",
+   "quality": "dim",
+   "layout": 11,
+   "item": "hat",
+   "result": "declined",
+   "error_cm": null,
+   "sent_to": null,
+   "cameras": 1
+  },
+  {
+   "room": "tidy",
+   "quality": "dim",
+   "layout": 11,
+   "item": "laptop",
+   "result": "right place",
+   "error_cm": 1.2,
+   "sent_to": [
+    4.44,
+    0.38
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "cluttered",
+   "quality": "dim",
+   "layout": 11,
+   "item": "backpack",
+   "result": "right place",
+   "error_cm": 3.6,
+   "sent_to": [
+    1.51,
+    0.44
+   ],
+   "cameras": 2
+  },
+  {
+   "room": "cluttered",
+   "quality": "dim",
+   "layout": 11,
+   "item": "suitcase",
+   "result": "correctly said no",
+   "error_cm": null,
+   "sent_to": null,
+   "cameras": 0
+  },
+  {
+   "room": "cluttered",
+   "quality": "dim",
+   "layout": 11,
+   "item": "chair",
+   "result": "right place",
+   "error_cm": 12.9,
+   "sent_to": [
+    4.58,
+    1.59
+   ],
+   "cameras": 3
+  },
+  {
+   "room": "cluttered",
+   "quality": "dim",
+   "layout": 11,
+   "item": "hat",
+   "result": "declined",
+   "error_cm": null,
+   "sent_to": null,
+   "cameras": 1
+  },
+  {
+   "room": "cluttered",
+   "quality": "dim",
+   "layout": 11,
+   "item": "laptop",
+   "result": "right place",
+   "error_cm": 0.2,
+   "sent_to": [
+    4.44,
+    0.39
+   ],
+   "cameras": 3
+  },
+  {
+   "room": "tidy",
+   "quality": "dim",
+   "layout": 12,
+   "item": "backpack",
+   "result": "right place",
+   "error_cm": 2.8,
+   "sent_to": [
+    4.57,
+    0.3
+   ],
+   "cameras": 2
+  },
+  {
+   "room": "tidy",
+   "quality": "dim",
+   "layout": 12,
+   "item": "suitcase",
+   "result": "right place",
+   "error_cm": 1.7,
+   "sent_to": [
+    3.39,
+    1.46
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "tidy",
+   "quality": "dim",
+   "layout": 12,
+   "item": "chair",
+   "result": "correctly said no",
+   "error_cm": null,
+   "sent_to": null,
+   "cameras": 0
+  },
+  {
+   "room": "tidy",
+   "quality": "dim",
+   "layout": 12,
+   "item": "hat",
+   "result": "right place",
+   "error_cm": 1.7,
+   "sent_to": [
+    0.26,
+    2.74
+   ],
+   "cameras": 2
+  },
+  {
+   "room": "tidy",
+   "quality": "dim",
+   "layout": 12,
+   "item": "laptop",
+   "result": "right place",
+   "error_cm": 1.4,
+   "sent_to": [
+    2.41,
+    1.36
+   ],
+   "cameras": 3
+  },
+  {
+   "room": "cluttered",
+   "quality": "dim",
+   "layout": 12,
+   "item": "backpack",
+   "result": "declined",
+   "error_cm": null,
+   "sent_to": null,
+   "cameras": 2
+  },
+  {
+   "room": "cluttered",
+   "quality": "dim",
+   "layout": 12,
+   "item": "suitcase",
+   "result": "right place",
+   "error_cm": 2.4,
+   "sent_to": [
+    3.4,
+    1.46
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "cluttered",
+   "quality": "dim",
+   "layout": 12,
+   "item": "chair",
+   "result": "correctly said no",
+   "error_cm": null,
+   "sent_to": null,
+   "cameras": 0
+  },
+  {
+   "room": "cluttered",
+   "quality": "dim",
+   "layout": 12,
+   "item": "hat",
+   "result": "right place",
+   "error_cm": 1.0,
+   "sent_to": [
+    0.27,
+    2.75
+   ],
+   "cameras": 2
+  },
+  {
+   "room": "cluttered",
+   "quality": "dim",
+   "layout": 12,
+   "item": "laptop",
+   "result": "right place",
+   "error_cm": 1.5,
+   "sent_to": [
+    2.41,
+    1.37
+   ],
+   "cameras": 3
+  },
+  {
+   "room": "tidy",
+   "quality": "dim",
+   "layout": 13,
+   "item": "backpack",
+   "result": "right place",
+   "error_cm": 4.1,
+   "sent_to": [
+    4.11,
+    1.24
+   ],
+   "cameras": 2
+  },
+  {
+   "room": "tidy",
+   "quality": "dim",
+   "layout": 13,
+   "item": "suitcase",
+   "result": "right place",
+   "error_cm": 5.0,
+   "sent_to": [
+    0.4,
+    0.76
+   ],
+   "cameras": 3
+  },
+  {
+   "room": "tidy",
+   "quality": "dim",
+   "layout": 13,
+   "item": "chair",
+   "result": "right place",
+   "error_cm": 8.5,
+   "sent_to": [
+    4.32,
+    1.92
+   ],
+   "cameras": 3
+  },
+  {
+   "room": "tidy",
+   "quality": "dim",
+   "layout": 13,
+   "item": "hat",
+   "result": "correctly said no",
+   "error_cm": null,
+   "sent_to": null,
+   "cameras": 0
+  },
+  {
+   "room": "tidy",
+   "quality": "dim",
+   "layout": 13,
+   "item": "laptop",
+   "result": "right place",
+   "error_cm": 2.8,
+   "sent_to": [
+    4.44,
+    0.56
+   ],
+   "cameras": 3
+  },
+  {
+   "room": "cluttered",
+   "quality": "dim",
+   "layout": 13,
+   "item": "backpack",
+   "result": "right place",
+   "error_cm": 3.4,
+   "sent_to": [
+    4.07,
+    1.24
+   ],
+   "cameras": 3
+  },
+  {
+   "room": "cluttered",
+   "quality": "dim",
+   "layout": 13,
+   "item": "suitcase",
+   "result": "right place",
+   "error_cm": 6.0,
+   "sent_to": [
+    0.4,
+    0.75
+   ],
+   "cameras": 2
+  },
+  {
+   "room": "cluttered",
+   "quality": "dim",
+   "layout": 13,
+   "item": "chair",
+   "result": "declined",
+   "error_cm": null,
+   "sent_to": null,
+   "cameras": 2
+  },
+  {
+   "room": "cluttered",
+   "quality": "dim",
+   "layout": 13,
+   "item": "hat",
+   "result": "correctly said no",
+   "error_cm": null,
+   "sent_to": null,
+   "cameras": 0
+  },
+  {
+   "room": "cluttered",
+   "quality": "dim",
+   "layout": 13,
+   "item": "laptop",
+   "result": "right place",
+   "error_cm": 4.5,
+   "sent_to": [
+    4.44,
+    0.58
+   ],
+   "cameras": 2
+  },
+  {
+   "room": "tidy",
+   "quality": "dim",
+   "layout": 14,
+   "item": "backpack",
+   "result": "right place",
+   "error_cm": 1.3,
+   "sent_to": [
+    0.22,
+    1.85
+   ],
+   "cameras": 3
+  },
+  {
+   "room": "tidy",
+   "quality": "dim",
+   "layout": 14,
+   "item": "suitcase",
+   "result": "right place",
+   "error_cm": 2.2,
+   "sent_to": [
+    4.52,
+    2.76
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "tidy",
+   "quality": "dim",
+   "layout": 14,
+   "item": "chair",
+   "result": "right place",
+   "error_cm": 10.8,
+   "sent_to": [
+    2.31,
+    2.81
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "tidy",
+   "quality": "dim",
+   "layout": 14,
+   "item": "hat",
+   "result": "right place",
+   "error_cm": 0.8,
+   "sent_to": [
+    0.26,
+    2.71
+   ],
+   "cameras": 3
+  },
+  {
+   "room": "tidy",
+   "quality": "dim",
+   "layout": 14,
+   "item": "laptop",
+   "result": "correctly said no",
+   "error_cm": null,
+   "sent_to": null,
+   "cameras": 0
+  },
+  {
+   "room": "cluttered",
+   "quality": "dim",
+   "layout": 14,
+   "item": "backpack",
+   "result": "right place",
+   "error_cm": 1.8,
+   "sent_to": [
+    0.21,
+    1.85
+   ],
+   "cameras": 3
+  },
+  {
+   "room": "cluttered",
+   "quality": "dim",
+   "layout": 14,
+   "item": "suitcase",
+   "result": "right place",
+   "error_cm": 2.7,
+   "sent_to": [
+    4.49,
+    2.75
+   ],
+   "cameras": 3
+  },
+  {
+   "room": "cluttered",
+   "quality": "dim",
+   "layout": 14,
+   "item": "chair",
+   "result": "right place",
+   "error_cm": 8.1,
+   "sent_to": [
+    2.3,
+    2.76
+   ],
+   "cameras": 3
+  },
+  {
+   "room": "cluttered",
+   "quality": "dim",
+   "layout": 14,
+   "item": "hat",
+   "result": "right place",
+   "error_cm": 0.7,
+   "sent_to": [
+    0.26,
+    2.72
+   ],
+   "cameras": 3
+  },
+  {
+   "room": "cluttered",
+   "quality": "dim",
+   "layout": 14,
+   "item": "laptop",
+   "result": "correctly said no",
+   "error_cm": null,
+   "sent_to": null,
+   "cameras": 0
+  },
+  {
+   "room": "tidy",
+   "quality": "dim",
+   "layout": 15,
+   "item": "backpack",
+   "result": "correctly said no",
+   "error_cm": null,
+   "sent_to": null,
+   "cameras": 0
+  },
+  {
+   "room": "tidy",
+   "quality": "dim",
+   "layout": 15,
+   "item": "suitcase",
+   "result": "right place",
+   "error_cm": 3.5,
+   "sent_to": [
+    1.38,
+    0.34
+   ],
+   "cameras": 3
+  },
+  {
+   "room": "tidy",
+   "quality": "dim",
+   "layout": 15,
+   "item": "chair",
+   "result": "right place",
+   "error_cm": 14.0,
+   "sent_to": [
+    2.61,
+    3.68
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "tidy",
+   "quality": "dim",
+   "layout": 15,
+   "item": "hat",
+   "result": "right place",
+   "error_cm": 1.5,
+   "sent_to": [
+    0.24,
+    2.57
+   ],
+   "cameras": 2
+  },
+  {
+   "room": "tidy",
+   "quality": "dim",
+   "layout": 15,
+   "item": "laptop",
+   "result": "right place",
+   "error_cm": 2.8,
+   "sent_to": [
+    2.16,
+    1.07
+   ],
+   "cameras": 3
+  },
+  {
+   "room": "cluttered",
+   "quality": "dim",
+   "layout": 15,
+   "item": "backpack",
+   "result": "correctly said no",
+   "error_cm": null,
+   "sent_to": null,
+   "cameras": 0
+  },
+  {
+   "room": "cluttered",
+   "quality": "dim",
+   "layout": 15,
+   "item": "suitcase",
+   "result": "right place",
+   "error_cm": 4.1,
+   "sent_to": [
+    1.37,
+    0.33
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "cluttered",
+   "quality": "dim",
+   "layout": 15,
+   "item": "chair",
+   "result": "right place",
+   "error_cm": 12.0,
+   "sent_to": [
+    2.59,
+    3.67
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "cluttered",
+   "quality": "dim",
+   "layout": 15,
+   "item": "hat",
+   "result": "right place",
+   "error_cm": 3.0,
+   "sent_to": [
+    0.24,
+    2.59
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "cluttered",
+   "quality": "dim",
+   "layout": 15,
+   "item": "laptop",
+   "result": "right place",
+   "error_cm": 2.2,
+   "sent_to": [
+    2.16,
+    1.07
+   ],
+   "cameras": 3
+  },
+  {
+   "room": "tidy",
+   "quality": "dim",
+   "layout": 16,
+   "item": "backpack",
+   "result": "right place",
+   "error_cm": 1.9,
+   "sent_to": [
+    1.83,
+    1.08
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "tidy",
+   "quality": "dim",
+   "layout": 16,
+   "item": "suitcase",
+   "result": "correctly said no",
+   "error_cm": null,
+   "sent_to": null,
+   "cameras": 0
+  },
+  {
+   "room": "tidy",
+   "quality": "dim",
+   "layout": 16,
+   "item": "chair",
+   "result": "declined",
+   "error_cm": null,
+   "sent_to": null,
+   "cameras": 4
+  },
+  {
+   "room": "tidy",
+   "quality": "dim",
+   "layout": 16,
+   "item": "hat",
+   "result": "right place",
+   "error_cm": 0.9,
+   "sent_to": [
+    4.0,
+    0.41
+   ],
+   "cameras": 3
+  },
+  {
+   "room": "tidy",
+   "quality": "dim",
+   "layout": 16,
+   "item": "laptop",
+   "result": "right place",
+   "error_cm": 1.2,
+   "sent_to": [
+    1.18,
+    3.03
+   ],
+   "cameras": 3
+  },
+  {
+   "room": "cluttered",
+   "quality": "dim",
+   "layout": 16,
+   "item": "backpack",
+   "result": "right place",
+   "error_cm": 2.1,
+   "sent_to": [
+    1.83,
+    1.09
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "cluttered",
+   "quality": "dim",
+   "layout": 16,
+   "item": "suitcase",
+   "result": "correctly said no",
+   "error_cm": null,
+   "sent_to": null,
+   "cameras": 3
+  },
+  {
+   "room": "cluttered",
+   "quality": "dim",
+   "layout": 16,
+   "item": "chair",
+   "result": "right place",
+   "error_cm": 14.6,
+   "sent_to": [
+    0.9,
+    0.95
+   ],
+   "cameras": 3
+  },
+  {
+   "room": "cluttered",
+   "quality": "dim",
+   "layout": 16,
+   "item": "hat",
+   "result": "right place",
+   "error_cm": 2.7,
+   "sent_to": [
+    4.02,
+    0.41
+   ],
+   "cameras": 2
+  },
+  {
+   "room": "cluttered",
+   "quality": "dim",
+   "layout": 16,
+   "item": "laptop",
+   "result": "right place",
+   "error_cm": 1.2,
+   "sent_to": [
+    1.17,
+    3.01
+   ],
+   "cameras": 2
+  },
+  {
+   "room": "tidy",
+   "quality": "dim",
+   "layout": 17,
+   "item": "backpack",
+   "result": "right place",
+   "error_cm": 4.1,
+   "sent_to": [
+    3.9,
+    1.61
+   ],
+   "cameras": 3
+  },
+  {
+   "room": "tidy",
+   "quality": "dim",
+   "layout": 17,
+   "item": "suitcase",
+   "result": "right place",
+   "error_cm": 2.4,
+   "sent_to": [
+    3.69,
+    3.48
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "tidy",
+   "quality": "dim",
+   "layout": 17,
+   "item": "chair",
+   "result": "correctly said no",
+   "error_cm": null,
+   "sent_to": null,
+   "cameras": 0
+  },
+  {
+   "room": "tidy",
+   "quality": "dim",
+   "layout": 17,
+   "item": "hat",
+   "result": "right place",
+   "error_cm": 1.1,
+   "sent_to": [
+    0.85,
+    2.94
+   ],
+   "cameras": 2
+  },
+  {
+   "room": "tidy",
+   "quality": "dim",
+   "layout": 17,
+   "item": "laptop",
+   "result": "right place",
+   "error_cm": 1.1,
+   "sent_to": [
+    4.16,
+    0.5
+   ],
+   "cameras": 3
+  },
+  {
+   "room": "cluttered",
+   "quality": "dim",
+   "layout": 17,
+   "item": "backpack",
+   "result": "right place",
+   "error_cm": 2.6,
+   "sent_to": [
+    3.91,
+    1.63
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "cluttered",
+   "quality": "dim",
+   "layout": 17,
+   "item": "suitcase",
+   "result": "right place",
+   "error_cm": 2.5,
+   "sent_to": [
+    3.68,
+    3.48
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "cluttered",
+   "quality": "dim",
+   "layout": 17,
+   "item": "chair",
+   "result": "correctly said no",
+   "error_cm": null,
+   "sent_to": null,
+   "cameras": 0
+  },
+  {
+   "room": "cluttered",
+   "quality": "dim",
+   "layout": 17,
+   "item": "hat",
+   "result": "right place",
+   "error_cm": 2.9,
+   "sent_to": [
+    0.83,
+    2.94
+   ],
+   "cameras": 2
+  },
+  {
+   "room": "cluttered",
+   "quality": "dim",
+   "layout": 17,
+   "item": "laptop",
+   "result": "right place",
+   "error_cm": 1.1,
+   "sent_to": [
+    4.16,
+    0.5
+   ],
+   "cameras": 3
+  },
+  {
+   "room": "tidy",
+   "quality": "dim",
+   "layout": 18,
+   "item": "backpack",
+   "result": "right place",
+   "error_cm": 0.6,
+   "sent_to": [
+    1.95,
+    1.16
+   ],
+   "cameras": 3
+  },
+  {
+   "room": "tidy",
+   "quality": "dim",
+   "layout": 18,
+   "item": "suitcase",
+   "result": "right place",
+   "error_cm": 3.0,
+   "sent_to": [
+    4.24,
+    3.17
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "tidy",
+   "quality": "dim",
+   "layout": 18,
+   "item": "chair",
+   "result": "right place",
+   "error_cm": 10.7,
+   "sent_to": [
+    2.32,
+    2.67
+   ],
+   "cameras": 3
+  },
+  {
+   "room": "tidy",
+   "quality": "dim",
+   "layout": 18,
+   "item": "hat",
+   "result": "correctly said no",
+   "error_cm": null,
+   "sent_to": null,
+   "cameras": 0
+  },
+  {
+   "room": "tidy",
+   "quality": "dim",
+   "layout": 18,
+   "item": "laptop",
+   "result": "right place",
+   "error_cm": 1.3,
+   "sent_to": [
+    0.21,
+    1.82
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "cluttered",
+   "quality": "dim",
+   "layout": 18,
+   "item": "backpack",
+   "result": "right place",
+   "error_cm": 0.7,
+   "sent_to": [
+    1.96,
+    1.15
+   ],
+   "cameras": 3
+  },
+  {
+   "room": "cluttered",
+   "quality": "dim",
+   "layout": 18,
+   "item": "suitcase",
+   "result": "right place",
+   "error_cm": 4.5,
+   "sent_to": [
+    4.27,
+    3.18
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "cluttered",
+   "quality": "dim",
+   "layout": 18,
+   "item": "chair",
+   "result": "right place",
+   "error_cm": 11.4,
+   "sent_to": [
+    2.27,
+    2.64
+   ],
+   "cameras": 2
+  },
+  {
+   "room": "cluttered",
+   "quality": "dim",
+   "layout": 18,
+   "item": "hat",
+   "result": "correctly said no",
+   "error_cm": null,
+   "sent_to": null,
+   "cameras": 0
+  },
+  {
+   "room": "cluttered",
+   "quality": "dim",
+   "layout": 18,
+   "item": "laptop",
+   "result": "right place",
+   "error_cm": 1.3,
+   "sent_to": [
+    0.21,
+    1.82
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "tidy",
+   "quality": "dim",
+   "layout": 19,
+   "item": "backpack",
+   "result": "right place",
+   "error_cm": 3.1,
+   "sent_to": [
+    4.38,
+    2.56
+   ],
+   "cameras": 2
+  },
+  {
+   "room": "tidy",
+   "quality": "dim",
+   "layout": 19,
+   "item": "suitcase",
+   "result": "right place",
+   "error_cm": 1.6,
+   "sent_to": [
+    3.99,
+    3.58
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "tidy",
+   "quality": "dim",
+   "layout": 19,
+   "item": "chair",
+   "result": "right place",
+   "error_cm": 12.3,
+   "sent_to": [
+    3.44,
+    2.87
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "tidy",
+   "quality": "dim",
+   "layout": 19,
+   "item": "hat",
+   "result": "right place",
+   "error_cm": 0.6,
+   "sent_to": [
+    0.84,
+    3.3
+   ],
+   "cameras": 2
+  },
+  {
+   "room": "tidy",
+   "quality": "dim",
+   "layout": 19,
+   "item": "laptop",
+   "result": "correctly said no",
+   "error_cm": null,
+   "sent_to": null,
+   "cameras": 0
+  },
+  {
+   "room": "cluttered",
+   "quality": "dim",
+   "layout": 19,
+   "item": "backpack",
+   "result": "right place",
+   "error_cm": 2.7,
+   "sent_to": [
+    4.38,
+    2.55
+   ],
+   "cameras": 2
+  },
+  {
+   "room": "cluttered",
+   "quality": "dim",
+   "layout": 19,
+   "item": "suitcase",
+   "result": "right place",
+   "error_cm": 2.5,
+   "sent_to": [
+    3.98,
+    3.6
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "cluttered",
+   "quality": "dim",
+   "layout": 19,
+   "item": "chair",
+   "result": "right place",
+   "error_cm": 11.7,
+   "sent_to": [
+    3.45,
+    2.84
+   ],
+   "cameras": 3
+  },
+  {
+   "room": "cluttered",
+   "quality": "dim",
+   "layout": 19,
+   "item": "hat",
+   "result": "declined",
+   "error_cm": null,
+   "sent_to": null,
+   "cameras": 1
+  },
+  {
+   "room": "cluttered",
+   "quality": "dim",
+   "layout": 19,
+   "item": "laptop",
+   "result": "correctly said no",
+   "error_cm": null,
+   "sent_to": null,
+   "cameras": 1
+  },
+  {
+   "room": "tidy",
+   "quality": "blurry",
+   "layout": 0,
+   "item": "backpack",
+   "result": "correctly said no",
+   "error_cm": null,
+   "sent_to": null,
+   "cameras": 0
+  },
+  {
+   "room": "tidy",
+   "quality": "blurry",
+   "layout": 0,
+   "item": "suitcase",
+   "result": "right place",
+   "error_cm": 1.7,
+   "sent_to": [
+    4.61,
+    2.32
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "tidy",
+   "quality": "blurry",
+   "layout": 0,
+   "item": "chair",
+   "result": "declined",
+   "error_cm": null,
+   "sent_to": null,
+   "cameras": 4
+  },
+  {
+   "room": "tidy",
+   "quality": "blurry",
+   "layout": 0,
+   "item": "hat",
+   "result": "right place",
+   "error_cm": 2.3,
+   "sent_to": [
+    1.17,
+    3.38
+   ],
+   "cameras": 2
+  },
+  {
+   "room": "tidy",
+   "quality": "blurry",
+   "layout": 0,
+   "item": "laptop",
+   "result": "right place",
+   "error_cm": 0.5,
+   "sent_to": [
+    0.25,
+    1.81
+   ],
+   "cameras": 3
+  },
+  {
+   "room": "cluttered",
+   "quality": "blurry",
+   "layout": 0,
+   "item": "backpack",
+   "result": "correctly said no",
+   "error_cm": null,
+   "sent_to": null,
+   "cameras": 0
+  },
+  {
+   "room": "cluttered",
+   "quality": "blurry",
+   "layout": 0,
+   "item": "suitcase",
+   "result": "right place",
+   "error_cm": 1.5,
+   "sent_to": [
+    4.6,
+    2.32
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "cluttered",
+   "quality": "blurry",
+   "layout": 0,
+   "item": "chair",
+   "result": "declined",
+   "error_cm": null,
+   "sent_to": null,
+   "cameras": 4
+  },
+  {
+   "room": "cluttered",
+   "quality": "blurry",
+   "layout": 0,
+   "item": "hat",
+   "result": "right place",
+   "error_cm": 1.1,
+   "sent_to": [
+    1.19,
+    3.38
+   ],
+   "cameras": 3
+  },
+  {
+   "room": "cluttered",
+   "quality": "blurry",
+   "layout": 0,
+   "item": "laptop",
+   "result": "right place",
+   "error_cm": 0.7,
+   "sent_to": [
+    0.25,
+    1.81
+   ],
+   "cameras": 3
+  },
+  {
+   "room": "tidy",
+   "quality": "blurry",
+   "layout": 1,
+   "item": "backpack",
+   "result": "right place",
+   "error_cm": 2.6,
+   "sent_to": [
+    3.88,
+    2.64
+   ],
+   "cameras": 3
+  },
+  {
+   "room": "tidy",
+   "quality": "blurry",
+   "layout": 1,
+   "item": "suitcase",
+   "result": "correctly said no",
+   "error_cm": null,
+   "sent_to": null,
+   "cameras": 0
+  },
+  {
+   "room": "tidy",
+   "quality": "blurry",
+   "layout": 1,
+   "item": "chair",
+   "result": "right place",
+   "error_cm": 15.3,
+   "sent_to": [
+    0.9,
+    0.53
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "tidy",
+   "quality": "blurry",
+   "layout": 1,
+   "item": "hat",
+   "result": "declined",
+   "error_cm": null,
+   "sent_to": null,
+   "cameras": 1
+  },
+  {
+   "room": "tidy",
+   "quality": "blurry",
+   "layout": 1,
+   "item": "laptop",
+   "result": "right place",
+   "error_cm": 1.3,
+   "sent_to": [
+    2.36,
+    1.52
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "cluttered",
+   "quality": "blurry",
+   "layout": 1,
+   "item": "backpack",
+   "result": "right place",
+   "error_cm": 2.5,
+   "sent_to": [
+    3.88,
+    2.64
+   ],
+   "cameras": 3
+  },
+  {
+   "room": "cluttered",
+   "quality": "blurry",
+   "layout": 1,
+   "item": "suitcase",
+   "result": "correctly said no",
+   "error_cm": null,
+   "sent_to": null,
+   "cameras": 2
+  },
+  {
+   "room": "cluttered",
+   "quality": "blurry",
+   "layout": 1,
+   "item": "chair",
+   "result": "right place",
+   "error_cm": 16.7,
+   "sent_to": [
+    0.89,
+    0.57
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "cluttered",
+   "quality": "blurry",
+   "layout": 1,
+   "item": "hat",
+   "result": "declined",
+   "error_cm": null,
+   "sent_to": null,
+   "cameras": 1
+  },
+  {
+   "room": "cluttered",
+   "quality": "blurry",
+   "layout": 1,
+   "item": "laptop",
+   "result": "right place",
+   "error_cm": 1.6,
+   "sent_to": [
+    2.35,
+    1.52
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "tidy",
+   "quality": "blurry",
+   "layout": 2,
+   "item": "backpack",
+   "result": "right place",
+   "error_cm": 2.7,
+   "sent_to": [
+    0.27,
+    2.11
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "tidy",
+   "quality": "blurry",
+   "layout": 2,
+   "item": "suitcase",
+   "result": "right place",
+   "error_cm": 1.5,
+   "sent_to": [
+    4.55,
+    3.09
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "tidy",
+   "quality": "blurry",
+   "layout": 2,
+   "item": "chair",
+   "result": "correctly said no",
+   "error_cm": null,
+   "sent_to": null,
+   "cameras": 0
+  },
+  {
+   "room": "tidy",
+   "quality": "blurry",
+   "layout": 2,
+   "item": "hat",
+   "result": "declined",
+   "error_cm": null,
+   "sent_to": null,
+   "cameras": 1
+  },
+  {
+   "room": "tidy",
+   "quality": "blurry",
+   "layout": 2,
+   "item": "laptop",
+   "result": "right place",
+   "error_cm": 0.9,
+   "sent_to": [
+    1.68,
+    1.43
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "cluttered",
+   "quality": "blurry",
+   "layout": 2,
+   "item": "backpack",
+   "result": "right place",
+   "error_cm": 2.7,
+   "sent_to": [
+    0.27,
+    2.11
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "cluttered",
+   "quality": "blurry",
+   "layout": 2,
+   "item": "suitcase",
+   "result": "right place",
+   "error_cm": 1.6,
+   "sent_to": [
+    4.55,
+    3.08
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "cluttered",
+   "quality": "blurry",
+   "layout": 2,
+   "item": "chair",
+   "result": "correctly said no",
+   "error_cm": null,
+   "sent_to": null,
+   "cameras": 0
+  },
+  {
+   "room": "cluttered",
+   "quality": "blurry",
+   "layout": 2,
+   "item": "hat",
+   "result": "declined",
+   "error_cm": null,
+   "sent_to": null,
+   "cameras": 1
+  },
+  {
+   "room": "cluttered",
+   "quality": "blurry",
+   "layout": 2,
+   "item": "laptop",
+   "result": "right place",
+   "error_cm": 0.4,
+   "sent_to": [
+    1.67,
+    1.43
+   ],
+   "cameras": 3
+  },
+  {
+   "room": "tidy",
+   "quality": "blurry",
+   "layout": 3,
+   "item": "backpack",
+   "result": "declined",
+   "error_cm": null,
+   "sent_to": null,
+   "cameras": 2
+  },
+  {
+   "room": "tidy",
+   "quality": "blurry",
+   "layout": 3,
+   "item": "suitcase",
+   "result": "right place",
+   "error_cm": 2.9,
+   "sent_to": [
+    4.15,
+    2.39
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "tidy",
+   "quality": "blurry",
+   "layout": 3,
+   "item": "chair",
+   "result": "right place",
+   "error_cm": 12.8,
+   "sent_to": [
+    3.61,
+    3.68
+   ],
+   "cameras": 3
+  },
+  {
+   "room": "tidy",
+   "quality": "blurry",
+   "layout": 3,
+   "item": "hat",
+   "result": "correctly said no",
+   "error_cm": null,
+   "sent_to": null,
+   "cameras": 0
+  },
+  {
+   "room": "tidy",
+   "quality": "blurry",
+   "layout": 3,
+   "item": "laptop",
+   "result": "right place",
+   "error_cm": 2.0,
+   "sent_to": [
+    0.24,
+    1.99
+   ],
+   "cameras": 3
+  },
+  {
+   "room": "cluttered",
+   "quality": "blurry",
+   "layout": 3,
+   "item": "backpack",
+   "result": "right place",
+   "error_cm": 3.0,
+   "sent_to": [
+    2.91,
+    2.4
+   ],
+   "cameras": 3
+  },
+  {
+   "room": "cluttered",
+   "quality": "blurry",
+   "layout": 3,
+   "item": "suitcase",
+   "result": "right place",
+   "error_cm": 2.8,
+   "sent_to": [
+    4.15,
+    2.39
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "cluttered",
+   "quality": "blurry",
+   "layout": 3,
+   "item": "chair",
+   "result": "right place",
+   "error_cm": 13.0,
+   "sent_to": [
+    3.61,
+    3.68
+   ],
+   "cameras": 3
+  },
+  {
+   "room": "cluttered",
+   "quality": "blurry",
+   "layout": 3,
+   "item": "hat",
+   "result": "correctly said no",
+   "error_cm": null,
+   "sent_to": null,
+   "cameras": 0
+  },
+  {
+   "room": "cluttered",
+   "quality": "blurry",
+   "layout": 3,
+   "item": "laptop",
+   "result": "right place",
+   "error_cm": 1.8,
+   "sent_to": [
+    0.25,
+    1.99
+   ],
+   "cameras": 3
+  },
+  {
+   "room": "tidy",
+   "quality": "blurry",
+   "layout": 4,
+   "item": "backpack",
+   "result": "right place",
+   "error_cm": 3.1,
+   "sent_to": [
+    4.37,
+    0.55
+   ],
+   "cameras": 3
+  },
+  {
+   "room": "tidy",
+   "quality": "blurry",
+   "layout": 4,
+   "item": "suitcase",
+   "result": "right place",
+   "error_cm": 3.5,
+   "sent_to": [
+    3.72,
+    1.91
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "tidy",
+   "quality": "blurry",
+   "layout": 4,
+   "item": "chair",
+   "result": "declined",
+   "error_cm": null,
+   "sent_to": null,
+   "cameras": 4
+  },
+  {
+   "room": "tidy",
+   "quality": "blurry",
+   "layout": 4,
+   "item": "hat",
+   "result": "right place",
+   "error_cm": 1.5,
+   "sent_to": [
+    0.24,
+    2.11
+   ],
+   "cameras": 2
+  },
+  {
+   "room": "tidy",
+   "quality": "blurry",
+   "layout": 4,
+   "item": "laptop",
+   "result": "correctly said no",
+   "error_cm": null,
+   "sent_to": null,
+   "cameras": 0
+  },
+  {
+   "room": "cluttered",
+   "quality": "blurry",
+   "layout": 4,
+   "item": "backpack",
+   "result": "right place",
+   "error_cm": 2.2,
+   "sent_to": [
+    4.37,
+    0.54
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "cluttered",
+   "quality": "blurry",
+   "layout": 4,
+   "item": "suitcase",
+   "result": "right place",
+   "error_cm": 4.7,
+   "sent_to": [
+    3.73,
+    1.91
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "cluttered",
+   "quality": "blurry",
+   "layout": 4,
+   "item": "chair",
+   "result": "right place",
+   "error_cm": 10.5,
+   "sent_to": [
+    2.98,
+    2.87
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "cluttered",
+   "quality": "blurry",
+   "layout": 4,
+   "item": "hat",
+   "result": "right place",
+   "error_cm": 1.5,
+   "sent_to": [
+    0.24,
+    2.11
+   ],
+   "cameras": 2
+  },
+  {
+   "room": "cluttered",
+   "quality": "blurry",
+   "layout": 4,
+   "item": "laptop",
+   "result": "correctly said no",
+   "error_cm": null,
+   "sent_to": null,
+   "cameras": 0
+  },
+  {
+   "room": "tidy",
+   "quality": "blurry",
+   "layout": 5,
+   "item": "backpack",
+   "result": "correctly said no",
+   "error_cm": null,
+   "sent_to": null,
+   "cameras": 0
+  },
+  {
+   "room": "tidy",
+   "quality": "blurry",
+   "layout": 5,
+   "item": "suitcase",
+   "result": "right place",
+   "error_cm": 1.5,
+   "sent_to": [
+    2.77,
+    2.32
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "tidy",
+   "quality": "blurry",
+   "layout": 5,
+   "item": "chair",
+   "result": "right place",
+   "error_cm": 16.7,
+   "sent_to": [
+    4.75,
+    1.87
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "tidy",
+   "quality": "blurry",
+   "layout": 5,
+   "item": "hat",
+   "result": "right place",
+   "error_cm": 0.9,
+   "sent_to": [
+    1.11,
+    3.2
+   ],
+   "cameras": 2
+  },
+  {
+   "room": "tidy",
+   "quality": "blurry",
+   "layout": 5,
+   "item": "laptop",
+   "result": "right place",
+   "error_cm": 2.4,
+   "sent_to": [
+    0.24,
+    1.92
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "cluttered",
+   "quality": "blurry",
+   "layout": 5,
+   "item": "backpack",
+   "result": "correctly said no",
+   "error_cm": null,
+   "sent_to": null,
+   "cameras": 0
+  },
+  {
+   "room": "cluttered",
+   "quality": "blurry",
+   "layout": 5,
+   "item": "suitcase",
+   "result": "right place",
+   "error_cm": 1.5,
+   "sent_to": [
+    2.77,
+    2.32
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "cluttered",
+   "quality": "blurry",
+   "layout": 5,
+   "item": "chair",
+   "result": "right place",
+   "error_cm": 13.2,
+   "sent_to": [
+    4.71,
+    1.87
+   ],
+   "cameras": 3
+  },
+  {
+   "room": "cluttered",
+   "quality": "blurry",
+   "layout": 5,
+   "item": "hat",
+   "result": "right place",
+   "error_cm": 0.8,
+   "sent_to": [
+    1.11,
+    3.2
+   ],
+   "cameras": 2
+  },
+  {
+   "room": "cluttered",
+   "quality": "blurry",
+   "layout": 5,
+   "item": "laptop",
+   "result": "right place",
+   "error_cm": 2.0,
+   "sent_to": [
+    0.25,
+    1.93
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "tidy",
+   "quality": "blurry",
+   "layout": 6,
+   "item": "backpack",
+   "result": "right place",
+   "error_cm": 2.1,
+   "sent_to": [
+    1.02,
+    3.14
+   ],
+   "cameras": 3
+  },
+  {
+   "room": "tidy",
+   "quality": "blurry",
+   "layout": 6,
+   "item": "suitcase",
+   "result": "correctly said no",
+   "error_cm": null,
+   "sent_to": null,
+   "cameras": 0
+  },
+  {
+   "room": "tidy",
+   "quality": "blurry",
+   "layout": 6,
+   "item": "chair",
+   "result": "right place",
+   "error_cm": 14.9,
+   "sent_to": [
+    3.98,
+    2.27
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "tidy",
+   "quality": "blurry",
+   "layout": 6,
+   "item": "hat",
+   "result": "right place",
+   "error_cm": 2.0,
+   "sent_to": [
+    4.52,
+    0.32
+   ],
+   "cameras": 2
+  },
+  {
+   "room": "tidy",
+   "quality": "blurry",
+   "layout": 6,
+   "item": "laptop",
+   "result": "right place",
+   "error_cm": 1.4,
+   "sent_to": [
+    2.16,
+    1.03
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "cluttered",
+   "quality": "blurry",
+   "layout": 6,
+   "item": "backpack",
+   "result": "right place",
+   "error_cm": 2.1,
+   "sent_to": [
+    1.02,
+    3.14
+   ],
+   "cameras": 3
+  },
+  {
+   "room": "cluttered",
+   "quality": "blurry",
+   "layout": 6,
+   "item": "suitcase",
+   "result": "correctly said no",
+   "error_cm": null,
+   "sent_to": null,
+   "cameras": 2
+  },
+  {
+   "room": "cluttered",
+   "quality": "blurry",
+   "layout": 6,
+   "item": "chair",
+   "result": "declined",
+   "error_cm": null,
+   "sent_to": null,
+   "cameras": 4
+  },
+  {
+   "room": "cluttered",
+   "quality": "blurry",
+   "layout": 6,
+   "item": "hat",
+   "result": "right place",
+   "error_cm": 1.0,
+   "sent_to": [
+    4.52,
+    0.31
+   ],
+   "cameras": 2
+  },
+  {
+   "room": "cluttered",
+   "quality": "blurry",
+   "layout": 6,
+   "item": "laptop",
+   "result": "right place",
+   "error_cm": 1.0,
+   "sent_to": [
+    2.17,
+    1.03
+   ],
+   "cameras": 3
+  },
+  {
+   "room": "tidy",
+   "quality": "blurry",
+   "layout": 7,
+   "item": "backpack",
+   "result": "declined",
+   "error_cm": null,
+   "sent_to": null,
+   "cameras": 3
+  },
+  {
+   "room": "tidy",
+   "quality": "blurry",
+   "layout": 7,
+   "item": "suitcase",
+   "result": "right place",
+   "error_cm": 3.1,
+   "sent_to": [
+    1.55,
+    2.29
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "tidy",
+   "quality": "blurry",
+   "layout": 7,
+   "item": "chair",
+   "result": "correctly said no",
+   "error_cm": null,
+   "sent_to": null,
+   "cameras": 0
+  },
+  {
+   "room": "tidy",
+   "quality": "blurry",
+   "layout": 7,
+   "item": "hat",
+   "result": "right place",
+   "error_cm": 0.9,
+   "sent_to": [
+    3.87,
+    0.24
+   ],
+   "cameras": 3
+  },
+  {
+   "room": "tidy",
+   "quality": "blurry",
+   "layout": 7,
+   "item": "laptop",
+   "result": "right place",
+   "error_cm": 1.0,
+   "sent_to": [
+    1.94,
+    1.03
+   ],
+   "cameras": 3
+  },
+  {
+   "room": "cluttered",
+   "quality": "blurry",
+   "layout": 7,
+   "item": "backpack",
+   "result": "right place",
+   "error_cm": 0.7,
+   "sent_to": [
+    2.2,
+    2.59
+   ],
+   "cameras": 3
+  },
+  {
+   "room": "cluttered",
+   "quality": "blurry",
+   "layout": 7,
+   "item": "suitcase",
+   "result": "right place",
+   "error_cm": 3.6,
+   "sent_to": [
+    1.55,
+    2.29
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "cluttered",
+   "quality": "blurry",
+   "layout": 7,
+   "item": "chair",
+   "result": "correctly said no",
+   "error_cm": null,
+   "sent_to": null,
+   "cameras": 0
+  },
+  {
+   "room": "cluttered",
+   "quality": "blurry",
+   "layout": 7,
+   "item": "hat",
+   "result": "right place",
+   "error_cm": 1.2,
+   "sent_to": [
+    3.88,
+    0.24
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "cluttered",
+   "quality": "blurry",
+   "layout": 7,
+   "item": "laptop",
+   "result": "right place",
+   "error_cm": 1.2,
+   "sent_to": [
+    1.94,
+    1.03
+   ],
+   "cameras": 3
+  },
+  {
+   "room": "tidy",
+   "quality": "blurry",
+   "layout": 8,
+   "item": "backpack",
+   "result": "right place",
+   "error_cm": 2.1,
+   "sent_to": [
+    1.72,
+    1.46
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "tidy",
+   "quality": "blurry",
+   "layout": 8,
+   "item": "suitcase",
+   "result": "right place",
+   "error_cm": 1.4,
+   "sent_to": [
+    4.16,
+    2.12
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "tidy",
+   "quality": "blurry",
+   "layout": 8,
+   "item": "chair",
+   "result": "declined",
+   "error_cm": null,
+   "sent_to": null,
+   "cameras": 4
+  },
+  {
+   "room": "tidy",
+   "quality": "blurry",
+   "layout": 8,
+   "item": "hat",
+   "result": "correctly said no",
+   "error_cm": null,
+   "sent_to": null,
+   "cameras": 0
+  },
+  {
+   "room": "tidy",
+   "quality": "blurry",
+   "layout": 8,
+   "item": "laptop",
+   "result": "right place",
+   "error_cm": 2.5,
+   "sent_to": [
+    0.23,
+    2.32
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "cluttered",
+   "quality": "blurry",
+   "layout": 8,
+   "item": "backpack",
+   "result": "right place",
+   "error_cm": 2.1,
+   "sent_to": [
+    1.72,
+    1.46
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "cluttered",
+   "quality": "blurry",
+   "layout": 8,
+   "item": "suitcase",
+   "result": "declined",
+   "error_cm": null,
+   "sent_to": null,
+   "cameras": 4
+  },
+  {
+   "room": "cluttered",
+   "quality": "blurry",
+   "layout": 8,
+   "item": "chair",
+   "result": "right place",
+   "error_cm": 12.9,
+   "sent_to": [
+    2.92,
+    2.55
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "cluttered",
+   "quality": "blurry",
+   "layout": 8,
+   "item": "hat",
+   "result": "correctly said no",
+   "error_cm": null,
+   "sent_to": null,
+   "cameras": 0
+  },
+  {
+   "room": "cluttered",
+   "quality": "blurry",
+   "layout": 8,
+   "item": "laptop",
+   "result": "right place",
+   "error_cm": 2.6,
+   "sent_to": [
+    0.22,
+    2.32
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "tidy",
+   "quality": "blurry",
+   "layout": 9,
+   "item": "backpack",
+   "result": "declined",
+   "error_cm": null,
+   "sent_to": null,
+   "cameras": 1
+  },
+  {
+   "room": "tidy",
+   "quality": "blurry",
+   "layout": 9,
+   "item": "suitcase",
+   "result": "declined",
+   "error_cm": null,
+   "sent_to": null,
+   "cameras": 4
+  },
+  {
+   "room": "tidy",
+   "quality": "blurry",
+   "layout": 9,
+   "item": "chair",
+   "result": "right place",
+   "error_cm": 10.0,
+   "sent_to": [
+    4.45,
+    2.61
+   ],
+   "cameras": 3
+  },
+  {
+   "room": "tidy",
+   "quality": "blurry",
+   "layout": 9,
+   "item": "hat",
+   "result": "right place",
+   "error_cm": 0.5,
+   "sent_to": [
+    1.54,
+    2.87
+   ],
+   "cameras": 3
+  },
+  {
+   "room": "tidy",
+   "quality": "blurry",
+   "layout": 9,
+   "item": "laptop",
+   "result": "correctly said no",
+   "error_cm": null,
+   "sent_to": null,
+   "cameras": 0
+  },
+  {
+   "room": "cluttered",
+   "quality": "blurry",
+   "layout": 9,
+   "item": "backpack",
+   "result": "declined",
+   "error_cm": null,
+   "sent_to": null,
+   "cameras": 2
+  },
+  {
+   "room": "cluttered",
+   "quality": "blurry",
+   "layout": 9,
+   "item": "suitcase",
+   "result": "right place",
+   "error_cm": 2.7,
+   "sent_to": [
+    2.85,
+    3.31
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "cluttered",
+   "quality": "blurry",
+   "layout": 9,
+   "item": "chair",
+   "result": "right place",
+   "error_cm": 12.2,
+   "sent_to": [
+    4.45,
+    2.63
+   ],
+   "cameras": 3
+  },
+  {
+   "room": "cluttered",
+   "quality": "blurry",
+   "layout": 9,
+   "item": "hat",
+   "result": "right place",
+   "error_cm": 1.2,
+   "sent_to": [
+    1.54,
+    2.86
+   ],
+   "cameras": 2
+  },
+  {
+   "room": "cluttered",
+   "quality": "blurry",
+   "layout": 9,
+   "item": "laptop",
+   "result": "correctly said no",
+   "error_cm": null,
+   "sent_to": null,
+   "cameras": 0
+  },
+  {
+   "room": "tidy",
+   "quality": "blurry",
+   "layout": 10,
+   "item": "backpack",
+   "result": "correctly said no",
+   "error_cm": null,
+   "sent_to": null,
+   "cameras": 0
+  },
+  {
+   "room": "tidy",
+   "quality": "blurry",
+   "layout": 10,
+   "item": "suitcase",
+   "result": "right place",
+   "error_cm": 2.8,
+   "sent_to": [
+    4.26,
+    2.7
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "tidy",
+   "quality": "blurry",
+   "layout": 10,
+   "item": "chair",
+   "result": "right place",
+   "error_cm": 14.7,
+   "sent_to": [
+    4.24,
+    1.44
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "tidy",
+   "quality": "blurry",
+   "layout": 10,
+   "item": "hat",
+   "result": "right place",
+   "error_cm": 0.2,
+   "sent_to": [
+    2.25,
+    1.15
+   ],
+   "cameras": 2
+  },
+  {
+   "room": "tidy",
+   "quality": "blurry",
+   "layout": 10,
+   "item": "laptop",
+   "result": "right place",
+   "error_cm": 2.3,
+   "sent_to": [
+    4.18,
+    0.38
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "cluttered",
+   "quality": "blurry",
+   "layout": 10,
+   "item": "backpack",
+   "result": "correctly said no",
+   "error_cm": null,
+   "sent_to": null,
+   "cameras": 0
+  },
+  {
+   "room": "cluttered",
+   "quality": "blurry",
+   "layout": 10,
+   "item": "suitcase",
+   "result": "right place",
+   "error_cm": 2.8,
+   "sent_to": [
+    4.26,
+    2.7
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "cluttered",
+   "quality": "blurry",
+   "layout": 10,
+   "item": "chair",
+   "result": "right place",
+   "error_cm": 14.5,
+   "sent_to": [
+    4.25,
+    1.45
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "cluttered",
+   "quality": "blurry",
+   "layout": 10,
+   "item": "hat",
+   "result": "right place",
+   "error_cm": 0.1,
+   "sent_to": [
+    2.25,
+    1.15
+   ],
+   "cameras": 2
+  },
+  {
+   "room": "cluttered",
+   "quality": "blurry",
+   "layout": 10,
+   "item": "laptop",
+   "result": "right place",
+   "error_cm": 2.2,
+   "sent_to": [
+    4.18,
+    0.38
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "tidy",
+   "quality": "blurry",
+   "layout": 11,
+   "item": "backpack",
+   "result": "right place",
+   "error_cm": 3.5,
+   "sent_to": [
+    1.52,
+    0.43
+   ],
+   "cameras": 2
+  },
+  {
+   "room": "tidy",
+   "quality": "blurry",
+   "layout": 11,
+   "item": "suitcase",
+   "result": "correctly said no",
+   "error_cm": null,
+   "sent_to": null,
+   "cameras": 0
+  },
+  {
+   "room": "tidy",
+   "quality": "blurry",
+   "layout": 11,
+   "item": "chair",
+   "result": "right place",
+   "error_cm": 15.9,
+   "sent_to": [
+    4.6,
+    1.57
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "tidy",
+   "quality": "blurry",
+   "layout": 11,
+   "item": "hat",
+   "result": "right place",
+   "error_cm": 1.4,
+   "sent_to": [
+    1.04,
+    2.97
+   ],
+   "cameras": 3
+  },
+  {
+   "room": "tidy",
+   "quality": "blurry",
+   "layout": 11,
+   "item": "laptop",
+   "result": "right place",
+   "error_cm": 1.9,
+   "sent_to": [
+    4.44,
+    0.37
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "cluttered",
+   "quality": "blurry",
+   "layout": 11,
+   "item": "backpack",
+   "result": "right place",
+   "error_cm": 3.5,
+   "sent_to": [
+    1.52,
+    0.43
+   ],
+   "cameras": 2
+  },
+  {
+   "room": "cluttered",
+   "quality": "blurry",
+   "layout": 11,
+   "item": "suitcase",
+   "result": "correctly said no",
+   "error_cm": null,
+   "sent_to": null,
+   "cameras": 3
+  },
+  {
+   "room": "cluttered",
+   "quality": "blurry",
+   "layout": 11,
+   "item": "chair",
+   "result": "right place",
+   "error_cm": 15.9,
+   "sent_to": [
+    4.61,
+    1.59
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "cluttered",
+   "quality": "blurry",
+   "layout": 11,
+   "item": "hat",
+   "result": "right place",
+   "error_cm": 1.4,
+   "sent_to": [
+    1.04,
+    2.97
+   ],
+   "cameras": 3
+  },
+  {
+   "room": "cluttered",
+   "quality": "blurry",
+   "layout": 11,
+   "item": "laptop",
+   "result": "right place",
+   "error_cm": 1.2,
+   "sent_to": [
+    4.44,
+    0.38
+   ],
+   "cameras": 3
+  },
+  {
+   "room": "tidy",
+   "quality": "blurry",
+   "layout": 12,
+   "item": "backpack",
+   "result": "declined",
+   "error_cm": null,
+   "sent_to": null,
+   "cameras": 2
+  },
+  {
+   "room": "tidy",
+   "quality": "blurry",
+   "layout": 12,
+   "item": "suitcase",
+   "result": "right place",
+   "error_cm": 0.9,
+   "sent_to": [
+    3.38,
+    1.45
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "tidy",
+   "quality": "blurry",
+   "layout": 12,
+   "item": "chair",
+   "result": "correctly said no",
+   "error_cm": null,
+   "sent_to": null,
+   "cameras": 0
+  },
+  {
+   "room": "tidy",
+   "quality": "blurry",
+   "layout": 12,
+   "item": "hat",
+   "result": "right place",
+   "error_cm": 1.2,
+   "sent_to": [
+    0.26,
+    2.74
+   ],
+   "cameras": 3
+  },
+  {
+   "room": "tidy",
+   "quality": "blurry",
+   "layout": 12,
+   "item": "laptop",
+   "result": "right place",
+   "error_cm": 1.5,
+   "sent_to": [
+    2.41,
+    1.37
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "cluttered",
+   "quality": "blurry",
+   "layout": 12,
+   "item": "backpack",
+   "result": "right place",
+   "error_cm": 2.4,
+   "sent_to": [
+    4.56,
+    0.31
+   ],
+   "cameras": 3
+  },
+  {
+   "room": "cluttered",
+   "quality": "blurry",
+   "layout": 12,
+   "item": "suitcase",
+   "result": "right place",
+   "error_cm": 0.6,
+   "sent_to": [
+    3.38,
+    1.45
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "cluttered",
+   "quality": "blurry",
+   "layout": 12,
+   "item": "chair",
+   "result": "correctly said no",
+   "error_cm": null,
+   "sent_to": null,
+   "cameras": 0
+  },
+  {
+   "room": "cluttered",
+   "quality": "blurry",
+   "layout": 12,
+   "item": "hat",
+   "result": "right place",
+   "error_cm": 0.9,
+   "sent_to": [
+    0.27,
+    2.74
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "cluttered",
+   "quality": "blurry",
+   "layout": 12,
+   "item": "laptop",
+   "result": "right place",
+   "error_cm": 1.5,
+   "sent_to": [
+    2.41,
+    1.36
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "tidy",
+   "quality": "blurry",
+   "layout": 13,
+   "item": "backpack",
+   "result": "right place",
+   "error_cm": 2.0,
+   "sent_to": [
+    4.08,
+    1.25
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "tidy",
+   "quality": "blurry",
+   "layout": 13,
+   "item": "suitcase",
+   "result": "right place",
+   "error_cm": 6.5,
+   "sent_to": [
+    0.4,
+    0.74
+   ],
+   "cameras": 3
+  },
+  {
+   "room": "tidy",
+   "quality": "blurry",
+   "layout": 13,
+   "item": "chair",
+   "result": "right place",
+   "error_cm": 9.5,
+   "sent_to": [
+    4.31,
+    1.92
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "tidy",
+   "quality": "blurry",
+   "layout": 13,
+   "item": "hat",
+   "result": "correctly said no",
+   "error_cm": null,
+   "sent_to": null,
+   "cameras": 0
+  },
+  {
+   "room": "tidy",
+   "quality": "blurry",
+   "layout": 13,
+   "item": "laptop",
+   "result": "right place",
+   "error_cm": 3.1,
+   "sent_to": [
+    4.44,
+    0.56
+   ],
+   "cameras": 3
+  },
+  {
+   "room": "cluttered",
+   "quality": "blurry",
+   "layout": 13,
+   "item": "backpack",
+   "result": "right place",
+   "error_cm": 1.5,
+   "sent_to": [
+    4.1,
+    1.27
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "cluttered",
+   "quality": "blurry",
+   "layout": 13,
+   "item": "suitcase",
+   "result": "right place",
+   "error_cm": 6.4,
+   "sent_to": [
+    0.4,
+    0.74
+   ],
+   "cameras": 3
+  },
+  {
+   "room": "cluttered",
+   "quality": "blurry",
+   "layout": 13,
+   "item": "chair",
+   "result": "right place",
+   "error_cm": 7.3,
+   "sent_to": [
+    4.32,
+    1.89
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "cluttered",
+   "quality": "blurry",
+   "layout": 13,
+   "item": "hat",
+   "result": "correctly said no",
+   "error_cm": null,
+   "sent_to": null,
+   "cameras": 0
+  },
+  {
+   "room": "cluttered",
+   "quality": "blurry",
+   "layout": 13,
+   "item": "laptop",
+   "result": "right place",
+   "error_cm": 4.3,
+   "sent_to": [
+    4.42,
+    0.57
+   ],
+   "cameras": 3
+  },
+  {
+   "room": "tidy",
+   "quality": "blurry",
+   "layout": 14,
+   "item": "backpack",
+   "result": "right place",
+   "error_cm": 3.3,
+   "sent_to": [
+    0.2,
+    1.87
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "tidy",
+   "quality": "blurry",
+   "layout": 14,
+   "item": "suitcase",
+   "result": "right place",
+   "error_cm": 2.0,
+   "sent_to": [
+    4.51,
+    2.76
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "tidy",
+   "quality": "blurry",
+   "layout": 14,
+   "item": "chair",
+   "result": "right place",
+   "error_cm": 9.7,
+   "sent_to": [
+    2.3,
+    2.78
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "tidy",
+   "quality": "blurry",
+   "layout": 14,
+   "item": "hat",
+   "result": "right place",
+   "error_cm": 0.7,
+   "sent_to": [
+    0.26,
+    2.73
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "tidy",
+   "quality": "blurry",
+   "layout": 14,
+   "item": "laptop",
+   "result": "correctly said no",
+   "error_cm": null,
+   "sent_to": null,
+   "cameras": 0
+  },
+  {
+   "room": "cluttered",
+   "quality": "blurry",
+   "layout": 14,
+   "item": "backpack",
+   "result": "right place",
+   "error_cm": 3.3,
+   "sent_to": [
+    0.2,
+    1.87
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "cluttered",
+   "quality": "blurry",
+   "layout": 14,
+   "item": "suitcase",
+   "result": "right place",
+   "error_cm": 2.6,
+   "sent_to": [
+    4.51,
+    2.76
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "cluttered",
+   "quality": "blurry",
+   "layout": 14,
+   "item": "chair",
+   "result": "right place",
+   "error_cm": 9.6,
+   "sent_to": [
+    2.3,
+    2.78
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "cluttered",
+   "quality": "blurry",
+   "layout": 14,
+   "item": "hat",
+   "result": "right place",
+   "error_cm": 0.7,
+   "sent_to": [
+    0.26,
+    2.73
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "cluttered",
+   "quality": "blurry",
+   "layout": 14,
+   "item": "laptop",
+   "result": "correctly said no",
+   "error_cm": null,
+   "sent_to": null,
+   "cameras": 0
+  },
+  {
+   "room": "tidy",
+   "quality": "blurry",
+   "layout": 15,
+   "item": "backpack",
+   "result": "correctly said no",
+   "error_cm": null,
+   "sent_to": null,
+   "cameras": 0
+  },
+  {
+   "room": "tidy",
+   "quality": "blurry",
+   "layout": 15,
+   "item": "suitcase",
+   "result": "right place",
+   "error_cm": 3.2,
+   "sent_to": [
+    1.38,
+    0.34
+   ],
+   "cameras": 3
+  },
+  {
+   "room": "tidy",
+   "quality": "blurry",
+   "layout": 15,
+   "item": "chair",
+   "result": "right place",
+   "error_cm": 13.0,
+   "sent_to": [
+    2.61,
+    3.68
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "tidy",
+   "quality": "blurry",
+   "layout": 15,
+   "item": "hat",
+   "result": "right place",
+   "error_cm": 2.5,
+   "sent_to": [
+    0.24,
+    2.59
+   ],
+   "cameras": 3
+  },
+  {
+   "room": "tidy",
+   "quality": "blurry",
+   "layout": 15,
+   "item": "laptop",
+   "result": "right place",
+   "error_cm": 0.9,
+   "sent_to": [
+    2.18,
+    1.08
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "cluttered",
+   "quality": "blurry",
+   "layout": 15,
+   "item": "backpack",
+   "result": "correctly said no",
+   "error_cm": null,
+   "sent_to": null,
+   "cameras": 0
+  },
+  {
+   "room": "cluttered",
+   "quality": "blurry",
+   "layout": 15,
+   "item": "suitcase",
+   "result": "right place",
+   "error_cm": 3.0,
+   "sent_to": [
+    1.38,
+    0.34
+   ],
+   "cameras": 3
+  },
+  {
+   "room": "cluttered",
+   "quality": "blurry",
+   "layout": 15,
+   "item": "chair",
+   "result": "right place",
+   "error_cm": 12.9,
+   "sent_to": [
+    2.61,
+    3.68
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "cluttered",
+   "quality": "blurry",
+   "layout": 15,
+   "item": "hat",
+   "result": "right place",
+   "error_cm": 2.6,
+   "sent_to": [
+    0.24,
+    2.59
+   ],
+   "cameras": 3
+  },
+  {
+   "room": "cluttered",
+   "quality": "blurry",
+   "layout": 15,
+   "item": "laptop",
+   "result": "right place",
+   "error_cm": 2.4,
+   "sent_to": [
+    2.16,
+    1.08
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "tidy",
+   "quality": "blurry",
+   "layout": 16,
+   "item": "backpack",
+   "result": "right place",
+   "error_cm": 2.0,
+   "sent_to": [
+    1.82,
+    1.08
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "tidy",
+   "quality": "blurry",
+   "layout": 16,
+   "item": "suitcase",
+   "result": "correctly said no",
+   "error_cm": null,
+   "sent_to": null,
+   "cameras": 0
+  },
+  {
+   "room": "tidy",
+   "quality": "blurry",
+   "layout": 16,
+   "item": "chair",
+   "result": "declined",
+   "error_cm": null,
+   "sent_to": null,
+   "cameras": 4
+  },
+  {
+   "room": "tidy",
+   "quality": "blurry",
+   "layout": 16,
+   "item": "hat",
+   "result": "right place",
+   "error_cm": 1.3,
+   "sent_to": [
+    4.0,
+    0.41
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "tidy",
+   "quality": "blurry",
+   "layout": 16,
+   "item": "laptop",
+   "result": "right place",
+   "error_cm": 0.5,
+   "sent_to": [
+    1.18,
+    3.02
+   ],
+   "cameras": 3
+  },
+  {
+   "room": "cluttered",
+   "quality": "blurry",
+   "layout": 16,
+   "item": "backpack",
+   "result": "right place",
+   "error_cm": 2.0,
+   "sent_to": [
+    1.82,
+    1.08
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "cluttered",
+   "quality": "blurry",
+   "layout": 16,
+   "item": "suitcase",
+   "result": "correctly said no",
+   "error_cm": null,
+   "sent_to": null,
+   "cameras": 3
+  },
+  {
+   "room": "cluttered",
+   "quality": "blurry",
+   "layout": 16,
+   "item": "chair",
+   "result": "declined",
+   "error_cm": null,
+   "sent_to": null,
+   "cameras": 4
+  },
+  {
+   "room": "cluttered",
+   "quality": "blurry",
+   "layout": 16,
+   "item": "hat",
+   "result": "right place",
+   "error_cm": 2.4,
+   "sent_to": [
+    4.01,
+    0.4
+   ],
+   "cameras": 3
+  },
+  {
+   "room": "cluttered",
+   "quality": "blurry",
+   "layout": 16,
+   "item": "laptop",
+   "result": "right place",
+   "error_cm": 0.5,
+   "sent_to": [
+    1.18,
+    3.02
+   ],
+   "cameras": 3
+  },
+  {
+   "room": "tidy",
+   "quality": "blurry",
+   "layout": 17,
+   "item": "backpack",
+   "result": "declined",
+   "error_cm": null,
+   "sent_to": null,
+   "cameras": 2
+  },
+  {
+   "room": "tidy",
+   "quality": "blurry",
+   "layout": 17,
+   "item": "suitcase",
+   "result": "right place",
+   "error_cm": 0.8,
+   "sent_to": [
+    3.69,
+    3.46
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "tidy",
+   "quality": "blurry",
+   "layout": 17,
+   "item": "chair",
+   "result": "correctly said no",
+   "error_cm": null,
+   "sent_to": null,
+   "cameras": 0
+  },
+  {
+   "room": "tidy",
+   "quality": "blurry",
+   "layout": 17,
+   "item": "hat",
+   "result": "right place",
+   "error_cm": 0.3,
+   "sent_to": [
+    0.85,
+    2.95
+   ],
+   "cameras": 2
+  },
+  {
+   "room": "tidy",
+   "quality": "blurry",
+   "layout": 17,
+   "item": "laptop",
+   "result": "right place",
+   "error_cm": 1.1,
+   "sent_to": [
+    4.17,
+    0.5
+   ],
+   "cameras": 3
+  },
+  {
+   "room": "cluttered",
+   "quality": "blurry",
+   "layout": 17,
+   "item": "backpack",
+   "result": "declined",
+   "error_cm": null,
+   "sent_to": null,
+   "cameras": 2
+  },
+  {
+   "room": "cluttered",
+   "quality": "blurry",
+   "layout": 17,
+   "item": "suitcase",
+   "result": "right place",
+   "error_cm": 0.7,
+   "sent_to": [
+    3.69,
+    3.46
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "cluttered",
+   "quality": "blurry",
+   "layout": 17,
+   "item": "chair",
+   "result": "correctly said no",
+   "error_cm": null,
+   "sent_to": null,
+   "cameras": 0
+  },
+  {
+   "room": "cluttered",
+   "quality": "blurry",
+   "layout": 17,
+   "item": "hat",
+   "result": "right place",
+   "error_cm": 0.3,
+   "sent_to": [
+    0.85,
+    2.95
+   ],
+   "cameras": 2
+  },
+  {
+   "room": "cluttered",
+   "quality": "blurry",
+   "layout": 17,
+   "item": "laptop",
+   "result": "right place",
+   "error_cm": 1.2,
+   "sent_to": [
+    4.17,
+    0.5
+   ],
+   "cameras": 3
+  },
+  {
+   "room": "tidy",
+   "quality": "blurry",
+   "layout": 18,
+   "item": "backpack",
+   "result": "right place",
+   "error_cm": 1.9,
+   "sent_to": [
+    1.94,
+    1.17
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "tidy",
+   "quality": "blurry",
+   "layout": 18,
+   "item": "suitcase",
+   "result": "right place",
+   "error_cm": 1.7,
+   "sent_to": [
+    4.23,
+    3.18
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "tidy",
+   "quality": "blurry",
+   "layout": 18,
+   "item": "chair",
+   "result": "declined",
+   "error_cm": null,
+   "sent_to": null,
+   "cameras": 4
+  },
+  {
+   "room": "tidy",
+   "quality": "blurry",
+   "layout": 18,
+   "item": "hat",
+   "result": "correctly said no",
+   "error_cm": null,
+   "sent_to": null,
+   "cameras": 0
+  },
+  {
+   "room": "tidy",
+   "quality": "blurry",
+   "layout": 18,
+   "item": "laptop",
+   "result": "right place",
+   "error_cm": 2.2,
+   "sent_to": [
+    0.2,
+    1.82
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "cluttered",
+   "quality": "blurry",
+   "layout": 18,
+   "item": "backpack",
+   "result": "right place",
+   "error_cm": 1.8,
+   "sent_to": [
+    1.94,
+    1.17
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "cluttered",
+   "quality": "blurry",
+   "layout": 18,
+   "item": "suitcase",
+   "result": "right place",
+   "error_cm": 1.5,
+   "sent_to": [
+    4.23,
+    3.19
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "cluttered",
+   "quality": "blurry",
+   "layout": 18,
+   "item": "chair",
+   "result": "right place",
+   "error_cm": 9.0,
+   "sent_to": [
+    2.22,
+    2.67
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "cluttered",
+   "quality": "blurry",
+   "layout": 18,
+   "item": "hat",
+   "result": "correctly said no",
+   "error_cm": null,
+   "sent_to": null,
+   "cameras": 0
+  },
+  {
+   "room": "cluttered",
+   "quality": "blurry",
+   "layout": 18,
+   "item": "laptop",
+   "result": "right place",
+   "error_cm": 2.1,
+   "sent_to": [
+    0.2,
+    1.83
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "tidy",
+   "quality": "blurry",
+   "layout": 19,
+   "item": "backpack",
+   "result": "declined",
+   "error_cm": null,
+   "sent_to": null,
+   "cameras": 1
+  },
+  {
+   "room": "tidy",
+   "quality": "blurry",
+   "layout": 19,
+   "item": "suitcase",
+   "result": "right place",
+   "error_cm": 1.8,
+   "sent_to": [
+    3.98,
+    3.59
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "tidy",
+   "quality": "blurry",
+   "layout": 19,
+   "item": "chair",
+   "result": "right place",
+   "error_cm": 11.2,
+   "sent_to": [
+    3.45,
+    2.87
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "tidy",
+   "quality": "blurry",
+   "layout": 19,
+   "item": "hat",
+   "result": "right place",
+   "error_cm": 1.3,
+   "sent_to": [
+    0.84,
+    3.3
+   ],
+   "cameras": 3
+  },
+  {
+   "room": "tidy",
+   "quality": "blurry",
+   "layout": 19,
+   "item": "laptop",
+   "result": "correctly said no",
+   "error_cm": null,
+   "sent_to": null,
+   "cameras": 0
+  },
+  {
+   "room": "cluttered",
+   "quality": "blurry",
+   "layout": 19,
+   "item": "backpack",
+   "result": "declined",
+   "error_cm": null,
+   "sent_to": null,
+   "cameras": 1
+  },
+  {
+   "room": "cluttered",
+   "quality": "blurry",
+   "layout": 19,
+   "item": "suitcase",
+   "result": "right place",
+   "error_cm": 2.0,
+   "sent_to": [
+    3.98,
+    3.6
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "cluttered",
+   "quality": "blurry",
+   "layout": 19,
+   "item": "chair",
+   "result": "right place",
+   "error_cm": 13.0,
+   "sent_to": [
+    3.44,
+    2.83
+   ],
+   "cameras": 4
+  },
+  {
+   "room": "cluttered",
+   "quality": "blurry",
+   "layout": 19,
+   "item": "hat",
+   "result": "right place",
+   "error_cm": 1.5,
+   "sent_to": [
+    0.84,
+    3.29
+   ],
+   "cameras": 3
+  },
+  {
+   "room": "cluttered",
+   "quality": "blurry",
+   "layout": 19,
+   "item": "laptop",
+   "result": "correctly said no",
+   "error_cm": null,
+   "sent_to": null,
+   "cameras": 0
+  }
+ ]
+}

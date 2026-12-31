@@ -85,7 +85,8 @@ class PerceptionPipeline:
         tracker = ObjectTracker(estimator=config.estimator(), config=tracker_config,
                                 id_prefix=f"track{run}")
         for item in config.items:
-            tracker.register_item(item.item_id, item.label, unique_in_home=item.unique_in_home)
+            tracker.register_item(item.item_id, item.label, unique_in_home=item.unique_in_home,
+                                  size_m=item.size_m)
             store.register_item(item.item_id, item.label, item.display_name, aliases=item.aliases)
         return cls(detector, tracker, store, [item.item_id for item in config.items])
 

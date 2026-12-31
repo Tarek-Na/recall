@@ -9,7 +9,8 @@ set -u
 # WSL2: render through the Windows GPU (Direct3D 12) instead of Mesa's CPU
 # renderer, which otherwise starves Nav2 of CPU while Gazebo draws.
 if [ -e /dev/dxg ]; then
-  export GALLIUM_DRIVER=d3d12
+  # If that is slow (real-time factor far below 1), try GALLIUM_DRIVER=llvmpipe.
+  export GALLIUM_DRIVER="${GALLIUM_DRIVER:-d3d12}"
 fi
 
 x=3.2; y=2.4; yaw=0.0

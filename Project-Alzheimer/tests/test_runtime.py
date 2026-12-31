@@ -127,6 +127,39 @@ class TestPipeline:
             in glasses.describe()
         assert report.unidentified_tracks == 1 and len(report.cameras_used) == 4
 
+    @pytest.mark.parametrize("first_size", [0.15, 0.6])
+    def test_size_check_keeps_a_whole_item_bound_when_partly_hidden(self, pinhole_room, first_size):
+        room = pinhole_room
+        config = _config(room)
+        config.items = [ItemConfig("case", "suitcase", "my suitcase", unique_in_home=True,
+                                   size_m=(0.6, 0.4, 0.2))]
+        position = room.point_on("coffee_table", 0.5, 0.5)
+        obj = SceneObject("case", "suitcase", position, size_m=first_size)
+        detector = MockDetector(cameras=room.cameras, objects=[obj], perfect=True)
+        clock = ManualClock(START)
+        store = ItemStore(clock=clock)
+        pipeline = PerceptionPipeline.from_config(config, detector, store)
+        frames = self._frames(room)
+        for _ in range(6):
+            pipeline.step(frames, clock.now())
+            clock.advance(1.0)
+        if first_size == 0.15:
+            assert store.where_is("case").status == "unknown"
+            assert not pipeline.tracker.reportable_tracks
+            return
+
+        track = pipeline.tracker.track_for_item("case")
+        assert track is not None and store.where_is("case").status == "visible"
+        largest = track.largest_view_m
+        detector.set_objects([SceneObject("case", "suitcase", position, size_m=0.15)])
+        for _ in range(6):
+            report = pipeline.step(frames, clock.now())
+            assert "case disappeared" not in report.events
+            assert pipeline.tracker.track_for_item("case") is track
+            clock.advance(1.0)
+        assert track.largest_view_m == largest
+        assert store.where_is("case").status == "visible"
+
     def test_objects_that_leave_are_recorded_as_gone(self, pinhole_room):
         clock = ManualClock(START)
         store = ItemStore(clock=clock)

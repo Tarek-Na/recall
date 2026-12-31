@@ -16,6 +16,7 @@ cd "$HERE/build/$CAMERA_SCENE"
 rm -f images/*.png
 gz sim -r -s --headless-rendering "$PWD/cameras.sdf" > /tmp/cameras_gz.log 2>&1 & pids+=($!)
 ros2 run ros_gz_bridge parameter_bridge \
+  /clock@rosgraph_msgs/msg/Clock[gz.msgs.Clock \
   /cameras/trigger@std_msgs/msg/Bool]gz.msgs.Boolean \
   /cam_sw/image@sensor_msgs/msg/Image[gz.msgs.Image \
   /cam_se/image@sensor_msgs/msg/Image[gz.msgs.Image \

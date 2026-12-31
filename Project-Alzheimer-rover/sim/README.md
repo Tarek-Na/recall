@@ -54,11 +54,23 @@ estimated end poses, and the localization error at the end.
 | `recall_sim.launch.py` | Gazebo, robot spawn, ROS–Gazebo bridge, Nav2, keepout filter, rosbridge (port 9090) |
 | `camera_world.py`, `run_cameras.sh`, `capture_cameras.py`, `locate_phone.py` | The ceiling-camera test with a marked phone |
 | `demo_world.py`, `demo.py`, `fast_owl.py`, `big_world.py` | The full demo, its world, OWLv2 on the CPU through OpenVINO, and random layouts of large items |
+| `benchmark_world.py`, `benchmark.py` | Success rate over random tidy and cluttered layouts |
 | `item_world.py`, `locate_items.py` | The same cameras with OWLv2 and unmarked items |
 | `run_sim.sh`, `stop_sim.sh` | Generate and launch; stop everything |
 | `recall_trip.py` | One trip to a search area, scored against ground truth |
 
 ## The full demo: question to rover
+
+First-time setup, besides `install_wsl.sh` above (the demo expects a WSL
+distribution named `Ubuntu`). From the repository root, in the project
+environment on Windows:
+
+```powershell
+python -m pip install -e ".\Project-Alzheimer[test,models]" -e ".\Project-Alzheimer-assistant[test]" -e ".\Project-Alzheimer-rover[test]" openvino Pillow
+python -c "from huggingface_hub import snapshot_download; snapshot_download('google/owlv2-base-patch16-ensemble', local_dir='Project-Alzheimer/models/owlv2-base-patch16-ensemble')"
+```
+
+Then:
 
 ```bash
 python Project-Alzheimer-rover/sim/demo_world.py                                  # project environment, once
@@ -88,6 +100,40 @@ Three questions in one fixed layout, each asked once:
 Known gaps: perception names no surface for tall items, because it measures
 their middle; the demo looks up what is underneath. Shoes are left out of the
 demo: they sit below the 12 cm lidar, so the robot would not see them.
+
+If the window makes the simulation crawl, start it without `gui:=true` and with
+`GALLIUM_DRIVER=llvmpipe` in front (the processor draws instead of the graphics
+chip), then open the viewer separately with `gz sim -g`. On the development
+laptop that took it from about 0.13 to 0.9 of real time.
+
+## Benchmark: 20 random layouts
+
+```bash
+python Project-Alzheimer-rover/sim/benchmark_world.py                              # project environment
+CAMERA_SCENE=benchmark bash Project-Alzheimer-rover/sim/run_cameras.sh             # ROS 2 / WSL
+python Project-Alzheimer-rover/sim/benchmark.py --json Project-Alzheimer-rover/results/benchmark.json
+```
+
+Each layout is photographed tidy and with ten extra objects and a standing
+person, then scored as clear, dim and blurry photos. One of the five items is
+always missing. This scores where the rover would be sent, not the drive.
+"Right" is within 20 cm. Recognition takes about an hour on the laptop CPU.
+
+| Room | Photos | Right, no size check | Right, with it | Sent for a missing item, before | After |
+|---|---|---:|---:|---:|---:|
+| Tidy | clear | 72/80 | 74/80 | 0/20 | 0/20 |
+| Tidy | dim | 72/80 | 73/80 | 0/20 | 0/20 |
+| Tidy | blurry | 65/80 | 66/80 | 0/20 | 0/20 |
+| Cluttered | clear | 57/80 | 73/80 | 4/20 | 0/20 |
+| Cluttered | dim | 61/80 | 69/80 | 1/20 | 0/20 |
+| Cluttered | blurry | 57/80 | 71/80 | 3/20 | 0/20 |
+
+An item that was present was never put in the wrong place; the rest were
+declined. The size check (`size_m` in the room file) sets aside objects far too
+small to be the item: a lunch box and a toy box had been taken for the suitcase.
+Its 70% limit was chosen on these same scenes, so the "with" columns are
+optimistic until it is tried on new layouts. The three photo qualities reuse the
+same 20 layouts, so they are not independent.
 
 ## Results so far (simulation only)
 
