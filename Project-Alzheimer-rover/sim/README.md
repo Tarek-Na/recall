@@ -1,0 +1,158 @@
+# Gazebo + Nav2 simulation of the rover
+
+A higher-fidelity check on the kinematic simulator in `rover/mission.py`. The
+same room file drives both, and both use the same stand-off planner
+(`Mission.plan`). This simulation adds what the kinematic one assumes away:
+
+| | Kinematic (`rover/mission.py`) | Gazebo + Nav2 (this folder) |
+|---|---|---|
+| Robot position | known exactly | estimated by AMCL from a simulated lidar and drifting wheel odometry |
+| Robot shape | point (grid inflated by the radius) | 0.21 × 0.17 m box with mass |
+| Motion | constant speed, instant start and stop | Nav2 MPPI controller, acceleration limits, 10 Hz control |
+| Obstacles | furniture rectangles | rendered furniture: table legs and tops, solid sideboard and counter |
+| Path | A* on a 2.5 cm grid | Nav2 planner and costmaps, keepout mask for furniture |
+| Arrival | when the planned point is reached | when Nav2's goal checker accepts its *own estimate* of the pose |
+
+Scoring always uses Gazebo's ground-truth pose, which the robot never sees.
+That is the point: a robot that believes it arrived somewhere it did not is
+exactly the "confident wrong location" the project must avoid.
+
+## Stack
+
+ROS 2 Jazzy, Gazebo Harmonic (8.x) through `ros_gz`, Nav2 and rosbridge, on
+Ubuntu 24.04 (native or WSL2).
+
+```bash
+# once, as root (WSL: wsl -d Ubuntu -u root -- bash ...)
+bash Project-Alzheimer-rover/sim/install_wsl.sh
+
+# start (headless; add gui:=true for the Gazebo window)
+bash Project-Alzheimer-rover/sim/run_sim.sh
+# wait for "Managed nodes are active" three times in the log, then:
+source /opt/ros/jazzy/setup.bash
+python3 Project-Alzheimer-rover/sim/recall_trip.py --centre 1.2 3.1 --surface coffee_table --item remote_tv
+
+# stop everything, including a Gazebo server that outlived its launch
+bash Project-Alzheimer-rover/sim/stop_sim.sh
+```
+
+`recall_trip.py` prints one JSON object: status, whether the arrival counts as
+correct (same rule as `evaluate_guidance.py`: within 1 m of the item and
+facing it within 30°), simulated duration, path length, goal, true and
+estimated end poses, and the localization error at the end.
+
+## Files
+
+| File | Role |
+|---|---|
+| `generate_world.py` | Room file → `build/room.sdf` (Gazebo world), `build/room_scan_map` (what a 12 cm lidar sees: walls, solid furniture, table legs; used by AMCL and the planner) and `build/room_map` (every furniture footprint; the Nav2 keepout mask) |
+| `models/mentorpi/model.sdf` | Simplified MentorPi M1: chassis, 360° 12 m lidar at 0.12 m, holonomic velocity control, exact odometry (`/odom_exact`), ground-truth pose publisher |
+| `drifting_odom.py` | Adds systematic scale and yaw error plus random slip to `/odom_exact`, giving the `/odom` the robot uses. Launch argument `seed:=N` changes the slip |
+| `cmd_watchdog.py` | Halts the robot when Nav2's commands stop arriving |
+| `route_room.json` | One stop per furniture surface, for `recall_trip.py --route` |
+| `make_nav2_params.py` | Nav2 parameters from the installed release's defaults, with this robot's limits (0.2 m/s, 1 rad/s, radius 0.14 m) and AMCL's omnidirectional motion model |
+| `recall_sim.launch.py` | Gazebo, robot spawn, ROS–Gazebo bridge, Nav2, keepout filter, rosbridge (port 9090) |
+| `camera_world.py`, `run_cameras.sh`, `capture_cameras.py`, `locate_phone.py` | The ceiling-camera test |
+| `run_sim.sh`, `stop_sim.sh` | Generate and launch; stop everything |
+| `recall_trip.py` | One trip to a search area, scored against ground truth |
+
+## Results so far (simulation only)
+
+**Driving** (`results/sim_route.json`): three laps of four stops from a cold
+start, 12 of 12 correct, no contact, true position error 5-12 cm at arrival,
+centre never closer than 18 cm to furniture or a wall. One seed, one room.
+
+**Being lost.** `recall_trip.py` compares the lidar with the map at the robot's
+own estimate before moving, while driving and on arrival
+(`rover/localization.py`, `results/LOCALIZATION_CHECK.md`). `--mislead DX DY
+DEG` shifts the robot's belief to test it. A 0.6 m error across the room was
+refused before moving. **A 1 m error along a wall was not caught**: the scan
+still fitted 64% against a 60% cutoff, and the robot drove into a no-go area.
+
+## Ceiling cameras
+
+Does the real perception pipeline find a phone it is only shown in pictures?
+
+```bash
+python Project-Alzheimer-rover/sim/camera_world.py --width 3840   # project environment
+bash Project-Alzheimer-rover/sim/run_cameras.sh                   # ROS 2 / WSL
+python Project-Alzheimer-rover/sim/locate_phone.py                # project environment
+```
+
+Four cameras at the calibrated poses photograph a phone with a printed 55 mm
+marker, plus an unmarked lookalike, at 24 random spots. Images go through the
+production marker reader, triangulation, tracker and item store. The true
+position is used only for scoring.
+
+| Images | Found | Coffee table | Dining table | Sideboard | Counter | Median / worst error | Wrong place |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 2560 x 1440 | 8 of 24 | 1/6 | 1/6 | 6/6 | 0/6 | 0.5 / 0.8 mm | 0 |
+| 3840 x 2160 | 17 of 24 | 6/6 | 4/6 | 6/6 | 1/6 | 0.4 / 0.7 mm | 0 |
+
+At 1440p the marker was read in 21 of 22 views where it spanned 18 px or more,
+and in 8 of 70 smaller ones, so image resolution decides whether the phone is
+found. The counter stays a blind spot. With fewer than two readings the system
+answered that it did not know.
+
+The error figures are **not** real-world accuracy: calibration is perfect, the
+lens has no distortion or blur, and the phone always lies face up.
+
+## Connecting Claude (MCP)
+
+rosbridge listens on `ws://localhost:9090`; WSL2 forwards it to Windows.
+`ros-mcp-server` (robotmcp, Apache-2.0, reviewed at commit `476591a`) is
+installed in its own environment at `C:\Users\User\tools\ros-mcp-server` and
+registered in the repository's `.mcp.json` (ignored by git) as server `ros`.
+It loads when a Claude Code session starts; approve it when asked. Its tools
+can list and echo topics, call services and send actions such as Nav2
+`NavigateToPose` goals. It can also publish velocity commands, which is
+harmless here but must be used with care on the real robot.
+
+## Lessons from bringing it up
+
+Each of these failed silently or misleadingly first:
+
+- **One map for localization and keepout is wrong.** The lidar at 12 cm sees
+  table legs, not tops. With table footprints drawn solid in AMCL's map, the
+  scans never matched, and one trip "arrived" 2 m from where the robot
+  believed it was. Two maps fix it.
+- **Gazebo's odometry noise setting does not make odometry drift.** It only
+  touches the reported velocity; the position stays exact. `drifting_odom.py`
+  supplies the drift.
+- **AMCL's defaults suit a bigger room.** They correct every 25 cm, assume a
+  20 cm lidar error and treat half of all beams as random. See
+  `make_nav2_params.py` for the values used and what they changed.
+- **Compare poses at the same instant.** An early version of `recall_trip.py`
+  compared a stale estimate with a fresh true pose and reported errors of up
+  to 46 cm that were not there.
+- **A stalled computer must not leave the robot driving.** Gazebo holds the
+  last velocity command forever. Nav2 stalled under load and the robot drove
+  into a wall. `cmd_watchdog.py` now stops it after 0.5 s of silence. The real
+  motor controller needs the same guard.
+- **A real stop is never exactly on target.** Nav2 parked 1 cm inside the
+  planner's safety margin, and the planner then refused every later trip. It
+  may now start from inside the margin (`Grid.nearest_free`).
+- **Nav2's default velocity smoother allows no lateral acceleration**, which
+  silently turns a mecanum robot into a differential drive.
+- **Jazzy's default controller is MPPI**, which refuses a control period
+  longer than its model step.
+- **Lifecycle bonds use wall-clock time.** When the simulation falls behind
+  real time, the default 4 s bond timeout shuts the whole stack down mid-trip.
+  The launch sets 20 s.
+- **WSL2 renders on the CPU unless told otherwise.** `run_sim.sh` sets
+  `GALLIUM_DRIVER=d3d12` so the Gazebo window uses the Windows GPU. The
+  user must be in the `render` group.
+
+## Limits
+
+- Drive is holonomic velocity control on the chassis, not simulated mecanum
+  rollers (whose contact is notoriously hard to tune in Gazebo).
+- The development laptop runs the simulation at roughly 0.4× real time
+  headless. All timing in results is simulated time.
+- The MentorPi M1 ships with ROS 2 Humble; this simulation uses Jazzy (the
+  release paired with Ubuntu 24.04 and Gazebo Harmonic). The Nav2 interfaces
+  used here (`NavigateToPose`, AMCL, costmap filters) exist in both, but
+  parameters should be re-checked against Humble before running on the robot.
+- The odometry drift sizes are assumptions, not MentorPi measurements.
+- One room, static furniture, no people. The person-blocking behaviour is still
+  only exercised in the kinematic simulator.

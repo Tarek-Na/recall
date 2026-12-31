@@ -8,6 +8,7 @@ models/
 *.pyo
 *.egg-info/
 build/
+Project-Alzheimer-rover/sim/build/
 dist/
 .ipynb_checkpoints/
 .ruff_cache/

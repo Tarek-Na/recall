@@ -322,3 +322,58 @@ def test_invalid_start_heading_refuses_without_motion(mission, yaw):
     result = mission.run(area((1.2, 3.1)), DOCK, start_yaw_rad=yaw)
     assert result.status == REFUSED
     assert result.trajectory == result.headings == [] and result.yaw_rad is None
+
+
+def test_it_can_leave_after_stopping_slightly_inside_the_safety_margin(room, mission):
+    # Seen in the Gazebo simulation: the robot stopped 1 cm inside the margin
+    # by the kitchen counter and every later trip was refused.
+    counter = next(p for p in room.furniture if p.name == "kitchen_counter")
+    start = (4.25, counter.y_bounds[1] + 0.17)
+    assert not mission.grid.is_free(mission.grid.cell(start))
+    result = mission.run(area((1.2, 3.1)), start_xy=start)
+    assert result.status == ARRIVED
+    for _, x, y in result.trajectory:
+        assert all(p.distance(x, y) >= 0.14 for p in room.furniture)
+
+
+def test_it_still_refuses_to_start_touching_furniture(room, mission):
+    counter = next(p for p in room.furniture if p.name == "kitchen_counter")
+    result = mission.run(area((1.2, 3.1)), start_xy=(4.25, counter.y_bounds[1] + 0.10))
+    assert result.status == REFUSED and "start position" in result.reason
+
+
+def test_the_simulated_robot_stops_when_commands_stop():
+    from pathlib import Path
+
+    source = (Path(__file__).resolve().parents[1] / "sim" / "cmd_watchdog.py").read_text(encoding="utf-8")
+    space = {}
+    exec(source[source.index("class Watchdog"):source.index("class CommandWatchdog")], space)
+    dog = space["Watchdog"](timeout_s=0.5)
+    assert not dog.tick(0.0)  # never commanded: nothing to stop
+    dog.command()
+    assert not dog.tick(0.4)
+    dog.command()  # a fresh command restarts the clock
+    assert not dog.tick(0.8)
+    assert dog.tick(1.0)  # silence: stop, once
+    assert not dog.tick(1.1)
+    dog.command()  # and drive again when commands return
+    assert not dog.tick(1.5) and dog.tick(1.7)
+
+
+def test_simulated_odometry_drifts_but_starts_exact():
+    from pathlib import Path
+
+    source = (Path(__file__).resolve().parents[1] / "sim" / "drifting_odom.py").read_text(encoding="utf-8")
+    # Only the ROS-free model is tested here: ROS is not installed on Windows.
+    body = source[source.index("class DriftModel"):source.index("class DriftingOdometry")]
+    space = {"math": math, "random": __import__("random")}
+    exec(body, space)
+    exact = space["DriftModel"](scale_x=0, scale_y=0, yaw_per_m=0, slip=0, yaw_slip=0)
+    drifting = space["DriftModel"](seed=1)
+    for step in range(101):
+        pose = (3.2 - 0.02 * step, 2.4, 0.0)
+        clean, noisy = exact.update(*pose), drifting.update(*pose)
+        if step == 0:
+            assert clean == noisy == (0.0, 0.0, 0.0)
+    assert math.dist(clean[:2], (-2.0, 0.0)) < 1e-9
+    assert 0.01 < math.dist(noisy[:2], clean[:2]) < 0.2

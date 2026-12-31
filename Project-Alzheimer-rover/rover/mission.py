@@ -121,7 +121,9 @@ class Mission:
         if isinstance(planned, MissionResult):
             return planned
         goal, path, grid = planned
-        waypoints = [tuple(start_xy)] + [grid.centre(c) for c in path[1:]]
+        # Starting inside the safety margin, leave it before following the path.
+        first = 0 if path[0] != grid.cell(start_xy) else 1
+        waypoints = [tuple(start_xy)] + [grid.centre(c) for c in path[first:]]
         if len(path) == 1 and waypoints[0] != goal.xy:
             waypoints.append(goal.xy)
         trajectory, headings, waited, status, reason = self._drive(
@@ -173,8 +175,8 @@ class Mission:
 
         nearest = max(float(radius), self.config.standoff.min_standoff_m)
         grid = self.grid.without_disc(centre, nearest + _KEEP_OUT_PAD_M)
-        start_cell = self.grid.cell(start_xy)
-        if not self.grid.is_free(start_cell):
+        start_cell = self.grid.nearest_free(start_xy)
+        if start_cell is None:
             return MissionResult(REFUSED, "the robot's start position is not free floor")
         if not grid.is_free(start_cell):
             return MissionResult(REFUSED, "the robot is already inside the search area")

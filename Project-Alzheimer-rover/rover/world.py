@@ -99,6 +99,24 @@ class Grid:
     def centre(self, cell) -> tuple[float, float]:
         return (cell[0] + 0.5) * self.cell_m, (cell[1] + 0.5) * self.cell_m
 
+    def nearest_free(self, xy) -> tuple[int, int] | None:
+        """The free cell to start from when standing at ``xy``.
+
+        A real robot stops a few centimetres off target, possibly inside the
+        safety margin. That is not a collision, so it may leave: the closest
+        free cell within the margin counts as its start. Standing closer to
+        an obstacle than the robot's own radius, or further from free floor
+        than the margin, is still refused.
+        """
+        here = self.cell(xy)
+        if self.is_free(here):
+            return here
+        if self.clearance[here] < ROBOT_RADIUS_M:
+            return None
+        distance = np.where(self.free, np.hypot(self.x - xy[0], self.y - xy[1]), np.inf)
+        i, j = np.unravel_index(np.argmin(distance), distance.shape)
+        return (int(i), int(j)) if distance[i, j] <= SAFETY_MARGIN_M + self.cell_m else None
+
     def is_free(self, cell) -> bool:
         i, j = cell
         return 0 <= i < self.nx and 0 <= j < self.ny and bool(self.free[i, j])

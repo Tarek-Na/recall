@@ -1,7 +1,10 @@
 # Rover: drive near the item, say "around here"
 
 Work-plan item 5 of the Project-Alzheimer system, the robot side. It is a
-**simulation only**: there is no ROS and no real robot yet. The target robot is
+**simulation only**: there is no real robot yet. The `rover` package itself is
+a dependency-light kinematic simulator. A higher-fidelity Gazebo + Nav2
+simulation of the same robot and room, with lidar localization scored against
+ground truth, is in [sim/](sim/README.md). The target robot is
 a Hiwonder MentorPi M1 (mecanum wheels, about 0.21 × 0.17 × 0.15 m,
 Raspberry Pi 5, ROS 2 Humble, lidar).
 

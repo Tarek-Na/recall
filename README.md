@@ -91,7 +91,7 @@ The item reader now preserves the 1280 px stream's minimum contour perimeter in 
 
 If the first pass misses the registered marker, the reader tries a sharpened grayscale image. With 1.2 px blur and seeds 5–9, this recovered two-camera sightings in 14 of 20 initial scenes, up from 5. With 0.55 px blur both methods succeeded in all 20. The extra pass costs processing time when an enrolled marker is absent.
 
-At 2560 × 1440 with 0.55 px blur, the rover completed 20 of 20 stationary trips, 17 of 20 with one camera blocked and 20 of 20 with an unmarked lookalike. It stopped on all 20 moves and all 20 outages. These figures assume a visible, face-up marker and clean surroundings.
+At 2560 × 1440 with 0.55 px blur, the rover completed 20 of 20 stationary trips, 17 of 20 with one camera blocked and 20 of 20 with an unmarked lookalike. It stopped on all 20 moves and all 20 outages. These figures assume a visible, face-up marker and clean surroundings. A stricter Gazebo test, with rendered furniture and random spots instead of surface centres, found the phone in only 8 of 24 cases at 2560 × 1440 and 17 of 24 at 3840 × 2160, never in a wrong place ([details](Project-Alzheimer-rover/sim/README.md#ceiling-cameras)).
 
 Open [Recall.html](Recall.html) and select **Marked phone** to see a trip with a marked phone on the dining table and an unmarked phone on the kitchen counter. The live detector accepts `--item-tag phone_mobile=49` when that marker ID is reserved for the phone. The visible marker and calibrated camera geometry are essential to this mode.
 
