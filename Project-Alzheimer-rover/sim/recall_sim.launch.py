@@ -1,7 +1,7 @@
 """Gazebo Harmonic + Nav2 + rosbridge for the simulated MentorPi in the Recall room.
 
 Start it with run_sim.sh, which first generates the world, map and Nav2
-parameters into sim/build/. Launch arguments: gui (default false), x, y, yaw.
+parameters into sim/build/. Launch arguments: gui (default false), x, y, yaw, guard (default true).
 """
 import os
 
@@ -55,9 +55,10 @@ def generate_launch_description():
                                 "-p", "use_sim_time:=true", "-p", ["seed:=", LaunchConfiguration("seed")]],
                            output="screen")
 
-    # Between Nav2 and the wheels: halts the robot when commands stop arriving.
+    # Between Nav2 and the wheels: check clearance and halt on command silence.
     watchdog = ExecuteProcess(cmd=["python3", os.path.join(HERE, "cmd_watchdog.py"), "--ros-args",
-                                   "-p", "use_sim_time:=true"], output="screen")
+                                   "-p", "use_sim_time:=true", "-p", ["guard:=", LaunchConfiguration("guard")]],
+                              output="screen")
 
     laser_tf = Node(package="tf2_ros", executable="static_transform_publisher", arguments=[
         "--x", "0", "--y", "0", "--z", "0.12", "--frame-id", "base_link", "--child-frame-id", "laser"],
@@ -98,6 +99,7 @@ def generate_launch_description():
 
     return LaunchDescription([
         DeclareLaunchArgument("gui", default_value="false"),
+        DeclareLaunchArgument("guard", default_value="true", choices=["true", "false"]),
         DeclareLaunchArgument("x", default_value="3.2"),
         DeclareLaunchArgument("y", default_value="2.4"),
         DeclareLaunchArgument("yaw", default_value="0.0"),
