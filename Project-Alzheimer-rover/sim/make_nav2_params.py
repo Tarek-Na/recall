@@ -17,7 +17,6 @@ import yaml
 MAX_SPEED_MPS = 0.2
 MAX_YAW_RATE_RPS = 1.0
 ROBOT_RADIUS_M = 0.14
-SAFETY_MARGIN_M = 0.05
 
 
 def default_params():
@@ -99,7 +98,8 @@ def configure(params, start):
                         "use_sim_time": True})
         section.pop("footprint", None)
         inflation = section.setdefault("inflation_layer", {})
-        inflation["inflation_radius"] = ROBOT_RADIUS_M + SAFETY_MARGIN_M + 0.05
+        # Give the planner room for localization error before the lidar guard has to brake.
+        inflation["inflation_radius"] = 0.35
         # Furniture is no-go even where the lidar sees only legs (the rover
         # project's rule): a keepout mask, separate from the localization map.
         section["filters"] = ["keepout_filter"]

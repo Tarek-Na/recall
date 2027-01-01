@@ -1,1137 +1,129 @@
-[
- {
-  "item": "suitcase",
-  "surface": "floor",
-  "centre": [
-   2.84,
-   2.2
-  ],
-  "status": "arrived",
-  "nav2_status": "arrived",
-  "closest_approach_m": 0.256,
-  "scan_agreement": 0.8,
-  "best_elsewhere": 0.714,
-  "near_item": true,
-  "correct": true,
-  "sim_duration_s": 10.12,
-  "path_length_m": 1.747,
-  "start_truth": [
-   0.886,
-   1.814,
-   0.009
-  ],
-  "goal": [
-   2.413,
-   2.562,
-   -0.703
-  ],
-  "end_truth": [
-   2.4067615759310637,
-   2.5789258856605906,
-   -0.7081581493672922
-  ],
-  "end_estimate": [
-   2.37,
-   2.576,
-   -0.711
-  ],
-  "arrival_localization_error_m": 0.037,
-  "rolled_after_arrival_m": 0.001,
-  "goal_position_error_m": 0.017,
-  "goal_heading_error_deg": 0.28,
-  "localization_error_m": 0.037,
-  "localization_heading_error_deg": 0.16,
-  "distance_to_item_m": 0.576,
-  "bearing_to_item_error_deg": 0.6,
-  "true_distance_m": 0.59,
-  "true_bearing_deg": 4.0,
-  "layout": 0
- },
- {
-  "item": "chair",
-  "surface": "floor",
-  "centre": [
-   4.38,
-   1.94
-  ],
-  "status": "arrived",
-  "nav2_status": "arrived",
-  "closest_approach_m": 0.108,
-  "scan_agreement": 0.739,
-  "best_elsewhere": 0.658,
-  "near_item": true,
-  "correct": true,
-  "sim_duration_s": 16.96,
-  "path_length_m": 2.551,
-  "start_truth": [
-   2.407,
-   2.579,
-   -0.708
-  ],
-  "goal": [
-   4.288,
-   1.388,
-   1.405
-  ],
-  "end_truth": [
-   4.291482228779727,
-   1.403290072802693,
-   1.5430390134158223
-  ],
-  "end_estimate": [
-   4.281,
-   1.26,
-   1.497
-  ],
-  "arrival_localization_error_m": 0.143,
-  "rolled_after_arrival_m": 0.0,
-  "goal_position_error_m": 0.016,
-  "goal_heading_error_deg": 7.91,
-  "localization_error_m": 0.143,
-  "localization_heading_error_deg": 2.64,
-  "distance_to_item_m": 0.544,
-  "bearing_to_item_error_deg": 7.77,
-  "true_distance_m": 0.6,
-  "true_bearing_deg": 4.0,
-  "layout": 0
- },
- {
-  "item": "hat",
-  "surface": "sideboard",
-  "centre": [
-   0.22,
-   2.19
-  ],
-  "status": "arrived",
-  "nav2_status": "arrived",
-  "closest_approach_m": 0.114,
-  "scan_agreement": 0.894,
-  "best_elsewhere": 0.733,
-  "near_item": true,
-  "correct": true,
-  "sim_duration_s": 21.71,
-  "path_length_m": 4.24,
-  "start_truth": [
-   4.291,
-   1.403,
-   1.543
-  ],
-  "goal": [
-   0.713,
-   2.188,
-   3.137
-  ],
-  "end_truth": [
-   0.8370103593022095,
-   2.219627576257297,
-   3.134782525035159
-  ],
-  "end_estimate": [
-   0.756,
-   2.197,
-   3.13
-  ],
-  "arrival_localization_error_m": 0.088,
-  "rolled_after_arrival_m": 0.001,
-  "goal_position_error_m": 0.129,
-  "goal_heading_error_deg": 0.1,
-  "localization_error_m": 0.085,
-  "localization_heading_error_deg": 0.27,
-  "distance_to_item_m": 0.618,
-  "bearing_to_item_error_deg": 3.14,
-  "true_distance_m": 0.61,
-  "true_bearing_deg": 2.9,
-  "layout": 0
- },
- {
-  "item": "laptop",
-  "surface": "kitchen_counter",
-  "centre": [
-   3.85,
-   0.29
-  ],
-  "status": "arrived",
-  "nav2_status": "arrived",
-  "closest_approach_m": 0.107,
-  "scan_agreement": 0.883,
-  "best_elsewhere": 0.75,
-  "near_item": true,
-  "correct": true,
-  "sim_duration_s": 36.36,
-  "path_length_m": 4.92,
-  "start_truth": [
-   0.837,
-   2.22,
-   3.135
-  ],
-  "goal": [
-   3.388,
-   0.288,
-   0.005
-  ],
-  "end_truth": [
-   3.3096575038257536,
-   0.3413348013177491,
-   0.06133688778682366
-  ],
-  "end_estimate": [
-   3.342,
-   0.299,
-   0.088
-  ],
-  "arrival_localization_error_m": 0.055,
-  "rolled_after_arrival_m": 0.0,
-  "goal_position_error_m": 0.095,
-  "goal_heading_error_deg": 3.2,
-  "localization_error_m": 0.054,
-  "localization_heading_error_deg": 1.51,
-  "distance_to_item_m": 0.543,
-  "bearing_to_item_error_deg": 8.94,
-  "true_distance_m": 0.55,
-  "true_bearing_deg": 6.0,
-  "layout": 0
- },
- {
-  "item": "backpack",
-  "surface": "floor",
-  "centre": [
-   4.59,
-   3.66
-  ],
-  "status": "arrived",
-  "nav2_status": "arrived",
-  "closest_approach_m": 0.322,
-  "scan_agreement": 0.806,
-  "best_elsewhere": 0.733,
-  "near_item": true,
-  "correct": true,
-  "sim_duration_s": 5.47,
-  "path_length_m": 0.776,
-  "start_truth": [
-   3.292,
-   3.298,
-   1.659
-  ],
-  "goal": [
-   4.088,
-   3.413,
-   0.458
-  ],
-  "end_truth": [
-   4.053675243857269,
-   3.418796818611834,
-   0.44021314380745596
-  ],
-  "end_estimate": [
-   4.045,
-   3.411,
-   0.445
-  ],
-  "arrival_localization_error_m": 0.013,
-  "rolled_after_arrival_m": 0.0,
-  "goal_position_error_m": 0.034,
-  "goal_heading_error_deg": 1.0,
-  "localization_error_m": 0.012,
-  "localization_heading_error_deg": 0.3,
-  "distance_to_item_m": 0.588,
-  "bearing_to_item_error_deg": 1.01,
-  "true_distance_m": 0.57,
-  "true_bearing_deg": 2.6,
-  "layout": 1
- },
- {
-  "item": "chair",
-  "surface": "floor",
-  "centre": [
-   4.47,
-   2.18
-  ],
-  "status": "arrived",
-  "nav2_status": "arrived",
-  "closest_approach_m": 0.165,
-  "scan_agreement": 0.758,
-  "best_elsewhere": 0.689,
-  "near_item": true,
-  "correct": true,
-  "sim_duration_s": 7.34,
-  "path_length_m": 1.132,
-  "start_truth": [
-   4.054,
-   3.419,
-   0.44
-  ],
-  "goal": [
-   3.913,
-   2.238,
-   -0.103
-  ],
-  "end_truth": [
-   3.9204344758899903,
-   2.315184813850164,
-   -0.11561047239189343
-  ],
-  "end_estimate": [
-   3.883,
-   2.279,
-   -0.115
-  ],
-  "arrival_localization_error_m": 0.054,
-  "rolled_after_arrival_m": 0.002,
-  "goal_position_error_m": 0.078,
-  "goal_heading_error_deg": 0.74,
-  "localization_error_m": 0.052,
-  "localization_heading_error_deg": 0.05,
-  "distance_to_item_m": 0.566,
-  "bearing_to_item_error_deg": 7.2,
-  "true_distance_m": 0.65,
-  "true_bearing_deg": 14.4,
-  "layout": 1
- },
- {
-  "item": "hat",
-  "surface": "dining_table",
-  "centre": [
-   2.45,
-   1.5
-  ],
-  "status": "arrived",
-  "nav2_status": "arrived",
-  "closest_approach_m": 0.165,
-  "scan_agreement": 0.897,
-  "best_elsewhere": 0.697,
-  "near_item": true,
-  "correct": true,
-  "sim_duration_s": 8.42,
-  "path_length_m": 1.43,
-  "start_truth": [
-   3.92,
-   2.315,
-   -0.116
-  ],
-  "goal": [
-   2.438,
-   2.013,
-   -1.546
-  ],
-  "end_truth": [
-   2.526089884214019,
-   2.0600675532430905,
-   -1.5588201985386
-  ],
-  "end_estimate": [
-   2.484,
-   2.033,
-   -1.57
-  ],
-  "arrival_localization_error_m": 0.06,
-  "rolled_after_arrival_m": 0.001,
-  "goal_position_error_m": 0.101,
-  "goal_heading_error_deg": 0.71,
-  "localization_error_m": 0.05,
-  "localization_heading_error_deg": 0.67,
-  "distance_to_item_m": 0.565,
-  "bearing_to_item_error_deg": 8.42,
-  "true_distance_m": 0.55,
-  "true_bearing_deg": 7.3,
-  "layout": 1
- },
- {
-  "item": "laptop",
-  "surface": "kitchen_counter",
-  "centre": [
-   4.64,
-   0.47
-  ],
-  "status": "collided",
-  "nav2_status": "cancelled",
-  "closest_approach_m": 0.085,
-  "scan_agreement": 0.794,
-  "best_elsewhere": 0.622,
-  "near_item": false,
-  "correct": false,
-  "sim_duration_s": 17.24,
-  "path_length_m": 1.585,
-  "start_truth": [
-   2.526,
-   2.06,
-   -1.559
-  ],
-  "goal": [
-   4.638,
-   1.012,
-   -1.566
-  ],
-  "end_truth": [
-   3.891562882417954,
-   1.7524679021124967,
-   0.6885768043745231
-  ],
-  "end_estimate": [
-   3.868,
-   1.68,
-   0.669
-  ],
-  "arrival_localization_error_m": 0.068,
-  "rolled_after_arrival_m": 0.005,
-  "goal_position_error_m": 1.051,
-  "goal_heading_error_deg": 129.19,
-  "localization_error_m": 0.076,
-  "localization_heading_error_deg": 1.12,
-  "distance_to_item_m": 1.485,
-  "bearing_to_item_error_deg": 99.19,
-  "true_distance_m": 1.47,
-  "true_bearing_deg": 99.6,
-  "layout": 1
- },
- {
-  "item": "backpack",
-  "surface": "kitchen_counter",
-  "centre": [
-   3.84,
-   0.55
-  ],
-  "status": "arrived",
-  "nav2_status": "arrived",
-  "closest_approach_m": 0.264,
-  "scan_agreement": 0.928,
-  "best_elsewhere": 0.728,
-  "near_item": true,
-  "correct": true,
-  "sim_duration_s": 5.36,
-  "path_length_m": 0.558,
-  "start_truth": [
-   3.132,
-   1.092,
-   3.004
-  ],
-  "goal": [
-   3.388,
-   0.537,
-   0.028
-  ],
-  "end_truth": [
-   3.3364082629575913,
-   0.5887980208520164,
-   -0.05979631092818722
-  ],
-  "end_estimate": [
-   3.345,
-   0.547,
-   -0.042
-  ],
-  "arrival_localization_error_m": 0.039,
-  "rolled_after_arrival_m": 0.0,
-  "goal_position_error_m": 0.072,
-  "goal_heading_error_deg": 5.01,
-  "localization_error_m": 0.043,
-  "localization_heading_error_deg": 1.03,
-  "distance_to_item_m": 0.505,
-  "bearing_to_item_error_deg": 0.98,
-  "true_distance_m": 0.53,
-  "true_bearing_deg": 1.3,
-  "layout": 2
- },
- {
-  "item": "suitcase",
-  "surface": "floor",
-  "centre": [
-   2.68,
-   2.45
-  ],
-  "status": "arrived",
-  "nav2_status": "arrived",
-  "closest_approach_m": 0.233,
-  "scan_agreement": 0.853,
-  "best_elsewhere": 0.672,
-  "near_item": true,
-  "correct": true,
-  "sim_duration_s": 13.21,
-  "path_length_m": 2.522,
-  "start_truth": [
-   3.336,
-   0.589,
-   -0.06
-  ],
-  "goal": [
-   2.838,
-   2.988,
-   -1.856
-  ],
-  "end_truth": [
-   2.8758947019194667,
-   2.9923808937738903,
-   -1.908861327044646
-  ],
-  "end_estimate": [
-   2.86,
-   2.98,
-   -1.908
-  ],
-  "arrival_localization_error_m": 0.022,
-  "rolled_after_arrival_m": 0.001,
-  "goal_position_error_m": 0.039,
-  "goal_heading_error_deg": 3.04,
-  "localization_error_m": 0.02,
-  "localization_heading_error_deg": 0.07,
-  "distance_to_item_m": 0.577,
-  "bearing_to_item_error_deg": 0.49,
-  "true_distance_m": 0.59,
-  "true_bearing_deg": 1.9,
-  "layout": 2
- },
- {
-  "item": "hat",
-  "surface": "sideboard",
-  "centre": [
-   0.23,
-   2.52
-  ],
-  "status": "arrived",
-  "nav2_status": "arrived",
-  "closest_approach_m": 0.214,
-  "scan_agreement": 0.892,
-  "best_elsewhere": 0.764,
-  "near_item": true,
-  "correct": true,
-  "sim_duration_s": 12.53,
-  "path_length_m": 2.329,
-  "start_truth": [
-   2.876,
-   2.992,
-   -1.909
-  ],
-  "goal": [
-   0.713,
-   2.388,
-   2.874
-  ],
-  "end_truth": [
-   0.8626687605362937,
-   2.3815778325018715,
-   2.85934628967923
-  ],
-  "end_estimate": [
-   0.749,
-   2.374,
-   2.858
-  ],
-  "arrival_localization_error_m": 0.107,
-  "rolled_after_arrival_m": 0.001,
-  "goal_position_error_m": 0.15,
-  "goal_heading_error_deg": 0.82,
-  "localization_error_m": 0.114,
-  "localization_heading_error_deg": 0.08,
-  "distance_to_item_m": 0.648,
-  "bearing_to_item_error_deg": 3.83,
-  "true_distance_m": 0.64,
-  "true_bearing_deg": 4.1,
-  "layout": 2
- },
- {
-  "item": "laptop",
-  "surface": "coffee_table",
-  "centre": [
-   0.83,
-   3.19
-  ],
-  "status": "arrived",
-  "nav2_status": "arrived",
-  "closest_approach_m": 0.195,
-  "scan_agreement": 0.944,
-  "best_elsewhere": 0.753,
-  "near_item": true,
-  "correct": true,
-  "sim_duration_s": 2.92,
-  "path_length_m": 0.089,
-  "start_truth": [
-   0.863,
-   2.382,
-   2.859
-  ],
-  "goal": [
-   0.838,
-   2.388,
-   1.58
-  ],
-  "end_truth": [
-   0.9403545835255388,
-   2.4049424003203836,
-   1.6594075214556776
-  ],
-  "end_estimate": [
-   0.859,
-   2.383,
-   1.656
-  ],
-  "arrival_localization_error_m": 0.088,
-  "rolled_after_arrival_m": 0.0,
-  "goal_position_error_m": 0.104,
-  "goal_heading_error_deg": 4.54,
-  "localization_error_m": 0.084,
-  "localization_heading_error_deg": 0.17,
-  "distance_to_item_m": 0.793,
-  "bearing_to_item_error_deg": 2.92,
-  "true_distance_m": 0.77,
-  "true_bearing_deg": 3.1,
-  "layout": 2
- },
- {
-  "item": "backpack",
-  "surface": "floor",
-  "centre": [
-   3.16,
-   2.55
-  ],
-  "status": "arrived",
-  "nav2_status": "arrived",
-  "closest_approach_m": 0.105,
-  "scan_agreement": 0.794,
-  "best_elsewhere": 0.594,
-  "near_item": true,
-  "correct": true,
-  "sim_duration_s": 12.53,
-  "path_length_m": 1.623,
-  "start_truth": [
-   1.236,
-   2.061,
-   1.768
-  ],
-  "goal": [
-   2.713,
-   2.212,
-   0.646
-  ],
-  "end_truth": [
-   2.734529391911445,
-   2.216269910939805,
-   0.7203167518275667
-  ],
-  "end_estimate": [
-   2.685,
-   2.184,
-   0.725
-  ],
-  "arrival_localization_error_m": 0.055,
-  "rolled_after_arrival_m": 0.0,
-  "goal_position_error_m": 0.022,
-  "goal_heading_error_deg": 4.25,
-  "localization_error_m": 0.059,
-  "localization_heading_error_deg": 0.24,
-  "distance_to_item_m": 0.541,
-  "bearing_to_item_error_deg": 3.16,
-  "true_distance_m": 0.5,
-  "true_bearing_deg": 2.0,
-  "layout": 3
- },
- {
-  "item": "suitcase",
-  "surface": "floor",
-  "centre": [
-   4.12,
-   3.35
-  ],
-  "status": "collided",
-  "nav2_status": "cancelled",
-  "closest_approach_m": 0.085,
-  "scan_agreement": 0.803,
-  "best_elsewhere": 0.603,
-  "near_item": false,
-  "correct": false,
-  "sim_duration_s": 0.61,
-  "path_length_m": 0.039,
-  "start_truth": [
-   2.735,
-   2.216,
-   0.72
-  ],
-  "goal": [
-   3.963,
-   2.812,
-   1.286
-  ],
-  "end_truth": [
-   2.7017623450889463,
-   2.218076567016234,
-   0.7070561299487772
-  ],
-  "end_estimate": [
-   2.651,
-   2.186,
-   0.712
-  ],
-  "arrival_localization_error_m": 0.06,
-  "rolled_after_arrival_m": 0.002,
-  "goal_position_error_m": 1.394,
-  "goal_heading_error_deg": 33.16,
-  "localization_error_m": 0.06,
-  "localization_heading_error_deg": 0.29,
-  "distance_to_item_m": 1.815,
-  "bearing_to_item_error_deg": 1.92,
-  "true_distance_m": 1.84,
-  "true_bearing_deg": 2.1,
-  "layout": 3
- },
- {
-  "item": "chair",
-  "surface": "floor",
-  "centre": [
-   3.9,
-   2.4
-  ],
-  "status": "collided",
-  "correct": false,
-  "moved": false,
-  "closest_approach_m": 0.085,
-  "layout": 3
- },
- {
-  "item": "laptop",
-  "surface": "dining_table",
-  "centre": [
-   1.8,
-   1.39
-  ],
-  "status": "collided",
-  "correct": false,
-  "moved": false,
-  "closest_approach_m": 0.085,
-  "layout": 3
- },
- {
-  "item": "backpack",
-  "surface": "coffee_table",
-  "centre": [
-   1.03,
-   3.22
-  ],
-  "status": "arrived",
-  "nav2_status": "arrived",
-  "closest_approach_m": 0.179,
-  "scan_agreement": 0.892,
-  "best_elsewhere": 0.719,
-  "near_item": true,
-  "correct": true,
-  "sim_duration_s": 16.06,
-  "path_length_m": 3.443,
-  "start_truth": [
-   4.265,
-   3.539,
-   1.109
-  ],
-  "goal": [
-   1.038,
-   2.388,
-   1.58
-  ],
-  "end_truth": [
-   1.149056688733594,
-   2.396925314969234,
-   1.6090416431189265
-  ],
-  "end_estimate": [
-   1.085,
-   2.387,
-   1.605
-  ],
-  "arrival_localization_error_m": 0.073,
-  "rolled_after_arrival_m": 0.002,
-  "goal_position_error_m": 0.112,
-  "goal_heading_error_deg": 1.68,
-  "localization_error_m": 0.064,
-  "localization_heading_error_deg": 0.24,
-  "distance_to_item_m": 0.832,
-  "bearing_to_item_error_deg": 6.04,
-  "true_distance_m": 0.85,
-  "true_bearing_deg": 6.8,
-  "layout": 4
- },
- {
-  "item": "suitcase",
-  "surface": "floor",
-  "centre": [
-   4.45,
-   1.46
-  ],
-  "status": "failed",
-  "nav2_status": "failed",
-  "closest_approach_m": 0.203,
-  "scan_agreement": 0.706,
-  "best_elsewhere": 0.633,
-  "near_item": true,
-  "correct": false,
-  "sim_duration_s": 110.66,
-  "path_length_m": 6.07,
-  "start_truth": [
-   1.149,
-   2.397,
-   1.609
-  ],
-  "goal": [
-   4.088,
-   1.888,
-   -0.867
-  ],
-  "end_truth": [
-   3.9414697149061757,
-   1.756312971229797,
-   -0.19344700637000312
-  ],
-  "end_estimate": [
-   3.915,
-   1.717,
-   -0.196
-  ],
-  "arrival_localization_error_m": 0.047,
-  "rolled_after_arrival_m": 0.0,
-  "goal_position_error_m": 0.196,
-  "goal_heading_error_deg": 38.62,
-  "localization_error_m": 0.047,
-  "localization_heading_error_deg": 0.17,
-  "distance_to_item_m": 0.589,
-  "bearing_to_item_error_deg": 19.15,
-  "true_distance_m": 0.57,
-  "true_bearing_deg": 20.5,
-  "layout": 4
- },
- {
-  "item": "hat",
-  "surface": "kitchen_counter",
-  "centre": [
-   4.06,
-   0.51
-  ],
-  "status": "arrived",
-  "nav2_status": "arrived",
-  "closest_approach_m": 0.233,
-  "scan_agreement": 0.764,
-  "best_elsewhere": 0.694,
-  "near_item": true,
-  "correct": true,
-  "sim_duration_s": 7.27,
-  "path_length_m": 0.736,
-  "start_truth": [
-   3.941,
-   1.756,
-   -0.193
-  ],
-  "goal": [
-   4.062,
-   1.012,
-   -1.576
-  ],
-  "end_truth": [
-   4.072560018598886,
-   1.1111687449866134,
-   -1.5528388815784784
-  ],
-  "end_estimate": [
-   4.014,
-   1.005,
-   -1.575
-  ],
-  "arrival_localization_error_m": 0.121,
-  "rolled_after_arrival_m": 0.0,
-  "goal_position_error_m": 0.099,
-  "goal_heading_error_deg": 1.31,
-  "localization_error_m": 0.121,
-  "localization_heading_error_deg": 1.26,
-  "distance_to_item_m": 0.601,
-  "bearing_to_item_error_deg": 2.23,
-  "true_distance_m": 0.6,
-  "true_bearing_deg": 3.2,
-  "layout": 4
- },
- {
-  "item": "suitcase",
-  "surface": "floor",
-  "centre": [
-   3.17,
-   1.3
-  ],
-  "status": "collided",
-  "nav2_status": "cancelled",
-  "closest_approach_m": 0.085,
-  "scan_agreement": 0.769,
-  "best_elsewhere": 0.622,
-  "near_item": true,
-  "correct": false,
-  "sim_duration_s": 34.85,
-  "path_length_m": 1.635,
-  "start_truth": [
-   3.881,
-   1.647,
-   -0.489
-  ],
-  "goal": [
-   3.013,
-   0.763,
-   1.286
-  ],
-  "end_truth": [
-   3.4514407200155834,
-   0.9703533140306141,
-   2.22960597950987
-  ],
-  "end_estimate": [
-   3.447,
-   0.925,
-   2.214
-  ],
-  "arrival_localization_error_m": 0.049,
-  "rolled_after_arrival_m": 0.003,
-  "goal_position_error_m": 0.486,
-  "goal_heading_error_deg": 54.08,
-  "localization_error_m": 0.045,
-  "localization_heading_error_deg": 0.87,
-  "distance_to_item_m": 0.433,
-  "bearing_to_item_error_deg": 2.74,
-  "true_distance_m": 0.44,
-  "true_bearing_deg": 2.9,
-  "layout": 5
- },
- {
-  "item": "chair",
-  "surface": "floor",
-  "centre": [
-   2.34,
-   3.37
-  ],
-  "status": "collided",
-  "correct": false,
-  "moved": false,
-  "closest_approach_m": 0.085,
-  "layout": 5
- },
- {
-  "item": "hat",
-  "surface": "dining_table",
-  "centre": [
-   2.0,
-   1.18
-  ],
-  "status": "collided",
-  "correct": false,
-  "moved": false,
-  "closest_approach_m": 0.085,
-  "layout": 5
- },
- {
-  "item": "laptop",
-  "surface": "coffee_table",
-  "centre": [
-   1.05,
-   3.08
-  ],
-  "status": "collided",
-  "correct": false,
-  "moved": false,
-  "closest_approach_m": 0.085,
-  "layout": 5
- },
- {
-  "item": "backpack",
-  "surface": "coffee_table",
-  "centre": [
-   0.94,
-   3.18
-  ],
-  "status": "arrived",
-  "nav2_status": "arrived",
-  "closest_approach_m": 0.105,
-  "scan_agreement": 0.931,
-  "best_elsewhere": 0.742,
-  "near_item": true,
-  "correct": true,
-  "sim_duration_s": 19.19,
-  "path_length_m": 3.863,
-  "start_truth": [
-   4.68,
-   1.799,
-   -1.244
-  ],
-  "goal": [
-   0.938,
-   2.388,
-   1.568
-  ],
-  "end_truth": [
-   1.048841376343993,
-   2.395187174167352,
-   1.630668240996278
-  ],
-  "end_estimate": [
-   0.979,
-   2.367,
-   1.641
-  ],
-  "arrival_localization_error_m": 0.079,
-  "rolled_after_arrival_m": 0.003,
-  "goal_position_error_m": 0.112,
-  "goal_heading_error_deg": 3.61,
-  "localization_error_m": 0.075,
-  "localization_heading_error_deg": 0.57,
-  "distance_to_item_m": 0.792,
-  "bearing_to_item_error_deg": 4.47,
-  "true_distance_m": 0.81,
-  "true_bearing_deg": 5.8,
-  "layout": 6
- },
- {
-  "item": "chair",
-  "surface": "floor",
-  "centre": [
-   4.04,
-   2.98
-  ],
-  "status": "collided",
-  "nav2_status": "cancelled",
-  "closest_approach_m": 0.085,
-  "scan_agreement": 0.781,
-  "best_elsewhere": 0.667,
-  "near_item": false,
-  "correct": false,
-  "sim_duration_s": 22.28,
-  "path_length_m": 2.704,
-  "start_truth": [
-   1.049,
-   2.395,
-   1.631
-  ],
-  "goal": [
-   3.488,
-   2.888,
-   0.166
-  ],
-  "end_truth": [
-   3.3598977638908716,
-   2.797686853439864,
-   1.6934980705289973
-  ],
-  "end_estimate": [
-   3.323,
-   2.777,
-   1.69
-  ],
-  "arrival_localization_error_m": 0.036,
-  "rolled_after_arrival_m": 0.006,
-  "goal_position_error_m": 0.156,
-  "goal_heading_error_deg": 87.53,
-  "localization_error_m": 0.042,
-  "localization_heading_error_deg": 0.17,
-  "distance_to_item_m": 0.704,
-  "bearing_to_item_error_deg": 82.02,
-  "true_distance_m": 0.58,
-  "true_bearing_deg": 88.8,
-  "layout": 6
- },
- {
-  "item": "hat",
-  "surface": "kitchen_counter",
-  "centre": [
-   4.6,
-   0.38
-  ],
-  "status": "collided",
-  "correct": false,
-  "moved": false,
-  "closest_approach_m": 0.088,
-  "layout": 6
- },
- {
-  "item": "laptop",
-  "surface": "dining_table",
-  "centre": [
-   1.97,
-   1.51
-  ],
-  "status": "collided",
-  "correct": false,
-  "moved": false,
-  "closest_approach_m": 0.088,
-  "layout": 6
- },
- {
-  "item": "backpack",
-  "surface": "floor",
-  "centre": [
-   4.07,
-   3.21
-  ],
-  "status": "collided",
-  "nav2_status": "cancelled",
-  "closest_approach_m": 0.075,
-  "scan_agreement": 0.928,
-  "best_elsewhere": 0.753,
-  "near_item": false,
-  "correct": false,
-  "sim_duration_s": 6.3,
-  "path_length_m": 1.379,
-  "start_truth": [
-   0.808,
-   1.268,
-   0.814
-  ],
-  "goal": [
-   3.812,
-   2.713,
-   1.093
-  ],
-  "end_truth": [
-   1.143783188795138,
-   2.5244751766540388,
-   -0.27866738392825124
-  ],
-  "end_estimate": [
-   1.076,
-   2.513,
-   -0.266
-  ],
-  "arrival_localization_error_m": 0.075,
-  "rolled_after_arrival_m": 0.05,
-  "goal_position_error_m": 2.675,
-  "goal_heading_error_deg": 78.6,
-  "localization_error_m": 0.069,
-  "localization_heading_error_deg": 0.71,
-  "distance_to_item_m": 3.005,
-  "bearing_to_item_error_deg": 29.15,
-  "true_distance_m": 3.0,
-  "true_bearing_deg": 29.2,
-  "layout": 7
- },
- {
-  "item": "suitcase",
-  "surface": "floor",
-  "centre": [
-   3.08,
-   2.92
-  ],
-  "status": "refused",
-  "correct": false,
-  "reason": "the robot's start position is not free floor",
-  "layout": 7
- },
- {
-  "item": "hat",
-  "surface": "kitchen_counter",
-  "centre": [
-   3.99,
-   0.58
-  ],
-  "status": "refused",
-  "correct": false,
-  "reason": "the robot's start position is not free floor",
-  "layout": 7
- },
- {
-  "item": "laptop",
-  "surface": "coffee_table",
-  "centre": [
-   1.21,
-   3.34
-  ],
-  "status": "refused",
-  "correct": false,
-  "reason": "the robot's start position is not free floor",
-  "layout": 7
- }
-]
+{
+ "note": "Simulation only. Rooms 0-7 were used while changing the settings; rooms 8-15 were not. old: guard off, inflation 0.24 m. new: guard on, inflation 0.35 m. Room 8 backpack (new) was rerun once after a lost Nav2 reply.",
+ "old": [
+  {"item": "suitcase", "surface": "floor", "centre": [2.84, 2.2], "status": "arrived", "nav2_status": "arrived", "closest_approach_m": 0.256, "closest_object_gap_m": 0.21533332883330536, "closest_person_gap_m": 0.6928045691683091, "scan_agreement": 0.806, "best_elsewhere": 0.703, "near_item": true, "correct": true, "sim_duration_s": 9.94, "path_length_m": 1.734, "start_truth": [0.886, 1.814, 0.009], "goal": [2.413, 2.562, -0.703], "end_truth": [2.398361913065758, 2.5679619388431023, -0.7244453598482645], "end_estimate": [2.356, 2.563, -0.718], "arrival_localization_error_m": 0.042, "rolled_after_arrival_m": 0.001, "goal_position_error_m": 0.015, "goal_heading_error_deg": 1.21, "localization_error_m": 0.043, "localization_heading_error_deg": 0.38, "distance_to_item_m": 0.575, "bearing_to_item_error_deg": 1.71, "true_distance_m": 0.59, "true_bearing_deg": 1.8, "nearest_name": "suitcase", "nearest_height_m": 0.769816, "layout": 0},
+  {"item": "chair", "surface": "floor", "centre": [4.38, 1.94], "status": "arrived", "nav2_status": "arrived", "closest_approach_m": 0.186, "closest_object_gap_m": 0.05536060510601897, "closest_person_gap_m": 0.05536060510601897, "scan_agreement": 0.739, "best_elsewhere": 0.644, "near_item": true, "correct": true, "sim_duration_s": 21.2, "path_length_m": 4.329, "start_truth": [0.886, 1.814, 0.009], "goal": [4.288, 1.388, 1.405], "end_truth": [4.2708566068440055, 1.4077043422068642, 1.4599123725175593], "end_estimate": [4.261, 1.26, 1.4], "arrival_localization_error_m": 0.153, "rolled_after_arrival_m": 0.0, "goal_position_error_m": 0.026, "goal_heading_error_deg": 3.15, "localization_error_m": 0.148, "localization_heading_error_deg": 3.42, "distance_to_item_m": 0.543, "bearing_to_item_error_deg": 5.23, "true_distance_m": 0.6, "true_bearing_deg": 6.8, "nearest_name": "chair", "nearest_height_m": 1.141308, "layout": 0},
+  {"item": "hat", "surface": "sideboard", "centre": [0.22, 2.19], "status": "arrived", "nav2_status": "arrived", "closest_approach_m": 0.3, "closest_object_gap_m": 0.42517654301869057, "closest_person_gap_m": 2.286258816154865, "scan_agreement": 0.853, "best_elsewhere": 0.742, "near_item": true, "correct": true, "sim_duration_s": 4.72, "path_length_m": 0.389, "start_truth": [0.886, 1.814, 0.009], "goal": [0.713, 2.188, 3.137], "end_truth": [0.8207064049499248, 2.1858602797418216, 3.06779974260754], "end_estimate": [0.719, 2.177, 3.061], "arrival_localization_error_m": 0.102, "rolled_after_arrival_m": 0.0, "goal_position_error_m": 0.108, "goal_heading_error_deg": 3.94, "localization_error_m": 0.102, "localization_heading_error_deg": 0.42, "distance_to_item_m": 0.601, "bearing_to_item_error_deg": 3.83, "true_distance_m": 0.59, "true_bearing_deg": 3.5, "nearest_name": "sideboard", "nearest_height_m": 0.8, "layout": 0},
+  {"item": "laptop", "surface": "kitchen_counter", "centre": [3.85, 0.29], "status": "arrived", "nav2_status": "arrived", "closest_approach_m": 0.162, "closest_object_gap_m": 0.053567176764483214, "closest_person_gap_m": 0.053567176764483214, "scan_agreement": 0.858, "best_elsewhere": 0.753, "near_item": true, "correct": true, "sim_duration_s": 24.8, "path_length_m": 4.878, "start_truth": [0.886, 1.814, 0.009], "goal": [3.388, 0.288, 0.005], "end_truth": [3.317262416953947, 0.3529357798908346, -0.027896687619140728], "end_estimate": [3.349, 0.312, 0.008], "arrival_localization_error_m": 0.052, "rolled_after_arrival_m": 0.002, "goal_position_error_m": 0.096, "goal_heading_error_deg": 1.91, "localization_error_m": 0.052, "localization_heading_error_deg": 2.04, "distance_to_item_m": 0.536, "bearing_to_item_error_deg": 5.14, "true_distance_m": 0.54, "true_bearing_deg": 2.2, "nearest_name": "kitchen_counter", "nearest_height_m": 0.92, "layout": 0},
+  {"item": "backpack", "surface": "floor", "centre": [4.59, 3.66], "status": "arrived", "nav2_status": "arrived", "closest_approach_m": 0.385, "closest_object_gap_m": 0.27926194903711155, "closest_person_gap_m": 3.1947830177291814, "scan_agreement": 0.8, "best_elsewhere": 0.731, "near_item": true, "correct": true, "sim_duration_s": 5.29, "path_length_m": 0.774, "start_truth": [3.292, 3.298, 1.659], "goal": [4.088, 3.413, 0.458], "end_truth": [4.0502046560239044, 3.4202877083391767, 0.42900288252714947], "end_estimate": [4.041, 3.416, 0.438], "arrival_localization_error_m": 0.014, "rolled_after_arrival_m": 0.002, "goal_position_error_m": 0.038, "goal_heading_error_deg": 1.64, "localization_error_m": 0.011, "localization_heading_error_deg": 0.49, "distance_to_item_m": 0.591, "bearing_to_item_error_deg": 0.64, "true_distance_m": 0.58, "true_bearing_deg": 2.3, "nearest_name": "backpack", "nearest_height_m": 0.440148, "layout": 1},
+  {"item": "chair", "surface": "floor", "centre": [4.47, 2.18], "status": "arrived", "nav2_status": "arrived", "closest_approach_m": 0.28, "closest_object_gap_m": 0.17448274329266122, "closest_person_gap_m": 3.154916087104814, "scan_agreement": 0.767, "best_elsewhere": 0.678, "near_item": true, "correct": true, "sim_duration_s": 7.52, "path_length_m": 1.163, "start_truth": [3.292, 3.298, 1.659], "goal": [3.913, 2.238, -0.103], "end_truth": [3.892402320785781, 2.308124223755134, -0.09651037851321487], "end_estimate": [3.869, 2.277, -0.102], "arrival_localization_error_m": 0.043, "rolled_after_arrival_m": 0.001, "goal_position_error_m": 0.073, "goal_heading_error_deg": 0.36, "localization_error_m": 0.038, "localization_heading_error_deg": 0.31, "distance_to_item_m": 0.592, "bearing_to_item_error_deg": 6.98, "true_distance_m": 0.67, "true_bearing_deg": 14.1, "nearest_name": "chair", "nearest_height_m": 1.141308, "layout": 1},
+  {"item": "hat", "surface": "dining_table", "centre": [2.45, 1.5], "status": "arrived", "nav2_status": "arrived", "closest_approach_m": 0.281, "closest_object_gap_m": 1.048535201103161, "closest_person_gap_m": 1.843539856288085, "scan_agreement": 0.897, "best_elsewhere": 0.708, "near_item": true, "correct": true, "sim_duration_s": 8.78, "path_length_m": 1.46, "start_truth": [3.292, 3.298, 1.659], "goal": [2.438, 2.013, -1.546], "end_truth": [2.500916018041636, 2.080665499901048, -1.54298450260655], "end_estimate": [2.466, 2.057, -1.55], "arrival_localization_error_m": 0.043, "rolled_after_arrival_m": 0.002, "goal_position_error_m": 0.093, "goal_heading_error_deg": 0.2, "localization_error_m": 0.042, "localization_heading_error_deg": 0.39, "distance_to_item_m": 0.583, "bearing_to_item_error_deg": 6.6, "true_distance_m": 0.57, "true_bearing_deg": 5.5, "nearest_name": "dining_table", "nearest_height_m": 0.75, "layout": 1},
+  {"item": "laptop", "surface": "kitchen_counter", "centre": [4.64, 0.47], "status": "collided", "nav2_status": "cancelled", "closest_approach_m": 0.125, "closest_object_gap_m": 0.0006896817572275005, "closest_person_gap_m": 3.0527863677065175, "scan_agreement": 0.786, "best_elsewhere": 0.617, "near_item": false, "correct": false, "sim_duration_s": 7.67, "path_length_m": 1.621, "start_truth": [3.292, 3.298, 1.659], "goal": [4.638, 1.012, -1.566], "end_truth": [3.9184064408099926, 1.8258961954862762, -0.4370190497093733], "end_estimate": [3.886, 1.767, -0.442], "arrival_localization_error_m": 0.062, "rolled_after_arrival_m": 0.001, "goal_position_error_m": 1.086, "goal_heading_error_deg": 64.7, "localization_error_m": 0.067, "localization_heading_error_deg": 0.27, "distance_to_item_m": 1.536, "bearing_to_item_error_deg": 36.94, "true_distance_m": 1.53, "true_bearing_deg": 37.4, "nearest_name": "glove", "nearest_height_m": 0.052788, "contact_name": "glove", "contact_height_m": 0.052788, "layout": 1},
+  {"item": "backpack", "surface": "kitchen_counter", "centre": [3.84, 0.55], "status": "arrived", "nav2_status": "arrived", "closest_approach_m": 0.275, "closest_object_gap_m": 0.8746579227486603, "closest_person_gap_m": 1.4413511362956228, "scan_agreement": 0.928, "best_elsewhere": 0.722, "near_item": true, "correct": true, "sim_duration_s": 5.29, "path_length_m": 0.558, "start_truth": [3.132, 1.092, 3.004], "goal": [3.388, 0.537, 0.028], "end_truth": [3.324622228609805, 0.5872695234632138, -0.06275021098467938], "end_estimate": [3.35, 0.548, -0.046], "arrival_localization_error_m": 0.048, "rolled_after_arrival_m": 0.0, "goal_position_error_m": 0.08, "goal_heading_error_deg": 5.18, "localization_error_m": 0.047, "localization_heading_error_deg": 0.98, "distance_to_item_m": 0.517, "bearing_to_item_error_deg": 0.54, "true_distance_m": 0.55, "true_bearing_deg": 1.7, "nearest_name": "kitchen_counter", "nearest_height_m": 0.92, "layout": 2},
+  {"item": "suitcase", "surface": "floor", "centre": [2.68, 2.45], "status": "arrived", "nav2_status": "arrived", "closest_approach_m": 0.268, "closest_object_gap_m": 0.14479940655528262, "closest_person_gap_m": 1.4901221927248303, "scan_agreement": 0.85, "best_elsewhere": 0.664, "near_item": true, "correct": true, "sim_duration_s": 10.33, "path_length_m": 1.977, "start_truth": [3.132, 1.092, 3.004], "goal": [2.838, 2.988, -1.856], "end_truth": [2.8852037146260754, 2.9851289026322374, -1.9321952931552222], "end_estimate": [2.86, 2.974, -1.931], "arrival_localization_error_m": 0.019, "rolled_after_arrival_m": 0.0, "goal_position_error_m": 0.048, "goal_heading_error_deg": 4.37, "localization_error_m": 0.028, "localization_heading_error_deg": 0.07, "distance_to_item_m": 0.573, "bearing_to_item_error_deg": 0.27, "true_distance_m": 0.59, "true_bearing_deg": 1.6, "nearest_name": "suitcase", "nearest_height_m": 0.769816, "layout": 2},
+  {"item": "hat", "surface": "sideboard", "centre": [0.23, 2.52], "status": "arrived", "nav2_status": "arrived", "closest_approach_m": 0.214, "closest_object_gap_m": 0.13078575071425874, "closest_person_gap_m": 1.4901221927248303, "scan_agreement": 0.947, "best_elsewhere": 0.775, "near_item": true, "correct": true, "sim_duration_s": 21.92, "path_length_m": 4.342, "start_truth": [3.132, 1.092, 3.004], "goal": [0.713, 2.388, 2.874], "end_truth": [0.8167131067702873, 2.384125674023358, 2.8560735860146687], "end_estimate": [0.75, 2.36, 2.872], "arrival_localization_error_m": 0.068, "rolled_after_arrival_m": 0.001, "goal_position_error_m": 0.104, "goal_heading_error_deg": 1.0, "localization_error_m": 0.071, "localization_heading_error_deg": 0.89, "distance_to_item_m": 0.602, "bearing_to_item_error_deg": 3.32, "true_distance_m": 0.59, "true_bearing_deg": 3.6, "nearest_name": "coffee_table", "nearest_height_m": 0.42, "layout": 2},
+  {"item": "laptop", "surface": "coffee_table", "centre": [0.83, 3.19], "status": "arrived", "nav2_status": "arrived", "closest_approach_m": 0.207, "closest_object_gap_m": 0.12685729725452233, "closest_person_gap_m": 1.4901221927248303, "scan_agreement": 0.95, "best_elsewhere": 0.747, "near_item": true, "correct": true, "sim_duration_s": 20.05, "path_length_m": 4.199, "start_truth": [3.132, 1.092, 3.004], "goal": [0.838, 2.388, 1.58], "end_truth": [0.956473534569354, 2.3926133982266973, 1.6086485421733767], "end_estimate": [0.881, 2.378, 1.603], "arrival_localization_error_m": 0.073, "rolled_after_arrival_m": 0.002, "goal_position_error_m": 0.119, "goal_heading_error_deg": 1.63, "localization_error_m": 0.077, "localization_heading_error_deg": 0.31, "distance_to_item_m": 0.807, "bearing_to_item_error_deg": 6.84, "true_distance_m": 0.79, "true_bearing_deg": 7.1, "nearest_name": "coffee_table", "nearest_height_m": 0.42, "layout": 2},
+  {"item": "backpack", "surface": "floor", "centre": [3.16, 2.55], "status": "collided", "nav2_status": "cancelled", "closest_approach_m": 0.107, "closest_object_gap_m": 0.0, "closest_person_gap_m": 1.020820640541532, "scan_agreement": 0.858, "best_elsewhere": 0.656, "near_item": true, "correct": false, "sim_duration_s": 5.22, "path_length_m": 1.143, "start_truth": [1.236, 2.061, 1.768], "goal": [2.713, 2.212, 0.646], "end_truth": [2.371201744028615, 2.144974535637486, 0.7903290990013562], "end_estimate": [2.328, 2.118, 0.794], "arrival_localization_error_m": 0.054, "rolled_after_arrival_m": 0.014, "goal_position_error_m": 0.348, "goal_heading_error_deg": 8.26, "localization_error_m": 0.051, "localization_heading_error_deg": 0.19, "distance_to_item_m": 0.887, "bearing_to_item_error_deg": 18.1, "true_distance_m": 0.85, "true_bearing_deg": 17.9, "nearest_name": "glove", "nearest_height_m": 0.052788, "contact_name": "glove", "contact_height_m": 0.052788, "layout": 3},
+  {"item": "suitcase", "surface": "floor", "centre": [4.12, 3.35], "status": "collided", "nav2_status": "cancelled", "closest_approach_m": 0.122, "closest_object_gap_m": 0.002155160109870477, "closest_person_gap_m": 1.020820640541532, "scan_agreement": 0.856, "best_elsewhere": 0.642, "near_item": false, "correct": false, "sim_duration_s": 6.16, "path_length_m": 1.41, "start_truth": [1.236, 2.061, 1.768], "goal": [3.963, 2.812, 1.286], "end_truth": [2.5059607789156533, 2.649787445814338, 1.025525581051898], "end_estimate": [2.477, 2.63, 1.029], "arrival_localization_error_m": 0.028, "rolled_after_arrival_m": 0.048, "goal_position_error_m": 1.466, "goal_heading_error_deg": 14.91, "localization_error_m": 0.035, "localization_heading_error_deg": 0.2, "distance_to_item_m": 1.759, "bearing_to_item_error_deg": 35.31, "true_distance_m": 1.79, "true_bearing_deg": 35.2, "nearest_name": "glove", "nearest_height_m": 0.052788, "contact_name": "glove", "contact_height_m": 0.052788, "layout": 3},
+  {"item": "chair", "surface": "floor", "centre": [3.9, 2.4], "status": "collided", "nav2_status": "cancelled", "closest_approach_m": 0.109, "closest_object_gap_m": 0.0, "closest_person_gap_m": 1.020820640541532, "scan_agreement": 0.839, "best_elsewhere": 0.639, "near_item": false, "correct": false, "sim_duration_s": 5.54, "path_length_m": 1.252, "start_truth": [1.236, 2.061, 1.768], "goal": [3.363, 2.238, 0.294], "end_truth": [2.4729585093312854, 2.057026213212618, 0.9464127360626842], "end_estimate": [2.434, 2.025, 0.957], "arrival_localization_error_m": 0.042, "rolled_after_arrival_m": 0.04, "goal_position_error_m": 0.908, "goal_heading_error_deg": 37.4, "localization_error_m": 0.05, "localization_heading_error_deg": 0.61, "distance_to_item_m": 1.468, "bearing_to_item_error_deg": 40.71, "true_distance_m": 1.55, "true_bearing_deg": 39.7, "nearest_name": "glove", "nearest_height_m": 0.052788, "contact_name": "glove", "contact_height_m": 0.052788, "layout": 3},
+  {"item": "laptop", "surface": "dining_table", "centre": [1.8, 1.39], "status": "arrived", "nav2_status": "arrived", "closest_approach_m": 0.238, "closest_object_gap_m": 0.4960799564764797, "closest_person_gap_m": 1.020820640541532, "scan_agreement": 0.881, "best_elsewhere": 0.678, "near_item": true, "correct": true, "sim_duration_s": 4.9, "path_length_m": 0.579, "start_truth": [1.236, 2.061, 1.768], "goal": [1.788, 2.013, -1.551], "end_truth": [1.8087840263573802, 2.0384116416186653, -1.4637079164013302], "end_estimate": [1.76, 2.02, -1.465], "arrival_localization_error_m": 0.055, "rolled_after_arrival_m": 0.002, "goal_position_error_m": 0.034, "goal_heading_error_deg": 4.99, "localization_error_m": 0.052, "localization_heading_error_deg": 0.06, "distance_to_item_m": 0.648, "bearing_to_item_error_deg": 6.91, "true_distance_m": 0.63, "true_bearing_deg": 5.0, "nearest_name": "dining_table", "nearest_height_m": 0.75, "layout": 3},
+  {"item": "backpack", "surface": "coffee_table", "centre": [1.03, 3.22], "status": "arrived", "nav2_status": "arrived", "closest_approach_m": 0.204, "closest_object_gap_m": 0.1659614222431145, "closest_person_gap_m": 0.1659614222431145, "scan_agreement": 0.894, "best_elsewhere": 0.719, "near_item": true, "correct": true, "sim_duration_s": 15.84, "path_length_m": 3.452, "start_truth": [4.265, 3.539, 1.109], "goal": [1.038, 2.388, 1.58], "end_truth": [1.1427214530544902, 2.3955972813388855, 1.6412516411856646], "end_estimate": [1.078, 2.382, 1.636], "arrival_localization_error_m": 0.069, "rolled_after_arrival_m": 0.002, "goal_position_error_m": 0.106, "goal_heading_error_deg": 3.52, "localization_error_m": 0.066, "localization_heading_error_deg": 0.3, "distance_to_item_m": 0.832, "bearing_to_item_error_deg": 3.75, "true_distance_m": 0.85, "true_bearing_deg": 4.5, "nearest_name": "coffee_table", "nearest_height_m": 0.42, "layout": 4},
+  {"item": "suitcase", "surface": "floor", "centre": [4.45, 1.46], "status": "failed", "nav2_status": "failed", "closest_approach_m": 0.151, "closest_object_gap_m": 0.043961701051628416, "closest_person_gap_m": 0.8848925860429048, "scan_agreement": 0.708, "best_elsewhere": 0.644, "near_item": false, "correct": false, "sim_duration_s": 126.97, "path_length_m": 6.434, "start_truth": [4.265, 3.539, 1.109], "goal": [4.088, 1.888, -0.867], "end_truth": [3.9016588983305227, 1.8083674953906466, 0.005530928333031627], "end_estimate": [3.889, 1.767, -0.006], "arrival_localization_error_m": 0.043, "rolled_after_arrival_m": 0.001, "goal_position_error_m": 0.202, "goal_heading_error_deg": 50.02, "localization_error_m": 0.043, "localization_heading_error_deg": 0.64, "distance_to_item_m": 0.65, "bearing_to_item_error_deg": 32.75, "true_distance_m": 0.63, "true_bearing_deg": 34.0, "nearest_name": "toybox", "nearest_height_m": 0.283806, "layout": 4},
+  {"item": "hat", "surface": "kitchen_counter", "centre": [4.06, 0.51], "status": "arrived", "nav2_status": "arrived", "closest_approach_m": 0.268, "closest_object_gap_m": 0.14228269113051512, "closest_person_gap_m": 0.8969056614834736, "scan_agreement": 0.803, "best_elsewhere": 0.697, "near_item": true, "correct": true, "sim_duration_s": 15.01, "path_length_m": 2.666, "start_truth": [4.265, 3.539, 1.109], "goal": [4.062, 1.012, -1.576], "end_truth": [4.058771254831391, 1.103025685312851, -1.5570299764897442], "end_estimate": [4.021, 1.032, -1.571], "arrival_localization_error_m": 0.077, "rolled_after_arrival_m": 0.002, "goal_position_error_m": 0.091, "goal_heading_error_deg": 1.07, "localization_error_m": 0.081, "localization_heading_error_deg": 0.79, "distance_to_item_m": 0.593, "bearing_to_item_error_deg": 0.67, "true_distance_m": 0.59, "true_bearing_deg": 1.6, "nearest_name": "suitcase", "nearest_height_m": 0.769816, "layout": 4},
+  {"item": "suitcase", "surface": "floor", "centre": [3.17, 1.3], "status": "collided", "nav2_status": "cancelled", "closest_approach_m": 0.126, "closest_object_gap_m": 0.0, "closest_person_gap_m": 0.0, "scan_agreement": 0.778, "best_elsewhere": 0.6, "near_item": true, "correct": false, "sim_duration_s": 9.22, "path_length_m": 0.947, "start_truth": [3.881, 1.647, -0.489], "goal": [3.013, 0.763, 1.286], "end_truth": [3.4283471709593987, 0.9281520135218417, 1.875151376740237], "end_estimate": [3.43, 0.881, 1.887], "arrival_localization_error_m": 0.052, "rolled_after_arrival_m": 0.004, "goal_position_error_m": 0.448, "goal_heading_error_deg": 33.77, "localization_error_m": 0.047, "localization_heading_error_deg": 0.68, "distance_to_item_m": 0.453, "bearing_to_item_error_deg": 17.35, "true_distance_m": 0.46, "true_bearing_deg": 17.6, "nearest_name": "person", "nearest_height_m": 1.740529, "contact_name": "person", "contact_height_m": 1.740529, "layout": 5},
+  {"item": "chair", "surface": "floor", "centre": [2.34, 3.37], "status": "arrived", "nav2_status": "arrived", "closest_approach_m": 0.248, "closest_object_gap_m": 0.12746218993354475, "closest_person_gap_m": 0.8934474425396894, "scan_agreement": 0.758, "best_elsewhere": 0.65, "near_item": true, "correct": true, "sim_duration_s": 11.56, "path_length_m": 1.763, "start_truth": [3.881, 1.647, -0.489], "goal": [2.838, 3.113, 2.664], "end_truth": [2.8979340660089155, 3.0867492724683023, 2.6706705349222895], "end_estimate": [2.872, 3.081, 2.67], "arrival_localization_error_m": 0.026, "rolled_after_arrival_m": 0.0, "goal_position_error_m": 0.066, "goal_heading_error_deg": 0.38, "localization_error_m": 0.027, "localization_heading_error_deg": 0.07, "distance_to_item_m": 0.626, "bearing_to_item_error_deg": 0.07, "true_distance_m": 0.61, "true_bearing_deg": 7.0, "nearest_name": "chair", "nearest_height_m": 1.141308, "layout": 5},
+  {"item": "hat", "surface": "dining_table", "centre": [2.0, 1.18], "status": "cancelled", "nav2_status": "cancelled", "closest_approach_m": 0.17, "closest_object_gap_m": 0.0645103334685921, "closest_person_gap_m": 0.0645103334685921, "scan_agreement": 0.767, "best_elsewhere": 0.678, "near_item": false, "correct": false, "sim_duration_s": 149.29, "path_length_m": 12.23, "start_truth": [3.881, 1.647, -0.489], "goal": [1.988, 0.588, 1.55], "end_truth": [3.56740202428911, 1.0884223971136897, 2.9611811700961734], "end_estimate": [3.558, 1.031, 2.947], "arrival_localization_error_m": 0.053, "rolled_after_arrival_m": 0.007, "goal_position_error_m": 1.657, "goal_heading_error_deg": 80.87, "localization_error_m": 0.058, "localization_heading_error_deg": 0.8, "distance_to_item_m": 1.57, "bearing_to_item_error_deg": 6.99, "true_distance_m": 1.57, "true_bearing_deg": 7.9, "nearest_name": "suitcase", "nearest_height_m": 0.769816, "layout": 5},
+  {"item": "laptop", "surface": "coffee_table", "centre": [1.05, 3.08], "status": "collided", "nav2_status": "cancelled", "closest_approach_m": 0.119, "closest_object_gap_m": 0.0, "closest_person_gap_m": 0.8222225145479446, "scan_agreement": 0.825, "best_elsewhere": 0.639, "near_item": false, "correct": false, "sim_duration_s": 4.43, "path_length_m": 0.747, "start_truth": [3.881, 1.647, -0.489], "goal": [1.038, 2.388, 1.553], "end_truth": [3.190071060468228, 1.8954336372730523, -2.438073625046777], "end_estimate": [3.174, 1.867, -2.45], "arrival_localization_error_m": 0.034, "rolled_after_arrival_m": 0.012, "goal_position_error_m": 2.208, "goal_heading_error_deg": 131.34, "localization_error_m": 0.033, "localization_heading_error_deg": 0.66, "distance_to_item_m": 2.446, "bearing_to_item_error_deg": 69.27, "true_distance_m": 2.42, "true_bearing_deg": 69.5, "nearest_name": "shoe", "nearest_height_m": 0.08955099999999999, "contact_name": "shoe", "contact_height_m": 0.08955099999999999, "layout": 5},
+  {"item": "backpack", "surface": "coffee_table", "centre": [0.94, 3.18], "status": "arrived", "nav2_status": "arrived", "closest_approach_m": 0.208, "closest_object_gap_m": 0.11694624411055594, "closest_person_gap_m": 0.11694624411055594, "scan_agreement": 0.925, "best_elsewhere": 0.753, "near_item": true, "correct": true, "sim_duration_s": 19.22, "path_length_m": 3.753, "start_truth": [4.68, 1.799, -1.244], "goal": [0.938, 2.388, 1.568], "end_truth": [1.0574394932547364, 2.3917870359761175, 1.575330843154049], "end_estimate": [0.979, 2.368, 1.583], "arrival_localization_error_m": 0.084, "rolled_after_arrival_m": 0.002, "goal_position_error_m": 0.12, "goal_heading_error_deg": 0.44, "localization_error_m": 0.082, "localization_heading_error_deg": 0.43, "distance_to_item_m": 0.797, "bearing_to_item_error_deg": 8.21, "true_distance_m": 0.82, "true_bearing_deg": 9.5, "nearest_name": "coffee_table", "nearest_height_m": 0.42, "layout": 6},
+  {"item": "chair", "surface": "floor", "centre": [4.04, 2.98], "status": "failed", "nav2_status": "failed", "closest_approach_m": 0.238, "closest_object_gap_m": 0.10258751037376923, "closest_person_gap_m": 0.1246802050291505, "scan_agreement": 0.733, "best_elsewhere": 0.625, "near_item": true, "correct": false, "sim_duration_s": 117.65, "path_length_m": 4.404, "start_truth": [4.68, 1.799, -1.244], "goal": [3.488, 2.888, 0.166], "end_truth": [3.475698568951572, 2.762788449617213, 0.1346012880559607], "end_estimate": [3.423, 2.76, 0.153], "arrival_localization_error_m": 0.053, "rolled_after_arrival_m": 0.001, "goal_position_error_m": 0.125, "goal_heading_error_deg": 1.79, "localization_error_m": 0.053, "localization_heading_error_deg": 1.05, "distance_to_item_m": 0.605, "bearing_to_item_error_deg": 13.34, "true_distance_m": 0.48, "true_bearing_deg": 6.6, "nearest_name": "chair", "nearest_height_m": 1.141308, "layout": 6},
+  {"item": "hat", "surface": "kitchen_counter", "centre": [4.6, 0.38], "status": "arrived", "nav2_status": "arrived", "closest_approach_m": 0.299, "closest_object_gap_m": 0.43375452337270537, "closest_person_gap_m": 0.43375452337270537, "scan_agreement": 0.881, "best_elsewhere": 0.756, "near_item": true, "correct": true, "sim_duration_s": 5.51, "path_length_m": 0.714, "start_truth": [4.68, 1.799, -1.244], "goal": [4.588, 1.012, -1.551], "end_truth": [4.583575308712845, 1.0991269867294684, -1.5833546467886683], "end_estimate": [4.588, 1.053, -1.572], "arrival_localization_error_m": 0.046, "rolled_after_arrival_m": 0.002, "goal_position_error_m": 0.087, "goal_heading_error_deg": 1.85, "localization_error_m": 0.046, "localization_heading_error_deg": 0.64, "distance_to_item_m": 0.719, "bearing_to_item_error_deg": 2.03, "true_distance_m": 0.72, "true_bearing_deg": 2.6, "nearest_name": "kitchen_counter", "nearest_height_m": 0.92, "layout": 6},
+  {"item": "laptop", "surface": "dining_table", "centre": [1.97, 1.51], "status": "arrived", "nav2_status": "arrived", "closest_approach_m": 0.248, "closest_object_gap_m": 0.11329117284640285, "closest_person_gap_m": 0.11329117284640285, "scan_agreement": 0.9, "best_elsewhere": 0.7, "near_item": true, "correct": true, "sim_duration_s": 14.22, "path_length_m": 2.754, "start_truth": [4.68, 1.799, -1.244], "goal": [1.963, 2.013, -1.556], "end_truth": [2.0545675809290462, 2.061124582635378, -1.5511986145272791], "end_estimate": [1.997, 2.031, -1.543], "arrival_localization_error_m": 0.064, "rolled_after_arrival_m": 0.001, "goal_position_error_m": 0.104, "goal_heading_error_deg": 0.27, "localization_error_m": 0.065, "localization_heading_error_deg": 0.45, "distance_to_item_m": 0.558, "bearing_to_item_error_deg": 9.85, "true_distance_m": 0.57, "true_bearing_deg": 10.0, "nearest_name": "dining_table", "nearest_height_m": 0.75, "layout": 6},
+  {"item": "backpack", "surface": "floor", "centre": [4.07, 3.21], "status": "collided", "nav2_status": "cancelled", "closest_approach_m": 0.072, "closest_object_gap_m": 0.1630680318032909, "closest_person_gap_m": 0.1630680318032909, "scan_agreement": 0.928, "best_elsewhere": 0.756, "near_item": false, "correct": false, "sim_duration_s": 6.44, "path_length_m": 1.377, "start_truth": [0.808, 1.268, 0.814], "goal": [3.812, 2.713, 1.093], "end_truth": [1.1415687077309158, 2.5276154812480285, 0.47221619281898014], "end_estimate": [1.077, 2.507, 0.471], "arrival_localization_error_m": 0.066, "rolled_after_arrival_m": 0.026, "goal_position_error_m": 2.677, "goal_heading_error_deg": 35.58, "localization_error_m": 0.068, "localization_heading_error_deg": 0.06, "distance_to_item_m": 3.007, "bearing_to_item_error_deg": 13.94, "true_distance_m": 3.0, "true_bearing_deg": 13.9, "nearest_name": "coffee_table", "nearest_height_m": 0.42, "contact_name": "coffee_table", "contact_height_m": 0.42, "layout": 7},
+  {"item": "suitcase", "surface": "floor", "centre": [3.08, 2.92], "status": "collided", "nav2_status": "cancelled", "closest_approach_m": 0.07, "closest_object_gap_m": 0.19135485815546247, "closest_person_gap_m": 0.19135485815546247, "scan_agreement": 0.922, "best_elsewhere": 0.761, "near_item": false, "correct": false, "sim_duration_s": 6.55, "path_length_m": 1.343, "start_truth": [0.808, 1.268, 0.814], "goal": [3.138, 2.363, 1.674], "end_truth": [1.111012523607677, 2.5296875099187957, 0.5975835945591408], "end_estimate": [1.031, 2.515, 0.603], "arrival_localization_error_m": 0.071, "rolled_after_arrival_m": 0.024, "goal_position_error_m": 2.033, "goal_heading_error_deg": 61.65, "localization_error_m": 0.081, "localization_heading_error_deg": 0.32, "distance_to_item_m": 2.007, "bearing_to_item_error_deg": 23.03, "true_distance_m": 2.0, "true_bearing_deg": 23.4, "nearest_name": "coffee_table", "nearest_height_m": 0.42, "contact_name": "coffee_table", "contact_height_m": 0.42, "layout": 7},
+  {"item": "hat", "surface": "kitchen_counter", "centre": [3.99, 0.58], "status": "arrived", "nav2_status": "arrived", "closest_approach_m": 0.266, "closest_object_gap_m": 0.24051496230297445, "closest_person_gap_m": 0.8378758023737953, "scan_agreement": 0.867, "best_elsewhere": 0.681, "near_item": true, "correct": true, "sim_duration_s": 19.22, "path_length_m": 3.942, "start_truth": [0.808, 1.268, 0.814], "goal": [3.988, 1.012, -1.565], "end_truth": [3.9567874552382025, 1.1249505810543297, -1.4879591318177539], "end_estimate": [3.944, 1.023, -1.508], "arrival_localization_error_m": 0.096, "rolled_after_arrival_m": 0.001, "goal_position_error_m": 0.117, "goal_heading_error_deg": 4.42, "localization_error_m": 0.103, "localization_heading_error_deg": 1.15, "distance_to_item_m": 0.546, "bearing_to_item_error_deg": 1.26, "true_distance_m": 0.56, "true_bearing_deg": 0.8, "nearest_name": "kitchen_counter", "nearest_height_m": 0.92, "layout": 7},
+  {"item": "laptop", "surface": "coffee_table", "centre": [1.21, 3.34], "status": "collided", "nav2_status": "cancelled", "closest_approach_m": 0.075, "closest_object_gap_m": 0.14193252911301196, "closest_person_gap_m": 0.14193252911301196, "scan_agreement": 0.914, "best_elsewhere": 0.756, "near_item": false, "correct": false, "sim_duration_s": 6.34, "path_length_m": 1.365, "start_truth": [0.808, 1.268, 0.814], "goal": [1.838, 3.788, -2.522], "end_truth": [1.15774676979545, 2.524654474274322, 0.36338986764423525], "end_estimate": [1.079, 2.51, 0.373], "arrival_localization_error_m": 0.071, "rolled_after_arrival_m": 0.024, "goal_position_error_m": 1.434, "goal_heading_error_deg": 165.33, "localization_error_m": 0.08, "localization_heading_error_deg": 0.54, "distance_to_item_m": 0.817, "bearing_to_item_error_deg": 65.51, "true_distance_m": 0.8, "true_bearing_deg": 64.7, "nearest_name": "coffee_table", "nearest_height_m": 0.42, "contact_name": "coffee_table", "contact_height_m": 0.42, "layout": 7},
+  {"item": "backpack", "surface": "sideboard", "centre": [0.25, 1.81], "status": "arrived", "nav2_status": "arrived", "closest_approach_m": 0.308, "closest_object_gap_m": 0.8529616297592124, "closest_person_gap_m": 3.1279851450356357, "scan_agreement": 0.856, "best_elsewhere": 0.711, "near_item": true, "correct": true, "sim_duration_s": 4.32, "path_length_m": 0.456, "start_truth": [1.067, 2.212, 1.057], "goal": [0.713, 1.812, -3.136], "end_truth": [0.8081893397309754, 1.8548543735248613, 3.0615939949003996], "end_estimate": [0.721, 1.835, 3.072], "arrival_localization_error_m": 0.082, "rolled_after_arrival_m": 0.0, "goal_position_error_m": 0.105, "goal_heading_error_deg": 4.89, "localization_error_m": 0.089, "localization_heading_error_deg": 0.57, "distance_to_item_m": 0.56, "bearing_to_item_error_deg": 9.18, "true_distance_m": 0.57, "true_bearing_deg": 11.5, "nearest_name": "sideboard", "nearest_height_m": 0.8, "layout": 8},
+  {"item": "suitcase", "surface": "floor", "centre": [2.78, 3.33], "status": "arrived", "nav2_status": "arrived", "closest_approach_m": 0.266, "closest_object_gap_m": 0.19384775828377204, "closest_person_gap_m": 1.8340082153394999, "scan_agreement": 0.767, "best_elsewhere": 0.656, "near_item": true, "correct": true, "sim_duration_s": 9.9, "path_length_m": 1.64, "start_truth": [1.067, 2.212, 1.057], "goal": [2.513, 2.838, 1.073], "end_truth": [2.5198535064119443, 2.815494495454228, 1.0540480240745762], "end_estimate": [2.477, 2.803, 1.064], "arrival_localization_error_m": 0.045, "rolled_after_arrival_m": 0.001, "goal_position_error_m": 0.023, "goal_heading_error_deg": 1.1, "localization_error_m": 0.045, "localization_heading_error_deg": 0.6, "distance_to_item_m": 0.577, "bearing_to_item_error_deg": 2.79, "true_distance_m": 0.56, "true_bearing_deg": 1.3, "nearest_name": "suitcase", "nearest_height_m": 0.769816, "layout": 8},
+  {"item": "chair", "surface": "floor", "centre": [3.46, 1.77], "status": "arrived", "nav2_status": "arrived", "closest_approach_m": 0.193, "closest_object_gap_m": 0.09114571360924444, "closest_person_gap_m": 0.18759963800145318, "scan_agreement": 0.719, "best_elsewhere": 0.611, "near_item": true, "correct": true, "sim_duration_s": 16.2, "path_length_m": 3.159, "start_truth": [1.067, 2.212, 1.057], "goal": [4.013, 1.863, -2.976], "end_truth": [4.028081690727192, 1.9457623066546597, -2.9175517337734527], "end_estimate": [4.034, 1.895, -2.916], "arrival_localization_error_m": 0.051, "rolled_after_arrival_m": 0.0, "goal_position_error_m": 0.085, "goal_heading_error_deg": 3.33, "localization_error_m": 0.051, "localization_heading_error_deg": 0.06, "distance_to_item_m": 0.595, "bearing_to_item_error_deg": 4.36, "true_distance_m": 0.51, "true_bearing_deg": 10.8, "nearest_name": "chair", "nearest_height_m": 1.141308, "layout": 8},
+  {"item": "laptop", "surface": "kitchen_counter", "centre": [4.34, 0.52], "status": "collided", "nav2_status": "cancelled", "closest_approach_m": 0.126, "closest_object_gap_m": 0.001940683099565521, "closest_person_gap_m": 0.1429610131786964, "scan_agreement": 0.767, "best_elsewhere": 0.661, "near_item": true, "correct": false, "sim_duration_s": 17.53, "path_length_m": 3.891, "start_truth": [1.067, 2.212, 1.057], "goal": [4.338, 1.012, -1.566], "end_truth": [4.256528468205587, 1.3462086270201732, -1.2606666308121441], "end_estimate": [4.25, 1.248, -1.268], "arrival_localization_error_m": 0.077, "rolled_after_arrival_m": 0.008, "goal_position_error_m": 0.343, "goal_heading_error_deg": 17.48, "localization_error_m": 0.099, "localization_heading_error_deg": 0.43, "distance_to_item_m": 0.83, "bearing_to_item_error_deg": 12.0, "true_distance_m": 0.86, "true_bearing_deg": 9.5, "nearest_name": "shoe", "nearest_height_m": 0.08955099999999999, "contact_name": "shoe", "contact_height_m": 0.08955099999999999, "layout": 8},
+  {"item": "suitcase", "surface": "floor", "centre": [4.34, 2.06], "status": "lost", "nav2_status": "cancelled", "closest_approach_m": 0.197, "closest_object_gap_m": 0.0656873293661775, "closest_person_gap_m": 0.4533411231961035, "scan_agreement": 0.589, "best_elsewhere": 0.494, "near_item": true, "correct": false, "sim_duration_s": 9.29, "path_length_m": 1.969, "start_truth": [2.197, 3.041, -1.699], "goal": [3.838, 1.812, 0.458], "end_truth": [3.7802942545385183, 1.9674389131218635, 0.013091012185016312], "end_estimate": [3.773, 1.926, 0.007], "arrival_localization_error_m": 0.029, "rolled_after_arrival_m": 0.014, "goal_position_error_m": 0.165, "goal_heading_error_deg": 25.47, "localization_error_m": 0.042, "localization_heading_error_deg": 0.35, "distance_to_item_m": 0.567, "bearing_to_item_error_deg": 8.64, "true_distance_m": 0.55, "true_bearing_deg": 8.1, "nearest_name": "chair", "nearest_height_m": 1.141308, "layout": 9},
+  {"item": "chair", "surface": "floor", "centre": [3.19, 1.86], "status": "arrived", "nav2_status": "arrived", "closest_approach_m": 0.253, "closest_object_gap_m": 0.1469774466021606, "closest_person_gap_m": 0.9277398584841334, "scan_agreement": 0.656, "best_elsewhere": 0.522, "near_item": true, "correct": true, "sim_duration_s": 7.88, "path_length_m": 1.409, "start_truth": [2.197, 3.041, -1.699], "goal": [3.438, 2.363, -2.028], "end_truth": [3.446112185417492, 2.409298838131885, -2.0171129874945986], "end_estimate": [3.423, 2.396, -2.016], "arrival_localization_error_m": 0.019, "rolled_after_arrival_m": 0.002, "goal_position_error_m": 0.048, "goal_heading_error_deg": 0.65, "localization_error_m": 0.026, "localization_heading_error_deg": 0.06, "distance_to_item_m": 0.606, "bearing_to_item_error_deg": 0.57, "true_distance_m": 0.64, "true_bearing_deg": 7.6, "nearest_name": "chair", "nearest_height_m": 1.141308, "layout": 9},
+  {"item": "hat", "surface": "sideboard", "centre": [0.25, 2.14], "status": "arrived", "nav2_status": "arrived", "closest_approach_m": 0.209, "closest_object_gap_m": 0.1139642460922011, "closest_person_gap_m": 1.9797908101195878, "scan_agreement": 0.914, "best_elsewhere": 0.739, "near_item": true, "correct": true, "sim_duration_s": 10.98, "path_length_m": 1.883, "start_truth": [2.197, 3.041, -1.699], "goal": [0.713, 2.138, 3.136], "end_truth": [0.8350062010896833, 2.1687617076041863, 3.1373799396023387], "end_estimate": [0.76, 2.137, 3.136], "arrival_localization_error_m": 0.085, "rolled_after_arrival_m": 0.0, "goal_position_error_m": 0.126, "goal_heading_error_deg": 0.07, "localization_error_m": 0.081, "localization_heading_error_deg": 0.09, "distance_to_item_m": 0.586, "bearing_to_item_error_deg": 3.06, "true_distance_m": 0.57, "true_bearing_deg": 3.3, "nearest_name": "sideboard", "nearest_height_m": 0.8, "layout": 9},
+  {"item": "suitcase", "surface": "floor", "centre": [0.83, 1.18], "status": "collided", "nav2_status": "cancelled", "closest_approach_m": 0.088, "closest_object_gap_m": 0.0022917852116062093, "closest_person_gap_m": 0.0022917852116062093, "scan_agreement": 0.833, "best_elsewhere": 0.653, "near_item": false, "correct": false, "sim_duration_s": 15.95, "path_length_m": 3.41, "start_truth": [2.278, 3.367, -3.021], "goal": [0.338, 0.913, 0.498], "end_truth": [2.937970433586458, 0.6841013338667747, -2.711738597181015], "end_estimate": [2.939, 0.628, -2.697], "arrival_localization_error_m": 0.067, "rolled_after_arrival_m": 0.033, "goal_position_error_m": 2.61, "goal_heading_error_deg": 176.12, "localization_error_m": 0.056, "localization_heading_error_deg": 0.86, "distance_to_item_m": 2.166, "bearing_to_item_error_deg": 37.87, "true_distance_m": 2.14, "true_bearing_deg": 37.5, "nearest_name": "person", "nearest_height_m": 1.740529, "contact_name": "person", "contact_height_m": 1.740529, "layout": 10},
+  {"item": "chair", "surface": "floor", "centre": [2.55, 2.69], "status": "arrived", "nav2_status": "arrived", "closest_approach_m": 0.152, "closest_object_gap_m": 0.05934181032150852, "closest_person_gap_m": 1.7524088857537345, "scan_agreement": 0.711, "best_elsewhere": 0.606, "near_item": true, "correct": true, "sim_duration_s": 8.57, "path_length_m": 1.215, "start_truth": [2.278, 3.367, -3.021], "goal": [2.188, 2.263, 0.867], "end_truth": [2.1537057162267947, 2.2839550237114885, 0.8653418570439749], "end_estimate": [2.093, 2.261, 0.861], "arrival_localization_error_m": 0.066, "rolled_after_arrival_m": 0.002, "goal_position_error_m": 0.04, "goal_heading_error_deg": 0.12, "localization_error_m": 0.065, "localization_heading_error_deg": 0.26, "distance_to_item_m": 0.567, "bearing_to_item_error_deg": 3.88, "true_distance_m": 0.47, "true_bearing_deg": 10.0, "nearest_name": "chair", "nearest_height_m": 1.141308, "layout": 10},
+  {"item": "hat", "surface": "coffee_table", "centre": [1.55, 3.1], "status": "arrived", "nav2_status": "arrived", "closest_approach_m": 0.253, "closest_object_gap_m": 0.21565671368003017, "closest_person_gap_m": 2.56554253581553, "scan_agreement": 0.811, "best_elsewhere": 0.65, "near_item": true, "correct": true, "sim_duration_s": 3.1, "path_length_m": 0.329, "start_truth": [2.278, 3.367, -3.021], "goal": [2.013, 3.088, 3.115], "end_truth": [2.053421278226782, 3.126293767386857, 3.125457866918135], "end_estimate": [2.04, 3.118, 3.123], "arrival_localization_error_m": 0.014, "rolled_after_arrival_m": 0.002, "goal_position_error_m": 0.056, "goal_heading_error_deg": 0.62, "localization_error_m": 0.016, "localization_heading_error_deg": 0.12, "distance_to_item_m": 0.504, "bearing_to_item_error_deg": 3.91, "true_distance_m": 0.51, "true_bearing_deg": 5.4, "nearest_name": "coffee_table", "nearest_height_m": 0.42, "layout": 10},
+  {"item": "laptop", "surface": "kitchen_counter", "centre": [4.28, 0.4], "status": "arrived", "nav2_status": "arrived", "closest_approach_m": 0.191, "closest_object_gap_m": 0.05739535567988942, "closest_person_gap_m": 1.09715872796435, "scan_agreement": 0.903, "best_elsewhere": 0.694, "near_item": true, "correct": true, "sim_duration_s": 14.8, "path_length_m": 3.05, "start_truth": [2.278, 3.367, -3.021], "goal": [4.288, 1.012, -1.583], "end_truth": [4.258633092200778, 1.1461577523087418, -1.567672414388086], "end_estimate": [4.267, 1.06, -1.575], "arrival_localization_error_m": 0.09, "rolled_after_arrival_m": 0.001, "goal_position_error_m": 0.137, "goal_heading_error_deg": 0.88, "localization_error_m": 0.086, "localization_heading_error_deg": 0.44, "distance_to_item_m": 0.746, "bearing_to_item_error_deg": 1.46, "true_distance_m": 0.78, "true_bearing_deg": 3.7, "nearest_name": "kitchen_counter", "nearest_height_m": 0.92, "layout": 10},
+  {"item": "backpack", "surface": "floor", "centre": [3.17, 3.7], "status": "arrived", "nav2_status": "arrived", "closest_approach_m": 0.376, "closest_object_gap_m": 0.24949318412661092, "closest_person_gap_m": 1.1845244057023174, "scan_agreement": 0.683, "best_elsewhere": 0.606, "near_item": true, "correct": true, "sim_duration_s": 3.96, "path_length_m": 0.383, "start_truth": [3.367, 2.969, -2.546], "goal": [3.013, 3.163, 1.286], "end_truth": [3.047549007889114, 3.1596930828152154, 1.3506852427574503], "end_estimate": [3.025, 3.136, 1.34], "arrival_localization_error_m": 0.03, "rolled_after_arrival_m": 0.001, "goal_position_error_m": 0.035, "goal_heading_error_deg": 3.72, "localization_error_m": 0.032, "localization_heading_error_deg": 0.61, "distance_to_item_m": 0.554, "bearing_to_item_error_deg": 0.16, "true_distance_m": 0.53, "true_bearing_deg": 3.1, "nearest_name": "chair", "nearest_height_m": 1.141308, "layout": 11},
+  {"item": "hat", "surface": "sideboard", "centre": [0.27, 2.64], "status": "collided", "nav2_status": "cancelled", "closest_approach_m": 0.115, "closest_object_gap_m": 0.0007271400987095833, "closest_person_gap_m": 0.8333679690825075, "scan_agreement": 0.878, "best_elsewhere": 0.697, "near_item": true, "correct": false, "sim_duration_s": 16.49, "path_length_m": 3.529, "start_truth": [3.367, 2.969, -2.546], "goal": [0.713, 2.388, 2.623], "end_truth": [1.0809767409677127, 2.3309246189832966, 2.9897443239209704], "end_estimate": [1.006, 2.292, 3.012], "arrival_localization_error_m": 0.08, "rolled_after_arrival_m": 0.029, "goal_position_error_m": 0.373, "goal_heading_error_deg": 21.01, "localization_error_m": 0.085, "localization_heading_error_deg": 1.26, "distance_to_item_m": 0.868, "bearing_to_item_error_deg": 12.16, "true_distance_m": 0.86, "true_bearing_deg": 12.0, "nearest_name": "shoe", "nearest_height_m": 0.08955099999999999, "contact_name": "shoe", "contact_height_m": 0.08955099999999999, "layout": 11},
+  {"item": "laptop", "surface": "dining_table", "centre": [1.44, 1.13], "status": "collided", "nav2_status": "cancelled", "closest_approach_m": 0.13, "closest_object_gap_m": 0.0019677381347426165, "closest_person_gap_m": 0.9277629415804793, "scan_agreement": 0.9, "best_elsewhere": 0.689, "near_item": false, "correct": false, "sim_duration_s": 14.51, "path_length_m": 3.237, "start_truth": [3.367, 2.969, -2.546], "goal": [0.988, 1.137, -0.017], "end_truth": [1.217040822616984, 2.108978498514903, -1.9589175500080507], "end_estimate": [1.161, 2.085, -1.952], "arrival_localization_error_m": 0.073, "rolled_after_arrival_m": 0.001, "goal_position_error_m": 0.998, "goal_heading_error_deg": 111.29, "localization_error_m": 0.061, "localization_heading_error_deg": 0.37, "distance_to_item_m": 1.004, "bearing_to_item_error_deg": 35.07, "true_distance_m": 1.01, "true_bearing_deg": 36.1, "nearest_name": "shoe", "nearest_height_m": 0.08955099999999999, "contact_name": "shoe", "contact_height_m": 0.08955099999999999, "layout": 11},
+  {"item": "backpack", "surface": "kitchen_counter", "centre": [3.95, 0.57], "status": "arrived", "nav2_status": "arrived", "closest_approach_m": 0.287, "closest_object_gap_m": 0.19423646368902964, "closest_person_gap_m": 1.7740930482334705, "scan_agreement": 0.944, "best_elsewhere": 0.703, "near_item": true, "correct": true, "sim_duration_s": 13.97, "path_length_m": 2.634, "start_truth": [4.58, 3.653, -0.575], "goal": [3.938, 1.012, -1.543], "end_truth": [3.977134830531829, 1.1250379559885497, -1.5298736035943223], "end_estimate": [3.951, 1.057, -1.535], "arrival_localization_error_m": 0.071, "rolled_after_arrival_m": 0.0, "goal_position_error_m": 0.119, "goal_heading_error_deg": 0.73, "localization_error_m": 0.073, "localization_heading_error_deg": 0.31, "distance_to_item_m": 0.556, "bearing_to_item_error_deg": 5.14, "true_distance_m": 0.54, "true_bearing_deg": 5.7, "nearest_name": "shoe", "nearest_height_m": 0.08955099999999999, "layout": 12},
+  {"item": "suitcase", "surface": "floor", "centre": [3.23, 2.71], "status": "arrived", "nav2_status": "arrived", "closest_approach_m": 0.347, "closest_object_gap_m": 0.2731910728678289, "closest_person_gap_m": 2.8039870219748115, "scan_agreement": 0.728, "best_elsewhere": 0.672, "near_item": true, "correct": true, "sim_duration_s": 8.5, "path_length_m": 1.443, "start_truth": [4.58, 3.653, -0.575], "goal": [3.138, 3.263, -1.405], "end_truth": [3.1947625806867843, 3.2890282980937666, -1.3890558823440418], "end_estimate": [3.18, 3.287, -1.402], "arrival_localization_error_m": 0.018, "rolled_after_arrival_m": 0.002, "goal_position_error_m": 0.063, "goal_heading_error_deg": 0.91, "localization_error_m": 0.015, "localization_heading_error_deg": 0.75, "distance_to_item_m": 0.58, "bearing_to_item_error_deg": 6.93, "true_distance_m": 0.59, "true_bearing_deg": 9.2, "nearest_name": "toybox", "nearest_height_m": 0.283806, "layout": 12},
+  {"item": "hat", "surface": "coffee_table", "centre": [1.1, 3.26], "status": "collided", "nav2_status": "cancelled", "closest_approach_m": 0.105, "closest_object_gap_m": 0.0, "closest_person_gap_m": 1.9562188319948746, "scan_agreement": 0.892, "best_elsewhere": 0.658, "near_item": false, "correct": false, "sim_duration_s": 11.34, "path_length_m": 2.596, "start_truth": [4.58, 3.653, -0.575], "goal": [1.088, 2.388, 1.556], "end_truth": [2.253977385618273, 2.639509708222802, -1.9113725780786053], "end_estimate": [2.205, 2.623, -1.902], "arrival_localization_error_m": 0.057, "rolled_after_arrival_m": 0.012, "goal_position_error_m": 1.193, "goal_heading_error_deg": 161.31, "localization_error_m": 0.052, "localization_heading_error_deg": 0.53, "distance_to_item_m": 1.31, "bearing_to_item_error_deg": 98.75, "true_distance_m": 1.29, "true_bearing_deg": 98.3, "nearest_name": "glove", "nearest_height_m": 0.052788, "contact_name": "glove", "contact_height_m": 0.052788, "layout": 12},
+  {"item": "laptop", "surface": "sideboard", "centre": [0.27, 1.87], "status": "collided", "nav2_status": "cancelled", "closest_approach_m": 0.105, "closest_object_gap_m": 0.0, "closest_person_gap_m": 1.9706140258934197, "scan_agreement": 0.894, "best_elsewhere": 0.667, "near_item": false, "correct": false, "sim_duration_s": 11.23, "path_length_m": 2.61, "start_truth": [4.58, 3.653, -0.575], "goal": [0.713, 1.863, 3.125], "end_truth": [2.2332348725226128, 2.642522334042675, -1.752108319244843], "end_estimate": [2.188, 2.629, -1.747], "arrival_localization_error_m": 0.057, "rolled_after_arrival_m": 0.016, "goal_position_error_m": 1.709, "goal_heading_error_deg": 80.58, "localization_error_m": 0.047, "localization_heading_error_deg": 0.28, "distance_to_item_m": 2.11, "bearing_to_item_error_deg": 58.13, "true_distance_m": 2.11, "true_bearing_deg": 58.1, "nearest_name": "glove", "nearest_height_m": 0.052788, "contact_name": "glove", "contact_height_m": 0.052788, "layout": 12},
+  {"item": "backpack", "surface": "floor", "centre": [4.22, 3.02], "status": "collided", "nav2_status": "cancelled", "closest_approach_m": 0.106, "closest_object_gap_m": 0.0006100842148778068, "closest_person_gap_m": 0.9542078457667015, "scan_agreement": 0.731, "best_elsewhere": 0.575, "near_item": false, "correct": false, "sim_duration_s": 13.18, "path_length_m": 1.843, "start_truth": [2.488, 2.288, 2.367], "goal": [3.663, 2.963, 0.103], "end_truth": [3.2588690807654728, 2.6550396763832738, -0.3668936487082672], "end_estimate": [3.225, 2.621, -0.365], "arrival_localization_error_m": 0.049, "rolled_after_arrival_m": 0.007, "goal_position_error_m": 0.507, "goal_heading_error_deg": 26.91, "localization_error_m": 0.048, "localization_heading_error_deg": 0.11, "distance_to_item_m": 1.028, "bearing_to_item_error_deg": 41.81, "true_distance_m": 1.03, "true_bearing_deg": 43.7, "nearest_name": "glove", "nearest_height_m": 0.052788, "contact_name": "glove", "contact_height_m": 0.052788, "layout": 13},
+  {"item": "suitcase", "surface": "floor", "centre": [3.66, 3.11], "status": "collided", "nav2_status": "cancelled", "closest_approach_m": 0.131, "closest_object_gap_m": 0.0032884356889006094, "closest_person_gap_m": 0.887026010948466, "scan_agreement": 0.775, "best_elsewhere": 0.597, "near_item": true, "correct": false, "sim_duration_s": 3.89, "path_length_m": 0.735, "start_truth": [2.488, 2.288, 2.367], "goal": [4.163, 2.863, 2.684], "end_truth": [3.196926479907574, 2.405022839648931, 0.8266982860014178], "end_estimate": [3.185, 2.368, 0.818], "arrival_localization_error_m": 0.037, "rolled_after_arrival_m": 0.007, "goal_position_error_m": 1.068, "goal_heading_error_deg": 106.41, "localization_error_m": 0.039, "localization_heading_error_deg": 0.5, "distance_to_item_m": 0.843, "bearing_to_item_error_deg": 9.33, "true_distance_m": 0.83, "true_bearing_deg": 9.3, "nearest_name": "glove", "nearest_height_m": 0.052788, "contact_name": "glove", "contact_height_m": 0.052788, "layout": 13},
+  {"item": "chair", "surface": "floor", "centre": [2.05, 3.45], "status": "arrived", "nav2_status": "arrived", "closest_approach_m": 0.199, "closest_object_gap_m": 0.07749937456277707, "closest_person_gap_m": 1.4997872722353536, "scan_agreement": 0.717, "best_elsewhere": 0.578, "near_item": true, "correct": true, "sim_duration_s": 112.39, "path_length_m": 2.359, "start_truth": [2.488, 2.288, 2.367], "goal": [2.212, 2.913, 1.864], "end_truth": [2.252208405482265, 2.8785763987828026, 1.847155261838337], "end_estimate": [2.222, 2.833, 1.855], "arrival_localization_error_m": 0.055, "rolled_after_arrival_m": 0.0, "goal_position_error_m": 0.052, "goal_heading_error_deg": 0.99, "localization_error_m": 0.055, "localization_heading_error_deg": 0.43, "distance_to_item_m": 0.606, "bearing_to_item_error_deg": 3.65, "true_distance_m": 0.56, "true_bearing_deg": 6.1, "nearest_name": "chair", "nearest_height_m": 1.141308, "layout": 13},
+  {"item": "laptop", "surface": "kitchen_counter", "centre": [4.45, 0.33], "status": "arrived", "nav2_status": "arrived", "closest_approach_m": 0.345, "closest_object_gap_m": 0.21032651532480134, "closest_person_gap_m": 0.29151786128805895, "scan_agreement": 0.853, "best_elsewhere": 0.764, "near_item": true, "correct": true, "sim_duration_s": 12.31, "path_length_m": 2.25, "start_truth": [2.488, 2.288, 2.367], "goal": [4.438, 1.012, -1.552], "end_truth": [4.419774693920177, 1.183311224775456, -1.5018159717930375], "end_estimate": [4.406, 1.039, -1.531], "arrival_localization_error_m": 0.134, "rolled_after_arrival_m": 0.0, "goal_position_error_m": 0.172, "goal_heading_error_deg": 2.9, "localization_error_m": 0.145, "localization_heading_error_deg": 1.65, "distance_to_item_m": 0.854, "bearing_to_item_error_deg": 1.92, "true_distance_m": 0.85, "true_bearing_deg": 2.5, "nearest_name": "kitchen_counter", "nearest_height_m": 0.92, "layout": 13},
+  {"item": "backpack", "surface": "dining_table", "centre": [2.29, 1.48], "status": "arrived", "nav2_status": "arrived", "closest_approach_m": 0.245, "closest_object_gap_m": 0.11081153655801762, "closest_person_gap_m": 0.11081153655801762, "scan_agreement": 0.819, "best_elsewhere": 0.594, "near_item": true, "correct": true, "sim_duration_s": 6.95, "path_length_m": 1.096, "start_truth": [3.428, 2.284, -0.234], "goal": [2.288, 2.013, -1.566], "end_truth": [2.3652771406985096, 2.048335861759027, -1.5993143181578242], "end_estimate": [2.332, 2.003, -1.605], "arrival_localization_error_m": 0.056, "rolled_after_arrival_m": 0.004, "goal_position_error_m": 0.086, "goal_heading_error_deg": 1.9, "localization_error_m": 0.056, "localization_heading_error_deg": 0.31, "distance_to_item_m": 0.573, "bearing_to_item_error_deg": 5.91, "true_distance_m": 0.55, "true_bearing_deg": 3.8, "nearest_name": "person", "nearest_height_m": 1.740529, "layout": 14},
+  {"item": "suitcase", "surface": "floor", "centre": [2.4, 3.15], "status": "arrived", "nav2_status": "arrived", "closest_approach_m": 0.128, "closest_object_gap_m": 0.030517635914926268, "closest_person_gap_m": 0.030517635914926268, "scan_agreement": 0.719, "best_elsewhere": 0.564, "near_item": true, "correct": true, "sim_duration_s": 13.03, "path_length_m": 1.871, "start_truth": [3.428, 2.284, -0.234], "goal": [2.238, 2.613, 1.277], "end_truth": [2.2435082506894077, 2.6159283785493477, 1.2861830052121497], "end_estimate": [2.197, 2.588, 1.284], "arrival_localization_error_m": 0.055, "rolled_after_arrival_m": 0.001, "goal_position_error_m": 0.007, "goal_heading_error_deg": 0.51, "localization_error_m": 0.055, "localization_heading_error_deg": 0.14, "distance_to_item_m": 0.557, "bearing_to_item_error_deg": 0.02, "true_distance_m": 0.53, "true_bearing_deg": 0.1, "nearest_name": "person", "nearest_height_m": 1.740529, "layout": 14},
+  {"item": "chair", "surface": "floor", "centre": [3.56, 3.44], "status": "arrived", "nav2_status": "arrived", "closest_approach_m": 0.215, "closest_object_gap_m": 0.08092271807844237, "closest_person_gap_m": 0.6329041994511931, "scan_agreement": 0.692, "best_elsewhere": 0.608, "near_item": true, "correct": true, "sim_duration_s": 5.0, "path_length_m": 0.637, "start_truth": [3.428, 2.284, -0.234], "goal": [3.312, 2.938, 1.113], "end_truth": [3.3426300828573345, 2.905485373794717, 1.0970332870800512], "end_estimate": [3.325, 2.895, 1.101], "arrival_localization_error_m": 0.029, "rolled_after_arrival_m": 0.004, "goal_position_error_m": 0.044, "goal_heading_error_deg": 0.92, "localization_error_m": 0.021, "localization_heading_error_deg": 0.23, "distance_to_item_m": 0.577, "bearing_to_item_error_deg": 5.01, "true_distance_m": 0.68, "true_bearing_deg": 0.3, "nearest_name": "shoe", "nearest_height_m": 0.08955099999999999, "layout": 14},
+  {"item": "hat", "surface": "dining_table", "centre": [1.86, 1.06], "status": "arrived", "nav2_status": "arrived", "closest_approach_m": 0.182, "closest_object_gap_m": 0.2020555687238333, "closest_person_gap_m": 0.7417370161026619, "scan_agreement": 0.903, "best_elsewhere": 0.711, "near_item": true, "correct": true, "sim_duration_s": 15.41, "path_length_m": 2.868, "start_truth": [3.428, 2.284, -0.234], "goal": [1.863, 0.588, 1.576], "end_truth": [1.9344151291580722, 0.6177661043418974, 1.6345304788016404], "end_estimate": [1.879, 0.569, 1.638], "arrival_localization_error_m": 0.069, "rolled_after_arrival_m": 0.001, "goal_position_error_m": 0.078, "goal_heading_error_deg": 3.35, "localization_error_m": 0.074, "localization_heading_error_deg": 0.22, "distance_to_item_m": 0.448, "bearing_to_item_error_deg": 5.9, "true_distance_m": 0.44, "true_bearing_deg": 7.9, "nearest_name": "dining_table", "nearest_height_m": 0.75, "layout": 14},
+  {"item": "suitcase", "surface": "floor", "centre": [2.39, 2.18], "status": "arrived", "nav2_status": "arrived", "closest_approach_m": 0.202, "closest_object_gap_m": 0.06721764755178374, "closest_person_gap_m": 1.6285421608194575, "scan_agreement": 0.817, "best_elsewhere": 0.628, "near_item": true, "correct": true, "sim_duration_s": 8.24, "path_length_m": 1.4, "start_truth": [2.274, 3.447, -2.755], "goal": [1.838, 2.087, 0.166], "end_truth": [1.861440842107616, 2.1383908568425314, 0.10025471301067067], "end_estimate": [1.786, 2.113, 0.1], "arrival_localization_error_m": 0.074, "rolled_after_arrival_m": 0.001, "goal_position_error_m": 0.056, "goal_heading_error_deg": 3.76, "localization_error_m": 0.08, "localization_heading_error_deg": 0.0, "distance_to_item_m": 0.53, "bearing_to_item_error_deg": 1.24, "true_distance_m": 0.5, "true_bearing_deg": 3.8, "nearest_name": "suitcase", "nearest_height_m": 0.769816, "layout": 15},
+  {"item": "chair", "surface": "floor", "centre": [3.74, 2.57], "status": "arrived", "nav2_status": "arrived", "closest_approach_m": 0.224, "closest_object_gap_m": 0.12149297446338159, "closest_person_gap_m": 0.7085647837640754, "scan_agreement": 0.803, "best_elsewhere": 0.706, "near_item": true, "correct": true, "sim_duration_s": 13.28, "path_length_m": 2.53, "start_truth": [2.274, 3.447, -2.755], "goal": [4.237, 2.312, 2.664], "end_truth": [4.243263446815749, 2.367714470214532, 2.7350582331125777], "end_estimate": [4.251, 2.336, 2.724], "arrival_localization_error_m": 0.04, "rolled_after_arrival_m": 0.001, "goal_position_error_m": 0.056, "goal_heading_error_deg": 4.07, "localization_error_m": 0.033, "localization_heading_error_deg": 0.64, "distance_to_item_m": 0.542, "bearing_to_item_error_deg": 1.4, "true_distance_m": 0.67, "true_bearing_deg": 7.6, "nearest_name": "chair", "nearest_height_m": 1.141308, "layout": 15},
+  {"item": "hat", "surface": "sideboard", "centre": [0.22, 2.28], "status": "arrived", "nav2_status": "arrived", "closest_approach_m": 0.204, "closest_object_gap_m": 0.0684722239146026, "closest_person_gap_m": 1.6159184762897727, "scan_agreement": 0.875, "best_elsewhere": 0.692, "near_item": true, "correct": true, "sim_duration_s": 12.02, "path_length_m": 2.231, "start_truth": [2.274, 3.447, -2.755], "goal": [0.713, 2.288, -3.126], "end_truth": [0.853938438196055, 2.2995480162386706, -3.117695353104361], "end_estimate": [0.764, 2.283, -3.121], "arrival_localization_error_m": 0.097, "rolled_after_arrival_m": 0.0, "goal_position_error_m": 0.142, "goal_heading_error_deg": 0.5, "localization_error_m": 0.091, "localization_heading_error_deg": 0.19, "distance_to_item_m": 0.634, "bearing_to_item_error_deg": 0.4, "true_distance_m": 0.63, "true_bearing_deg": 0.1, "nearest_name": "coffee_table", "nearest_height_m": 0.42, "layout": 15},
+  {"item": "laptop", "surface": "dining_table", "centre": [1.56, 1.07], "status": "collided", "nav2_status": "cancelled", "closest_approach_m": 0.099, "closest_object_gap_m": 0.00018928112598751157, "closest_person_gap_m": 1.755138041493637, "scan_agreement": 0.817, "best_elsewhere": 0.664, "near_item": false, "correct": false, "sim_duration_s": 2.16, "path_length_m": 0.348, "start_truth": [2.274, 3.447, -2.755], "goal": [1.562, 0.588, 1.576], "end_truth": [2.3859858383976795, 3.1280369251552793, -2.525383796338856], "end_estimate": [2.364, 3.122, -2.535], "arrival_localization_error_m": 0.006, "rolled_after_arrival_m": 0.02, "goal_position_error_m": 2.671, "goal_heading_error_deg": 125.01, "localization_error_m": 0.023, "localization_heading_error_deg": 0.57, "distance_to_item_m": 2.218, "bearing_to_item_error_deg": 32.83, "true_distance_m": 2.21, "true_bearing_deg": 33.0, "nearest_name": "shoe", "nearest_height_m": 0.08955099999999999, "contact_name": "shoe", "contact_height_m": 0.08955099999999999, "layout": 15}
+ ],
+ "new": [
+  {"item": "suitcase", "surface": "floor", "centre": [2.84, 2.2], "status": "arrived", "nav2_status": "arrived", "closest_approach_m": 0.296, "closest_object_gap_m": 0.21157601357276584, "closest_person_gap_m": 0.6769998146836775, "scan_agreement": 0.803, "best_elsewhere": 0.708, "near_item": true, "correct": true, "sim_duration_s": 10.94, "path_length_m": 1.833, "start_truth": [0.886, 1.814, 0.009], "goal": [2.413, 2.562, -0.703], "end_truth": [2.4103884924895906, 2.5758457570307924, -0.7057824159317995], "end_estimate": [2.364, 2.57, -0.703], "arrival_localization_error_m": 0.051, "rolled_after_arrival_m": 0.002, "goal_position_error_m": 0.014, "goal_heading_error_deg": 0.14, "localization_error_m": 0.047, "localization_heading_error_deg": 0.18, "distance_to_item_m": 0.571, "bearing_to_item_error_deg": 0.74, "true_distance_m": 0.58, "true_bearing_deg": 4.2, "nearest_name": "suitcase", "nearest_height_m": 0.769816, "layout": 0},
+  {"item": "chair", "surface": "floor", "centre": [4.38, 1.94], "status": "arrived", "nav2_status": "arrived", "closest_approach_m": 0.19, "closest_object_gap_m": 0.06585259074749228, "closest_person_gap_m": 0.06585259074749228, "scan_agreement": 0.736, "best_elsewhere": 0.65, "near_item": true, "correct": true, "sim_duration_s": 25.06, "path_length_m": 4.618, "start_truth": [0.886, 1.814, 0.009], "goal": [4.288, 1.388, 1.405], "end_truth": [4.278729006681882, 1.4145782528756352, 1.4595298575606346], "end_estimate": [4.276, 1.276, 1.42], "arrival_localization_error_m": 0.139, "rolled_after_arrival_m": 0.0, "goal_position_error_m": 0.028, "goal_heading_error_deg": 3.13, "localization_error_m": 0.139, "localization_heading_error_deg": 2.29, "distance_to_item_m": 0.535, "bearing_to_item_error_deg": 4.53, "true_distance_m": 0.59, "true_bearing_deg": 7.6, "nearest_name": "chair", "nearest_height_m": 1.141308, "layout": 0},
+  {"item": "hat", "surface": "sideboard", "centre": [0.22, 2.19], "status": "arrived", "nav2_status": "arrived", "closest_approach_m": 0.294, "closest_object_gap_m": 0.42517654301869057, "closest_person_gap_m": 2.2887090050577754, "scan_agreement": 0.844, "best_elsewhere": 0.744, "near_item": true, "correct": true, "sim_duration_s": 4.61, "path_length_m": 0.394, "start_truth": [0.886, 1.814, 0.009], "goal": [0.713, 2.188, 3.137], "end_truth": [0.8176682374995461, 2.187575238299226, 3.062768063476813], "end_estimate": [0.707, 2.173, 3.056], "arrival_localization_error_m": 0.117, "rolled_after_arrival_m": 0.003, "goal_position_error_m": 0.105, "goal_heading_error_deg": 4.23, "localization_error_m": 0.112, "localization_heading_error_deg": 0.41, "distance_to_item_m": 0.598, "bearing_to_item_error_deg": 4.28, "true_distance_m": 0.59, "true_bearing_deg": 3.9, "nearest_name": "sideboard", "nearest_height_m": 0.8, "layout": 0},
+  {"item": "laptop", "surface": "kitchen_counter", "centre": [3.85, 0.29], "status": "arrived", "nav2_status": "arrived", "closest_approach_m": 0.193, "closest_object_gap_m": 0.06193260511137098, "closest_person_gap_m": 0.06193260511137098, "scan_agreement": 0.892, "best_elsewhere": 0.742, "near_item": true, "correct": true, "sim_duration_s": 27.76, "path_length_m": 5.18, "start_truth": [0.886, 1.814, 0.009], "goal": [3.388, 0.288, 0.005], "end_truth": [3.323590333457526, 0.33536453203426975, 0.017072963907016313], "end_estimate": [3.338, 0.285, 0.04], "arrival_localization_error_m": 0.052, "rolled_after_arrival_m": 0.001, "goal_position_error_m": 0.08, "goal_heading_error_deg": 0.67, "localization_error_m": 0.052, "localization_heading_error_deg": 1.3, "distance_to_item_m": 0.528, "bearing_to_item_error_deg": 5.9, "true_distance_m": 0.54, "true_bearing_deg": 2.9, "nearest_name": "kitchen_counter", "nearest_height_m": 0.92, "layout": 0},
+  {"item": "backpack", "surface": "floor", "centre": [4.59, 3.66], "status": "arrived", "nav2_status": "arrived", "closest_approach_m": 0.39, "closest_object_gap_m": 0.284789330096567, "closest_person_gap_m": 3.1947830177291814, "scan_agreement": 0.806, "best_elsewhere": 0.731, "near_item": true, "correct": true, "sim_duration_s": 5.54, "path_length_m": 0.769, "start_truth": [3.292, 3.298, 1.659], "goal": [4.088, 3.413, 0.458], "end_truth": [4.045326792554316, 3.4176018755943502, 0.43014612742983815], "end_estimate": [4.039, 3.414, 0.441], "arrival_localization_error_m": 0.005, "rolled_after_arrival_m": 0.001, "goal_position_error_m": 0.042, "goal_heading_error_deg": 1.58, "localization_error_m": 0.007, "localization_heading_error_deg": 0.63, "distance_to_item_m": 0.596, "bearing_to_item_error_deg": 0.65, "true_distance_m": 0.58, "true_bearing_deg": 2.3, "nearest_name": "backpack", "nearest_height_m": 0.440148, "layout": 1},
+  {"item": "chair", "surface": "floor", "centre": [4.47, 2.18], "status": "arrived", "nav2_status": "arrived", "closest_approach_m": 0.272, "closest_object_gap_m": 0.16659052871168656, "closest_person_gap_m": 3.119129520289719, "scan_agreement": 0.764, "best_elsewhere": 0.686, "near_item": true, "correct": true, "sim_duration_s": 7.78, "path_length_m": 1.174, "start_truth": [3.292, 3.298, 1.659], "goal": [3.913, 2.238, -0.103], "end_truth": [3.899862218128697, 2.3050048520855206, -0.08849377877557789], "end_estimate": [3.875, 2.265, -0.092], "arrival_localization_error_m": 0.047, "rolled_after_arrival_m": 0.001, "goal_position_error_m": 0.069, "goal_heading_error_deg": 0.82, "localization_error_m": 0.047, "localization_heading_error_deg": 0.21, "distance_to_item_m": 0.584, "bearing_to_item_error_deg": 7.3, "true_distance_m": 0.67, "true_bearing_deg": 14.5, "nearest_name": "chair", "nearest_height_m": 1.141308, "layout": 1},
+  {"item": "hat", "surface": "dining_table", "centre": [2.45, 1.5], "status": "arrived", "nav2_status": "arrived", "closest_approach_m": 0.28, "closest_object_gap_m": 1.048535201103161, "closest_person_gap_m": 1.8429647410083247, "scan_agreement": 0.897, "best_elsewhere": 0.703, "near_item": true, "correct": true, "sim_duration_s": 8.68, "path_length_m": 1.46, "start_truth": [3.292, 3.298, 1.659], "goal": [2.438, 2.013, -1.546], "end_truth": [2.500367212624459, 2.08036808433561, -1.5420985789749346], "end_estimate": [2.464, 2.059, -1.542], "arrival_localization_error_m": 0.046, "rolled_after_arrival_m": 0.002, "goal_position_error_m": 0.093, "goal_heading_error_deg": 0.25, "localization_error_m": 0.042, "localization_heading_error_deg": 0.01, "distance_to_item_m": 0.583, "bearing_to_item_error_deg": 6.6, "true_distance_m": 0.57, "true_bearing_deg": 5.5, "nearest_name": "dining_table", "nearest_height_m": 0.75, "layout": 1},
+  {"item": "laptop", "surface": "kitchen_counter", "centre": [4.64, 0.47], "status": "collided", "nav2_status": "cancelled", "closest_approach_m": 0.129, "closest_object_gap_m": 0.0023710760400731112, "closest_person_gap_m": 2.948177827776032, "scan_agreement": 0.803, "best_elsewhere": 0.622, "near_item": false, "correct": false, "sim_duration_s": 7.78, "path_length_m": 1.648, "start_truth": [3.292, 3.298, 1.659], "goal": [4.638, 1.012, -1.566], "end_truth": [3.8354685266324493, 1.762927009231258, -0.4413680168148283], "end_estimate": [3.818, 1.705, -0.445], "arrival_localization_error_m": 0.061, "rolled_after_arrival_m": 0.002, "goal_position_error_m": 1.098, "goal_heading_error_deg": 64.45, "localization_error_m": 0.06, "localization_heading_error_deg": 0.23, "distance_to_item_m": 1.523, "bearing_to_item_error_deg": 32.82, "true_distance_m": 1.51, "true_bearing_deg": 33.2, "nearest_name": "glove", "nearest_height_m": 0.052788, "contact_name": "glove", "contact_height_m": 0.052788, "layout": 1},
+  {"item": "backpack", "surface": "kitchen_counter", "centre": [3.84, 0.55], "status": "arrived", "nav2_status": "arrived", "closest_approach_m": 0.268, "closest_object_gap_m": 0.874877128654838, "closest_person_gap_m": 1.4417850197118924, "scan_agreement": 0.922, "best_elsewhere": 0.728, "near_item": true, "correct": true, "sim_duration_s": 5.4, "path_length_m": 0.562, "start_truth": [3.132, 1.092, 3.004], "goal": [3.388, 0.537, 0.028], "end_truth": [3.3319568260295243, 0.5863315596112789, -0.08436937108909366], "end_estimate": [3.347, 0.551, -0.069], "arrival_localization_error_m": 0.031, "rolled_after_arrival_m": 0.0, "goal_position_error_m": 0.074, "goal_heading_error_deg": 6.42, "localization_error_m": 0.038, "localization_heading_error_deg": 0.88, "distance_to_item_m": 0.509, "bearing_to_item_error_deg": 0.74, "true_distance_m": 0.54, "true_bearing_deg": 3.0, "nearest_name": "kitchen_counter", "nearest_height_m": 0.92, "layout": 2},
+  {"item": "suitcase", "surface": "floor", "centre": [2.68, 2.45], "status": "arrived", "nav2_status": "arrived", "closest_approach_m": 0.272, "closest_object_gap_m": 0.1563165033126874, "closest_person_gap_m": 1.4901221927248303, "scan_agreement": 0.853, "best_elsewhere": 0.667, "near_item": true, "correct": true, "sim_duration_s": 11.81, "path_length_m": 2.009, "start_truth": [3.132, 1.092, 3.004], "goal": [2.838, 2.988, -1.856], "end_truth": [2.877011657803143, 2.9926488606919808, -1.9201623710300681], "end_estimate": [2.847, 2.985, -1.918], "arrival_localization_error_m": 0.036, "rolled_after_arrival_m": 0.001, "goal_position_error_m": 0.04, "goal_heading_error_deg": 3.69, "localization_error_m": 0.031, "localization_heading_error_deg": 0.11, "distance_to_item_m": 0.577, "bearing_to_item_error_deg": 0.06, "true_distance_m": 0.59, "true_bearing_deg": 1.3, "nearest_name": "suitcase", "nearest_height_m": 0.769816, "layout": 2},
+  {"item": "hat", "surface": "sideboard", "centre": [0.23, 2.52], "status": "arrived", "nav2_status": "arrived", "closest_approach_m": 0.214, "closest_object_gap_m": 0.19954046542269063, "closest_person_gap_m": 1.4901221927248303, "scan_agreement": 0.939, "best_elsewhere": 0.761, "near_item": true, "correct": true, "sim_duration_s": 23.36, "path_length_m": 4.691, "start_truth": [3.132, 1.092, 3.004], "goal": [0.713, 2.388, 2.874], "end_truth": [0.8389984924846656, 2.385640535453545, 2.8648572138137287], "end_estimate": [0.756, 2.363, 2.863], "arrival_localization_error_m": 0.086, "rolled_after_arrival_m": 0.0, "goal_position_error_m": 0.127, "goal_heading_error_deg": 0.5, "localization_error_m": 0.086, "localization_heading_error_deg": 0.11, "distance_to_item_m": 0.624, "bearing_to_item_error_deg": 3.41, "true_distance_m": 0.62, "true_bearing_deg": 3.7, "nearest_name": "coffee_table", "nearest_height_m": 0.42, "layout": 2},
+  {"item": "laptop", "surface": "coffee_table", "centre": [0.83, 3.19], "status": "arrived", "nav2_status": "arrived", "closest_approach_m": 0.214, "closest_object_gap_m": 0.15678008245219796, "closest_person_gap_m": 1.4901221927248303, "scan_agreement": 0.944, "best_elsewhere": 0.75, "near_item": true, "correct": true, "sim_duration_s": 23.83, "path_length_m": 4.549, "start_truth": [3.132, 1.092, 3.004], "goal": [0.838, 2.388, 1.58], "end_truth": [0.9565923406100366, 2.3857477154080917, 1.6499260197936545], "end_estimate": [0.879, 2.369, 1.647], "arrival_localization_error_m": 0.077, "rolled_after_arrival_m": 0.002, "goal_position_error_m": 0.119, "goal_heading_error_deg": 4.0, "localization_error_m": 0.079, "localization_heading_error_deg": 0.17, "distance_to_item_m": 0.814, "bearing_to_item_error_deg": 4.41, "true_distance_m": 0.79, "true_bearing_deg": 4.6, "nearest_name": "coffee_table", "nearest_height_m": 0.42, "layout": 2},
+  {"item": "backpack", "surface": "floor", "centre": [3.16, 2.55], "status": "collided", "nav2_status": "cancelled", "closest_approach_m": 0.107, "closest_object_gap_m": 0.0, "closest_person_gap_m": 1.020820640541532, "scan_agreement": 0.858, "best_elsewhere": 0.647, "near_item": true, "correct": false, "sim_duration_s": 5.4, "path_length_m": 1.143, "start_truth": [1.236, 2.061, 1.768], "goal": [2.713, 2.212, 0.646], "end_truth": [2.3679578687722467, 2.147541583441832, 0.7745267562374425], "end_estimate": [2.345, 2.121, 0.78], "arrival_localization_error_m": 0.04, "rolled_after_arrival_m": 0.015, "goal_position_error_m": 0.351, "goal_heading_error_deg": 7.35, "localization_error_m": 0.035, "localization_heading_error_deg": 0.29, "distance_to_item_m": 0.888, "bearing_to_item_error_deg": 17.44, "true_distance_m": 0.85, "true_bearing_deg": 17.2, "nearest_name": "glove", "nearest_height_m": 0.052788, "contact_name": "glove", "contact_height_m": 0.052788, "layout": 3},
+  {"item": "suitcase", "surface": "floor", "centre": [4.12, 3.35], "status": "collided", "nav2_status": "cancelled", "closest_approach_m": 0.121, "closest_object_gap_m": 0.0013236506897247174, "closest_person_gap_m": 1.020820640541532, "scan_agreement": 0.875, "best_elsewhere": 0.656, "near_item": false, "correct": false, "sim_duration_s": 5.47, "path_length_m": 1.232, "start_truth": [1.236, 2.061, 1.768], "goal": [3.963, 2.812, 1.286], "end_truth": [2.350903369275958, 2.5304731758934604, 1.2003913455820998], "end_estimate": [2.317, 2.508, 1.201], "arrival_localization_error_m": 0.038, "rolled_after_arrival_m": 0.029, "goal_position_error_m": 1.636, "goal_heading_error_deg": 4.89, "localization_error_m": 0.041, "localization_heading_error_deg": 0.04, "distance_to_item_m": 1.95, "bearing_to_item_error_deg": 43.92, "true_distance_m": 1.98, "true_bearing_deg": 43.9, "nearest_name": "glove", "nearest_height_m": 0.052788, "contact_name": "glove", "contact_height_m": 0.052788, "layout": 3},
+  {"item": "chair", "surface": "floor", "centre": [3.9, 2.4], "status": "collided", "nav2_status": "cancelled", "closest_approach_m": 0.109, "closest_object_gap_m": 0.0, "closest_person_gap_m": 1.020820640541532, "scan_agreement": 0.861, "best_elsewhere": 0.647, "near_item": false, "correct": false, "sim_duration_s": 5.44, "path_length_m": 1.154, "start_truth": [1.236, 2.061, 1.768], "goal": [3.363, 2.238, 0.294], "end_truth": [2.368543644386374, 2.144564691432957, 0.7230767789947918], "end_estimate": [2.329, 2.112, 0.728], "arrival_localization_error_m": 0.038, "rolled_after_arrival_m": 0.026, "goal_position_error_m": 0.998, "goal_heading_error_deg": 24.61, "localization_error_m": 0.051, "localization_heading_error_deg": 0.27, "distance_to_item_m": 1.553, "bearing_to_item_error_deg": 31.96, "true_distance_m": 1.63, "true_bearing_deg": 30.8, "nearest_name": "glove", "nearest_height_m": 0.052788, "contact_name": "glove", "contact_height_m": 0.052788, "layout": 3},
+  {"item": "laptop", "surface": "dining_table", "centre": [1.8, 1.39], "status": "arrived", "nav2_status": "arrived", "closest_approach_m": 0.243, "closest_object_gap_m": 0.49639980461171385, "closest_person_gap_m": 1.020820640541532, "scan_agreement": 0.883, "best_elsewhere": 0.675, "near_item": true, "correct": true, "sim_duration_s": 4.86, "path_length_m": 0.576, "start_truth": [1.236, 2.061, 1.768], "goal": [1.788, 2.013, -1.551], "end_truth": [1.8061393294069654, 2.0428430617355624, -1.469953833427883], "end_estimate": [1.754, 2.018, -1.465], "arrival_localization_error_m": 0.062, "rolled_after_arrival_m": 0.002, "goal_position_error_m": 0.036, "goal_heading_error_deg": 4.63, "localization_error_m": 0.058, "localization_heading_error_deg": 0.3, "distance_to_item_m": 0.653, "bearing_to_item_error_deg": 6.32, "true_distance_m": 0.63, "true_bearing_deg": 4.4, "nearest_name": "dining_table", "nearest_height_m": 0.75, "layout": 3},
+  {"item": "backpack", "surface": "coffee_table", "centre": [1.03, 3.22], "status": "arrived", "nav2_status": "arrived", "closest_approach_m": 0.212, "closest_object_gap_m": 0.26168867476499746, "closest_person_gap_m": 0.26168867476499746, "scan_agreement": 0.892, "best_elsewhere": 0.708, "near_item": true, "correct": true, "sim_duration_s": 16.2, "path_length_m": 3.494, "start_truth": [4.265, 3.539, 1.109], "goal": [1.038, 2.388, 1.58], "end_truth": [1.166226061011472, 2.388357745914851, 1.6393887363376076], "end_estimate": [1.099, 2.362, 1.64], "arrival_localization_error_m": 0.085, "rolled_after_arrival_m": 0.0, "goal_position_error_m": 0.129, "goal_heading_error_deg": 3.41, "localization_error_m": 0.072, "localization_heading_error_deg": 0.04, "distance_to_item_m": 0.843, "bearing_to_item_error_deg": 5.37, "true_distance_m": 0.86, "true_bearing_deg": 6.1, "nearest_name": "coffee_table", "nearest_height_m": 0.42, "layout": 4},
+  {"item": "suitcase", "surface": "floor", "centre": [4.45, 1.46], "status": "cancelled", "nav2_status": "cancelled", "closest_approach_m": 0.212, "closest_object_gap_m": 0.0956213734877287, "closest_person_gap_m": 0.7441945714019806, "scan_agreement": 0.761, "best_elsewhere": 0.658, "near_item": false, "correct": false, "sim_duration_s": 149.33, "path_length_m": 7.022, "start_truth": [4.265, 3.539, 1.109], "goal": [4.088, 1.888, -0.867], "end_truth": [3.647434734076666, 2.078411951697972, 1.0266790793151945], "end_estimate": [3.609, 2.046, 1.024], "arrival_localization_error_m": 0.058, "rolled_after_arrival_m": 0.016, "goal_position_error_m": 0.48, "goal_heading_error_deg": 108.53, "localization_error_m": 0.051, "localization_heading_error_deg": 0.18, "distance_to_item_m": 1.013, "bearing_to_item_error_deg": 96.44, "true_distance_m": 1.0, "true_bearing_deg": 97.3, "nearest_name": "toybox", "nearest_height_m": 0.283806, "layout": 4},
+  {"item": "hat", "surface": "kitchen_counter", "centre": [4.06, 0.51], "status": "arrived", "nav2_status": "arrived", "closest_approach_m": 0.28, "closest_object_gap_m": 0.15509747458159306, "closest_person_gap_m": 0.693046420074222, "scan_agreement": 0.806, "best_elsewhere": 0.678, "near_item": true, "correct": true, "sim_duration_s": 14.76, "path_length_m": 2.749, "start_truth": [4.265, 3.539, 1.109], "goal": [4.062, 1.012, -1.576], "end_truth": [4.037553570041671, 1.1152404269872382, -1.5580709562821573], "end_estimate": [4.022, 1.039, -1.574], "arrival_localization_error_m": 0.078, "rolled_after_arrival_m": 0.001, "goal_position_error_m": 0.106, "goal_heading_error_deg": 1.01, "localization_error_m": 0.077, "localization_heading_error_deg": 0.91, "distance_to_item_m": 0.606, "bearing_to_item_error_deg": 1.39, "true_distance_m": 0.61, "true_bearing_deg": 0.4, "nearest_name": "suitcase", "nearest_height_m": 0.769816, "layout": 4},
+  {"item": "suitcase", "surface": "floor", "centre": [3.17, 1.3], "status": "collided", "nav2_status": "cancelled", "closest_approach_m": 0.123, "closest_object_gap_m": 0.00011260261606325928, "closest_person_gap_m": 0.00011260261606325928, "scan_agreement": 0.778, "best_elsewhere": 0.586, "near_item": true, "correct": false, "sim_duration_s": 9.76, "path_length_m": 0.97, "start_truth": [3.881, 1.647, -0.489], "goal": [3.013, 0.763, 1.286], "end_truth": [3.433783698324412, 0.9254946689803216, 1.83590333594094], "end_estimate": [3.438, 0.882, 1.84], "arrival_localization_error_m": 0.041, "rolled_after_arrival_m": 0.004, "goal_position_error_m": 0.452, "goal_heading_error_deg": 31.52, "localization_error_m": 0.044, "localization_heading_error_deg": 0.22, "distance_to_item_m": 0.458, "bearing_to_item_error_deg": 19.97, "true_distance_m": 0.46, "true_bearing_deg": 20.2, "nearest_name": "person", "nearest_height_m": 1.740529, "contact_name": "person", "contact_height_m": 1.740529, "layout": 5},
+  {"item": "chair", "surface": "floor", "centre": [2.34, 3.37], "status": "arrived", "nav2_status": "arrived", "closest_approach_m": 0.23, "closest_object_gap_m": 0.10972792407338669, "closest_person_gap_m": 0.8934979222487749, "scan_agreement": 0.75, "best_elsewhere": 0.644, "near_item": true, "correct": true, "sim_duration_s": 12.35, "path_length_m": 1.787, "start_truth": [3.881, 1.647, -0.489], "goal": [2.838, 3.113, 2.664], "end_truth": [2.8883380469818793, 3.1036036379689915, 2.679082875864117], "end_estimate": [2.874, 3.086, 2.679], "arrival_localization_error_m": 0.023, "rolled_after_arrival_m": 0.0, "goal_position_error_m": 0.052, "goal_heading_error_deg": 0.87, "localization_error_m": 0.023, "localization_heading_error_deg": 0.02, "distance_to_item_m": 0.61, "bearing_to_item_error_deg": 0.59, "true_distance_m": 0.59, "true_bearing_deg": 6.7, "nearest_name": "chair", "nearest_height_m": 1.141308, "layout": 5},
+  {"item": "hat", "surface": "dining_table", "centre": [2.0, 1.18], "status": "cancelled", "nav2_status": "cancelled", "closest_approach_m": 0.136, "closest_object_gap_m": 0.028531537524526793, "closest_person_gap_m": 0.028531537524526793, "scan_agreement": 0.781, "best_elsewhere": 0.664, "near_item": false, "correct": false, "sim_duration_s": 149.08, "path_length_m": 12.382, "start_truth": [3.881, 1.647, -0.489], "goal": [1.988, 0.588, 1.55], "end_truth": [3.698704077663041, 1.190591463039832, 2.8423992789089443], "end_estimate": [3.696, 1.134, 2.83], "arrival_localization_error_m": 0.059, "rolled_after_arrival_m": 0.009, "goal_position_error_m": 1.814, "goal_heading_error_deg": 74.07, "localization_error_m": 0.057, "localization_heading_error_deg": 0.69, "distance_to_item_m": 1.699, "bearing_to_item_error_deg": 17.5, "true_distance_m": 1.71, "true_bearing_deg": 18.3, "nearest_name": "suitcase", "nearest_height_m": 0.769816, "layout": 5},
+  {"item": "laptop", "surface": "coffee_table", "centre": [1.05, 3.08], "status": "collided", "nav2_status": "cancelled", "closest_approach_m": 0.108, "closest_object_gap_m": 0.0, "closest_person_gap_m": 0.870331293100387, "scan_agreement": 0.831, "best_elsewhere": 0.647, "near_item": false, "correct": false, "sim_duration_s": 4.9, "path_length_m": 0.928, "start_truth": [3.881, 1.647, -0.489], "goal": [1.038, 2.388, 1.553], "end_truth": [3.0739535625331174, 2.073488706564328, -2.5840949802470603], "end_estimate": [3.052, 2.037, -2.588], "arrival_localization_error_m": 0.043, "rolled_after_arrival_m": 0.046, "goal_position_error_m": 2.061, "goal_heading_error_deg": 122.98, "localization_error_m": 0.043, "localization_heading_error_deg": 0.23, "distance_to_item_m": 2.26, "bearing_to_item_error_deg": 58.38, "true_distance_m": 2.23, "true_bearing_deg": 58.6, "nearest_name": "shoe", "nearest_height_m": 0.08955099999999999, "contact_name": "shoe", "contact_height_m": 0.08955099999999999, "layout": 5},
+  {"item": "backpack", "surface": "coffee_table", "centre": [0.94, 3.18], "status": "arrived", "nav2_status": "arrived", "closest_approach_m": 0.21, "closest_object_gap_m": 0.1480500289174369, "closest_person_gap_m": 0.1480500289174369, "scan_agreement": 0.931, "best_elsewhere": 0.744, "near_item": true, "correct": true, "sim_duration_s": 18.0, "path_length_m": 3.82, "start_truth": [4.68, 1.799, -1.244], "goal": [0.938, 2.388, 1.568], "end_truth": [1.043358604913748, 2.3896451662869405, 1.6519275822704134], "end_estimate": [0.979, 2.365, 1.65], "arrival_localization_error_m": 0.074, "rolled_after_arrival_m": 0.002, "goal_position_error_m": 0.106, "goal_heading_error_deg": 4.83, "localization_error_m": 0.069, "localization_heading_error_deg": 0.12, "distance_to_item_m": 0.797, "bearing_to_item_error_deg": 2.8, "true_distance_m": 0.82, "true_bearing_deg": 4.2, "nearest_name": "coffee_table", "nearest_height_m": 0.42, "layout": 6},
+  {"item": "chair", "surface": "floor", "centre": [4.04, 2.98], "status": "arrived", "nav2_status": "arrived", "closest_approach_m": 0.215, "closest_object_gap_m": 0.08006511738835291, "closest_person_gap_m": 0.1813023607392297, "scan_agreement": 0.753, "best_elsewhere": 0.647, "near_item": true, "correct": true, "sim_duration_s": 15.95, "path_length_m": 2.099, "start_truth": [4.68, 1.799, -1.244], "goal": [3.488, 2.888, 0.166], "end_truth": [3.438709842202498, 2.856647720631822, 0.16600802555446115], "end_estimate": [3.413, 2.848, 0.165], "arrival_localization_error_m": 0.027, "rolled_after_arrival_m": 0.002, "goal_position_error_m": 0.058, "goal_heading_error_deg": 0.01, "localization_error_m": 0.027, "localization_heading_error_deg": 0.04, "distance_to_item_m": 0.614, "bearing_to_item_error_deg": 2.08, "true_distance_m": 0.5, "true_bearing_deg": 6.8, "nearest_name": "chair", "nearest_height_m": 1.141308, "layout": 6},
+  {"item": "hat", "surface": "kitchen_counter", "centre": [4.6, 0.38], "status": "arrived", "nav2_status": "arrived", "closest_approach_m": 0.311, "closest_object_gap_m": 0.36042115163497807, "closest_person_gap_m": 0.36042115163497807, "scan_agreement": 0.875, "best_elsewhere": 0.753, "near_item": true, "correct": true, "sim_duration_s": 5.33, "path_length_m": 0.732, "start_truth": [4.68, 1.799, -1.244], "goal": [4.588, 1.012, -1.551], "end_truth": [4.578685731295586, 1.1110318276478053, -1.5740917562997825], "end_estimate": [4.577, 1.054, -1.567], "arrival_localization_error_m": 0.054, "rolled_after_arrival_m": 0.002, "goal_position_error_m": 0.099, "goal_heading_error_deg": 1.32, "localization_error_m": 0.057, "localization_heading_error_deg": 0.38, "distance_to_item_m": 0.731, "bearing_to_item_error_deg": 1.86, "true_distance_m": 0.73, "true_bearing_deg": 2.5, "nearest_name": "kitchen_counter", "nearest_height_m": 0.92, "layout": 6},
+  {"item": "laptop", "surface": "dining_table", "centre": [1.97, 1.51], "status": "arrived", "nav2_status": "arrived", "closest_approach_m": 0.254, "closest_object_gap_m": 0.17145822032819386, "closest_person_gap_m": 0.17145822032819386, "scan_agreement": 0.906, "best_elsewhere": 0.703, "near_item": true, "correct": true, "sim_duration_s": 14.8, "path_length_m": 2.92, "start_truth": [4.68, 1.799, -1.244], "goal": [1.963, 2.013, -1.556], "end_truth": [2.04563713002114, 2.053885558901836, -1.5500303224942338], "end_estimate": [2.005, 2.034, -1.54], "arrival_localization_error_m": 0.05, "rolled_after_arrival_m": 0.002, "goal_position_error_m": 0.093, "goal_heading_error_deg": 0.33, "localization_error_m": 0.046, "localization_heading_error_deg": 0.55, "distance_to_item_m": 0.549, "bearing_to_item_error_deg": 9.11, "true_distance_m": 0.56, "true_bearing_deg": 9.3, "nearest_name": "dining_table", "nearest_height_m": 0.75, "layout": 6},
+  {"item": "backpack", "surface": "floor", "centre": [4.07, 3.21], "status": "arrived", "nav2_status": "arrived", "closest_approach_m": 0.301, "closest_object_gap_m": 0.1678913527191106, "closest_person_gap_m": 0.8378758023737953, "scan_agreement": 0.794, "best_elsewhere": 0.661, "near_item": true, "correct": true, "sim_duration_s": 24.3, "path_length_m": 5.297, "start_truth": [0.808, 1.268, 0.814], "goal": [3.812, 2.713, 1.093], "end_truth": [3.7948476336951686, 2.71136723810523, 1.1046574116747547], "end_estimate": [3.792, 2.669, 1.099], "arrival_localization_error_m": 0.039, "rolled_after_arrival_m": 0.0, "goal_position_error_m": 0.018, "goal_heading_error_deg": 0.66, "localization_error_m": 0.042, "localization_heading_error_deg": 0.31, "distance_to_item_m": 0.57, "bearing_to_item_error_deg": 2.18, "true_distance_m": 0.57, "true_bearing_deg": 1.7, "nearest_name": "backpack", "nearest_height_m": 0.440148, "layout": 7},
+  {"item": "suitcase", "surface": "floor", "centre": [3.08, 2.92], "status": "arrived", "nav2_status": "arrived", "closest_approach_m": 0.285, "closest_object_gap_m": 0.16087959994506051, "closest_person_gap_m": 0.8378758023737953, "scan_agreement": 0.753, "best_elsewhere": 0.583, "near_item": true, "correct": true, "sim_duration_s": 22.79, "path_length_m": 4.815, "start_truth": [0.808, 1.268, 0.814], "goal": [3.138, 2.363, 1.674], "end_truth": [3.1553933521925455, 2.3640156121248985, 1.6939473293636749], "end_estimate": [3.138, 2.315, 1.68], "arrival_localization_error_m": 0.052, "rolled_after_arrival_m": 0.001, "goal_position_error_m": 0.018, "goal_heading_error_deg": 1.17, "localization_error_m": 0.052, "localization_heading_error_deg": 0.77, "distance_to_item_m": 0.561, "bearing_to_item_error_deg": 0.67, "true_distance_m": 0.55, "true_bearing_deg": 1.8, "nearest_name": "suitcase", "nearest_height_m": 0.769816, "layout": 7},
+  {"item": "hat", "surface": "kitchen_counter", "centre": [3.99, 0.58], "status": "arrived", "nav2_status": "arrived", "closest_approach_m": 0.291, "closest_object_gap_m": 0.16711384175462698, "closest_person_gap_m": 0.8378758023737953, "scan_agreement": 0.867, "best_elsewhere": 0.683, "near_item": true, "correct": true, "sim_duration_s": 22.1, "path_length_m": 4.249, "start_truth": [0.808, 1.268, 0.814], "goal": [3.988, 1.012, -1.565], "end_truth": [3.9702973524251592, 1.118509160359501, -1.4871091847894409], "end_estimate": [3.955, 1.012, -1.509], "arrival_localization_error_m": 0.097, "rolled_after_arrival_m": 0.002, "goal_position_error_m": 0.107, "goal_heading_error_deg": 4.46, "localization_error_m": 0.108, "localization_heading_error_deg": 1.23, "distance_to_item_m": 0.539, "bearing_to_item_error_deg": 2.7, "true_distance_m": 0.55, "true_bearing_deg": 2.2, "nearest_name": "kitchen_counter", "nearest_height_m": 0.92, "layout": 7},
+  {"item": "laptop", "surface": "coffee_table", "centre": [1.21, 3.34], "status": "collided", "nav2_status": "cancelled", "closest_approach_m": 0.085, "closest_object_gap_m": 0.0, "closest_person_gap_m": 0.0, "scan_agreement": 0.886, "best_elsewhere": 0.7, "near_item": false, "correct": false, "sim_duration_s": 13.75, "path_length_m": 2.155, "start_truth": [0.808, 1.268, 0.814], "goal": [1.838, 3.788, -2.522], "end_truth": [1.3623873423272304, 2.45889764884702, 0.3815751679483105], "end_estimate": [1.3, 2.442, 0.389], "arrival_localization_error_m": 0.067, "rolled_after_arrival_m": 0.017, "goal_position_error_m": 1.411, "goal_heading_error_deg": 166.37, "localization_error_m": 0.065, "localization_heading_error_deg": 0.43, "distance_to_item_m": 0.894, "bearing_to_item_error_deg": 77.95, "true_distance_m": 0.87, "true_bearing_deg": 77.5, "nearest_name": "person", "nearest_height_m": 1.740529, "contact_name": "person", "contact_height_m": 1.740529, "layout": 7},
+  {"item": "backpack", "surface": "sideboard", "centre": [0.25, 1.81], "status": "arrived", "nav2_status": "arrived", "closest_approach_m": 0.318, "closest_object_gap_m": 0.8635844024092275, "closest_person_gap_m": 3.1303005261729844, "scan_agreement": 0.881, "best_elsewhere": 0.719, "near_item": true, "correct": true, "sim_duration_s": 3.85, "path_length_m": 0.437, "start_truth": [1.067, 2.212, 1.057], "goal": [0.713, 1.812, -3.136], "end_truth": [0.8181610742635171, 1.8687509156901019, 3.1041125473352364], "end_estimate": [0.747, 1.841, 3.109], "arrival_localization_error_m": 0.076, "rolled_after_arrival_m": 0.001, "goal_position_error_m": 0.12, "goal_heading_error_deg": 2.46, "localization_error_m": 0.077, "localization_heading_error_deg": 0.29, "distance_to_item_m": 0.571, "bearing_to_item_error_deg": 8.05, "true_distance_m": 0.58, "true_bearing_deg": 10.3, "nearest_name": "sideboard", "nearest_height_m": 0.8, "layout": 8},
+  {"item": "suitcase", "surface": "floor", "centre": [2.78, 3.33], "status": "arrived", "nav2_status": "arrived", "closest_approach_m": 0.306, "closest_object_gap_m": 0.19964150020786836, "closest_person_gap_m": 1.8518086680059338, "scan_agreement": 0.772, "best_elsewhere": 0.661, "near_item": true, "correct": true, "sim_duration_s": 10.62, "path_length_m": 1.688, "start_truth": [1.067, 2.212, 1.057], "goal": [2.513, 2.838, 1.073], "end_truth": [2.5031421073982005, 2.817837351448188, 1.0703436991393458], "end_estimate": [2.477, 2.802, 1.068], "arrival_localization_error_m": 0.031, "rolled_after_arrival_m": 0.0, "goal_position_error_m": 0.022, "goal_heading_error_deg": 0.17, "localization_error_m": 0.031, "localization_heading_error_deg": 0.14, "distance_to_item_m": 0.582, "bearing_to_item_error_deg": 0.28, "true_distance_m": 0.57, "true_bearing_deg": 1.2, "nearest_name": "suitcase", "nearest_height_m": 0.769816, "layout": 8},
+  {"item": "chair", "surface": "floor", "centre": [3.46, 1.77], "status": "arrived", "nav2_status": "arrived", "closest_approach_m": 0.243, "closest_object_gap_m": 0.11170772044858664, "closest_person_gap_m": 0.17860259548433044, "scan_agreement": 0.725, "best_elsewhere": 0.608, "near_item": true, "correct": true, "sim_duration_s": 16.92, "path_length_m": 3.28, "start_truth": [1.067, 2.212, 1.057], "goal": [4.013, 1.863, -2.976], "end_truth": [4.028624314561185, 1.9602415730849352, -2.904013352412031], "end_estimate": [4.038, 1.922, -2.902], "arrival_localization_error_m": 0.052, "rolled_after_arrival_m": 0.0, "goal_position_error_m": 0.099, "goal_heading_error_deg": 4.11, "localization_error_m": 0.04, "localization_heading_error_deg": 0.13, "distance_to_item_m": 0.6, "bearing_to_item_error_deg": 4.89, "true_distance_m": 0.51, "true_bearing_deg": 11.5, "nearest_name": "chair", "nearest_height_m": 1.141308, "layout": 8},
+  {"item": "laptop", "surface": "kitchen_counter", "centre": [4.34, 0.52], "status": "collided", "nav2_status": "cancelled", "closest_approach_m": 0.131, "closest_object_gap_m": 0.0010002953766815176, "closest_person_gap_m": 0.08177141509980858, "scan_agreement": 0.822, "best_elsewhere": 0.65, "near_item": true, "correct": false, "sim_duration_s": 18.47, "path_length_m": 4.092, "start_truth": [1.067, 2.212, 1.057], "goal": [4.338, 1.012, -1.566], "end_truth": [4.312874655352718, 1.3077410262390654, -1.4243498403239494], "end_estimate": [4.306, 1.229, -1.436], "arrival_localization_error_m": 0.072, "rolled_after_arrival_m": 0.017, "goal_position_error_m": 0.296, "goal_heading_error_deg": 8.1, "localization_error_m": 0.079, "localization_heading_error_deg": 0.65, "distance_to_item_m": 0.788, "bearing_to_item_error_deg": 6.42, "true_distance_m": 0.82, "true_bearing_deg": 3.6, "nearest_name": "shoe", "nearest_height_m": 0.08955099999999999, "contact_name": "shoe", "contact_height_m": 0.08955099999999999, "layout": 8},
+  {"item": "suitcase", "surface": "floor", "centre": [4.34, 2.06], "status": "lost", "nav2_status": "cancelled", "closest_approach_m": 0.2, "closest_object_gap_m": 0.07664044833631052, "closest_person_gap_m": 0.43956442127067236, "scan_agreement": 0.581, "best_elsewhere": 0.503, "near_item": true, "correct": false, "sim_duration_s": 10.3, "path_length_m": 2.067, "start_truth": [2.197, 3.041, -1.699], "goal": [3.838, 1.812, 0.458], "end_truth": [3.7927543005786037, 1.9491829952561064, 0.11679795483632675], "end_estimate": [3.792, 1.919, 0.117], "arrival_localization_error_m": 0.038, "rolled_after_arrival_m": 0.016, "goal_position_error_m": 0.144, "goal_heading_error_deg": 19.53, "localization_error_m": 0.03, "localization_heading_error_deg": 0.04, "distance_to_item_m": 0.558, "bearing_to_item_error_deg": 4.76, "true_distance_m": 0.54, "true_bearing_deg": 4.3, "nearest_name": "chair", "nearest_height_m": 1.141308, "layout": 9},
+  {"item": "chair", "surface": "floor", "centre": [3.19, 1.86], "status": "arrived", "nav2_status": "arrived", "closest_approach_m": 0.261, "closest_object_gap_m": 0.13222952360733298, "closest_person_gap_m": 0.9325888171472425, "scan_agreement": 0.658, "best_elsewhere": 0.519, "near_item": true, "correct": true, "sim_duration_s": 8.46, "path_length_m": 1.465, "start_truth": [2.197, 3.041, -1.699], "goal": [3.438, 2.363, -2.028], "end_truth": [3.444872192652118, 2.4136808220510715, -2.0315633844061867], "end_estimate": [3.427, 2.404, -2.029], "arrival_localization_error_m": 0.018, "rolled_after_arrival_m": 0.0, "goal_position_error_m": 0.052, "goal_heading_error_deg": 0.18, "localization_error_m": 0.021, "localization_heading_error_deg": 0.14, "distance_to_item_m": 0.61, "bearing_to_item_error_deg": 1.68, "true_distance_m": 0.65, "true_bearing_deg": 8.7, "nearest_name": "chair", "nearest_height_m": 1.141308, "layout": 9},
+  {"item": "hat", "surface": "sideboard", "centre": [0.25, 2.14], "status": "arrived", "nav2_status": "arrived", "closest_approach_m": 0.116, "closest_object_gap_m": 0.029070776253867323, "closest_person_gap_m": 1.8813365698510656, "scan_agreement": 0.914, "best_elsewhere": 0.736, "near_item": true, "correct": true, "sim_duration_s": 11.66, "path_length_m": 2.0, "start_truth": [2.197, 3.041, -1.699], "goal": [0.713, 2.138, 3.136], "end_truth": [0.8327565315278457, 2.165897986740425, 3.1387443142724454], "end_estimate": [0.757, 2.146, 3.139], "arrival_localization_error_m": 0.077, "rolled_after_arrival_m": 0.0, "goal_position_error_m": 0.124, "goal_heading_error_deg": 0.15, "localization_error_m": 0.078, "localization_heading_error_deg": 0.0, "distance_to_item_m": 0.583, "bearing_to_item_error_deg": 2.71, "true_distance_m": 0.57, "true_bearing_deg": 2.9, "nearest_name": "sideboard", "nearest_height_m": 0.8, "layout": 9},
+  {"item": "suitcase", "surface": "floor", "centre": [0.83, 1.18], "status": "collided", "nav2_status": "cancelled", "closest_approach_m": 0.091, "closest_object_gap_m": 0.0023560288818987446, "closest_person_gap_m": 0.0023560288818987446, "scan_agreement": 0.853, "best_elsewhere": 0.653, "near_item": false, "correct": false, "sim_duration_s": 15.3, "path_length_m": 3.355, "start_truth": [2.278, 3.367, -3.021], "goal": [0.338, 0.913, 0.498], "end_truth": [2.925735602924976, 0.6891643927196982, -2.883520662597239], "end_estimate": [2.932, 0.647, -2.886], "arrival_localization_error_m": 0.07, "rolled_after_arrival_m": 0.032, "goal_position_error_m": 2.598, "goal_heading_error_deg": 166.28, "localization_error_m": 0.042, "localization_heading_error_deg": 0.15, "distance_to_item_m": 2.152, "bearing_to_item_error_deg": 27.97, "true_distance_m": 2.13, "true_bearing_deg": 27.6, "nearest_name": "person", "nearest_height_m": 1.740529, "contact_name": "person", "contact_height_m": 1.740529, "layout": 10},
+  {"item": "chair", "surface": "floor", "centre": [2.55, 2.69], "status": "arrived", "nav2_status": "arrived", "closest_approach_m": 0.15, "closest_object_gap_m": 0.05741858149765021, "closest_person_gap_m": 1.750468347820514, "scan_agreement": 0.711, "best_elsewhere": 0.597, "near_item": true, "correct": true, "sim_duration_s": 8.53, "path_length_m": 1.246, "start_truth": [2.278, 3.367, -3.021], "goal": [2.188, 2.263, 0.867], "end_truth": [2.159952969593993, 2.2828060281018154, 0.8354939778516413], "end_estimate": [2.096, 2.245, 0.833], "arrival_localization_error_m": 0.082, "rolled_after_arrival_m": 0.001, "goal_position_error_m": 0.034, "goal_heading_error_deg": 1.83, "localization_error_m": 0.074, "localization_heading_error_deg": 0.13, "distance_to_item_m": 0.564, "bearing_to_item_error_deg": 1.64, "true_distance_m": 0.46, "true_bearing_deg": 7.7, "nearest_name": "chair", "nearest_height_m": 1.141308, "layout": 10},
+  {"item": "hat", "surface": "coffee_table", "centre": [1.55, 3.1], "status": "arrived", "nav2_status": "arrived", "closest_approach_m": 0.254, "closest_object_gap_m": 0.21825589205732776, "closest_person_gap_m": 2.5661763056310445, "scan_agreement": 0.811, "best_elsewhere": 0.647, "near_item": true, "correct": true, "sim_duration_s": 3.1, "path_length_m": 0.329, "start_truth": [2.278, 3.367, -3.021], "goal": [2.013, 3.088, 3.115], "end_truth": [2.053754318515718, 3.1270878671412032, 3.1253628753829625], "end_estimate": [2.041, 3.118, 3.123], "arrival_localization_error_m": 0.013, "rolled_after_arrival_m": 0.003, "goal_position_error_m": 0.057, "goal_heading_error_deg": 0.62, "localization_error_m": 0.016, "localization_heading_error_deg": 0.13, "distance_to_item_m": 0.504, "bearing_to_item_error_deg": 4.01, "true_distance_m": 0.51, "true_bearing_deg": 5.4, "nearest_name": "coffee_table", "nearest_height_m": 0.42, "layout": 10},
+  {"item": "laptop", "surface": "kitchen_counter", "centre": [4.28, 0.4], "status": "arrived", "nav2_status": "arrived", "closest_approach_m": 0.271, "closest_object_gap_m": 0.13758984723139148, "closest_person_gap_m": 1.1224187027155221, "scan_agreement": 0.886, "best_elsewhere": 0.7, "near_item": true, "correct": true, "sim_duration_s": 14.87, "path_length_m": 3.1, "start_truth": [2.278, 3.367, -3.021], "goal": [4.288, 1.012, -1.583], "end_truth": [4.269216092438744, 1.1498814305522953, -1.5678742231019287], "end_estimate": [4.262, 1.06, -1.577], "arrival_localization_error_m": 0.096, "rolled_after_arrival_m": 0.002, "goal_position_error_m": 0.139, "goal_heading_error_deg": 0.87, "localization_error_m": 0.091, "localization_heading_error_deg": 0.5, "distance_to_item_m": 0.75, "bearing_to_item_error_deg": 0.66, "true_distance_m": 0.78, "true_bearing_deg": 2.9, "nearest_name": "kitchen_counter", "nearest_height_m": 0.92, "layout": 10},
+  {"item": "backpack", "surface": "floor", "centre": [3.17, 3.7], "status": "arrived", "nav2_status": "arrived", "closest_approach_m": 0.377, "closest_object_gap_m": 0.242310377034235, "closest_person_gap_m": 1.1845244057023174, "scan_agreement": 0.686, "best_elsewhere": 0.606, "near_item": true, "correct": true, "sim_duration_s": 3.92, "path_length_m": 0.385, "start_truth": [3.367, 2.969, -2.546], "goal": [3.013, 3.163, 1.286], "end_truth": [3.0394157443793173, 3.154771801012031, 1.3781493044294728], "end_estimate": [3.018, 3.138, 1.37], "arrival_localization_error_m": 0.026, "rolled_after_arrival_m": 0.001, "goal_position_error_m": 0.028, "goal_heading_error_deg": 5.29, "localization_error_m": 0.028, "localization_heading_error_deg": 0.45, "distance_to_item_m": 0.561, "bearing_to_item_error_deg": 2.43, "true_distance_m": 0.54, "true_bearing_deg": 0.7, "nearest_name": "chair", "nearest_height_m": 1.141308, "layout": 11},
+  {"item": "hat", "surface": "sideboard", "centre": [0.27, 2.64], "status": "collided", "nav2_status": "cancelled", "closest_approach_m": 0.128, "closest_object_gap_m": 0.00021351067519591232, "closest_person_gap_m": 0.9869885206391813, "scan_agreement": 0.892, "best_elsewhere": 0.703, "near_item": false, "correct": false, "sim_duration_s": 16.24, "path_length_m": 3.436, "start_truth": [3.367, 2.969, -2.546], "goal": [0.713, 2.388, 2.623], "end_truth": [1.1471369060374195, 2.2796303210712825, -2.950244278863293], "end_estimate": [1.069, 2.256, -2.936], "arrival_localization_error_m": 0.072, "rolled_after_arrival_m": 0.008, "goal_position_error_m": 0.448, "goal_heading_error_deg": 40.67, "localization_error_m": 0.081, "localization_heading_error_deg": 0.82, "distance_to_item_m": 0.948, "bearing_to_item_error_deg": 33.3, "true_distance_m": 0.94, "true_bearing_deg": 33.2, "nearest_name": "shoe", "nearest_height_m": 0.08955099999999999, "contact_name": "shoe", "contact_height_m": 0.08955099999999999, "layout": 11},
+  {"item": "laptop", "surface": "dining_table", "centre": [1.44, 1.13], "status": "collided", "nav2_status": "cancelled", "closest_approach_m": 0.108, "closest_object_gap_m": 0.0003705216575772552, "closest_person_gap_m": 0.9927470586078663, "scan_agreement": 0.903, "best_elsewhere": 0.692, "near_item": false, "correct": false, "sim_duration_s": 16.24, "path_length_m": 3.396, "start_truth": [3.367, 2.969, -2.546], "goal": [0.988, 1.137, -0.017], "end_truth": [1.1741058371162016, 2.1693042229816677, -2.807082474298847], "end_estimate": [1.114, 2.145, -2.804], "arrival_localization_error_m": 0.071, "rolled_after_arrival_m": 0.013, "goal_position_error_m": 1.049, "goal_heading_error_deg": 159.88, "localization_error_m": 0.065, "localization_heading_error_deg": 0.19, "distance_to_item_m": 1.073, "bearing_to_item_error_deg": 85.18, "true_distance_m": 1.08, "true_bearing_deg": 86.1, "nearest_name": "shoe", "nearest_height_m": 0.08955099999999999, "contact_name": "shoe", "contact_height_m": 0.08955099999999999, "layout": 11},
+  {"item": "backpack", "surface": "kitchen_counter", "centre": [3.95, 0.57], "status": "arrived", "nav2_status": "arrived", "closest_approach_m": 0.28, "closest_object_gap_m": 0.18613376235781398, "closest_person_gap_m": 1.767470987327787, "scan_agreement": 0.944, "best_elsewhere": 0.694, "near_item": true, "correct": true, "sim_duration_s": 14.47, "path_length_m": 2.623, "start_truth": [4.58, 3.653, -0.575], "goal": [3.938, 1.012, -1.543], "end_truth": [3.9682783811321394, 1.1339435443177042, -1.5388760533609946], "end_estimate": [3.948, 1.062, -1.54], "arrival_localization_error_m": 0.079, "rolled_after_arrival_m": 0.001, "goal_position_error_m": 0.125, "goal_heading_error_deg": 0.21, "localization_error_m": 0.074, "localization_heading_error_deg": 0.09, "distance_to_item_m": 0.564, "bearing_to_item_error_deg": 3.69, "true_distance_m": 0.55, "true_bearing_deg": 4.2, "nearest_name": "shoe", "nearest_height_m": 0.08955099999999999, "layout": 12},
+  {"item": "suitcase", "surface": "floor", "centre": [3.23, 2.71], "status": "arrived", "nav2_status": "arrived", "closest_approach_m": 0.347, "closest_object_gap_m": 0.27373229845385505, "closest_person_gap_m": 2.801526280959943, "scan_agreement": 0.728, "best_elsewhere": 0.672, "near_item": true, "correct": true, "sim_duration_s": 8.46, "path_length_m": 1.461, "start_truth": [4.58, 3.653, -0.575], "goal": [3.138, 3.263, -1.405], "end_truth": [3.193655267106683, 3.2867637816768385, -1.3912451551405676], "end_estimate": [3.183, 3.285, -1.39], "arrival_localization_error_m": 0.013, "rolled_after_arrival_m": 0.001, "goal_position_error_m": 0.061, "goal_heading_error_deg": 0.78, "localization_error_m": 0.011, "localization_heading_error_deg": 0.08, "distance_to_item_m": 0.578, "bearing_to_item_error_deg": 6.68, "true_distance_m": 0.59, "true_bearing_deg": 9.0, "nearest_name": "toybox", "nearest_height_m": 0.283806, "layout": 12},
+  {"item": "hat", "surface": "coffee_table", "centre": [1.1, 3.26], "status": "collided", "nav2_status": "cancelled", "closest_approach_m": 0.134, "closest_object_gap_m": 0.0014857793300677297, "closest_person_gap_m": 1.5390942569894885, "scan_agreement": 0.9, "best_elsewhere": 0.656, "near_item": false, "correct": false, "sim_duration_s": 13.39, "path_length_m": 2.987, "start_truth": [4.58, 3.653, -0.575], "goal": [1.088, 2.388, 1.556], "end_truth": [2.4081437139616098, 2.167544771272315, 2.767602439444511], "end_estimate": [2.375, 2.128, 2.774], "arrival_localization_error_m": 0.051, "rolled_after_arrival_m": 0.023, "goal_position_error_m": 1.339, "goal_heading_error_deg": 69.39, "localization_error_m": 0.052, "localization_heading_error_deg": 0.36, "distance_to_item_m": 1.704, "bearing_to_item_error_deg": 18.44, "true_distance_m": 1.68, "true_bearing_deg": 18.3, "nearest_name": "glove", "nearest_height_m": 0.052788, "contact_name": "glove", "contact_height_m": 0.052788, "layout": 12},
+  {"item": "laptop", "surface": "sideboard", "centre": [0.27, 1.87], "status": "collided", "nav2_status": "cancelled", "closest_approach_m": 0.085, "closest_object_gap_m": 0.0, "closest_person_gap_m": 1.4870729729928127, "scan_agreement": 0.906, "best_elsewhere": 0.658, "near_item": false, "correct": false, "sim_duration_s": 15.77, "path_length_m": 3.471, "start_truth": [4.58, 3.653, -0.575], "goal": [0.713, 1.863, 3.125], "end_truth": [2.3217532802177057, 2.1598994033771723, -2.4721107697413385], "end_estimate": [2.288, 2.128, -2.476], "arrival_localization_error_m": 0.045, "rolled_after_arrival_m": 0.037, "goal_position_error_m": 1.637, "goal_heading_error_deg": 39.33, "localization_error_m": 0.046, "localization_heading_error_deg": 0.2, "distance_to_item_m": 2.072, "bearing_to_item_error_deg": 30.32, "true_distance_m": 2.07, "true_bearing_deg": 30.3, "nearest_name": "glove", "nearest_height_m": 0.052788, "contact_name": "glove", "contact_height_m": 0.052788, "layout": 12},
+  {"item": "backpack", "surface": "floor", "centre": [4.22, 3.02], "status": "collided", "nav2_status": "cancelled", "closest_approach_m": 0.117, "closest_object_gap_m": 0.0004399146460920683, "closest_person_gap_m": 0.9332800073864572, "scan_agreement": 0.75, "best_elsewhere": 0.589, "near_item": false, "correct": false, "sim_duration_s": 13.43, "path_length_m": 1.929, "start_truth": [2.488, 2.288, 2.367], "goal": [3.663, 2.963, 0.103], "end_truth": [3.224474132598442, 2.564973761806224, -0.3780572757944438], "end_estimate": [3.189, 2.533, -0.377], "arrival_localization_error_m": 0.045, "rolled_after_arrival_m": 0.014, "goal_position_error_m": 0.592, "goal_heading_error_deg": 27.55, "localization_error_m": 0.048, "localization_heading_error_deg": 0.06, "distance_to_item_m": 1.095, "bearing_to_item_error_deg": 46.22, "true_distance_m": 1.1, "true_bearing_deg": 47.9, "nearest_name": "glove", "nearest_height_m": 0.052788, "contact_name": "glove", "contact_height_m": 0.052788, "layout": 13},
+  {"item": "suitcase", "surface": "floor", "centre": [3.66, 3.11], "status": "collided", "nav2_status": "cancelled", "closest_approach_m": 0.133, "closest_object_gap_m": 0.001350378349558437, "closest_person_gap_m": 0.8721730537272325, "scan_agreement": 0.778, "best_elsewhere": 0.589, "near_item": true, "correct": false, "sim_duration_s": 3.71, "path_length_m": 0.727, "start_truth": [2.488, 2.288, 2.367], "goal": [4.163, 2.863, 2.684], "end_truth": [3.196406169017841, 2.3849840265520594, 0.7648853499355898], "end_estimate": [3.174, 2.346, 0.755], "arrival_localization_error_m": 0.034, "rolled_after_arrival_m": 0.005, "goal_position_error_m": 1.078, "goal_heading_error_deg": 109.95, "localization_error_m": 0.045, "localization_heading_error_deg": 0.54, "distance_to_item_m": 0.861, "bearing_to_item_error_deg": 13.58, "true_distance_m": 0.85, "true_bearing_deg": 13.6, "nearest_name": "glove", "nearest_height_m": 0.052788, "contact_name": "glove", "contact_height_m": 0.052788, "layout": 13},
+  {"item": "chair", "surface": "floor", "centre": [2.05, 3.45], "status": "failed", "nav2_status": "failed", "closest_approach_m": 0.203, "closest_object_gap_m": 0.07349639749784882, "closest_person_gap_m": 1.4997872722353536, "scan_agreement": 0.728, "best_elsewhere": 0.581, "near_item": true, "correct": false, "sim_duration_s": 142.09, "path_length_m": 2.747, "start_truth": [2.488, 2.288, 2.367], "goal": [2.212, 2.913, 1.864], "end_truth": [2.2577540077195617, 2.8704572773839616, 1.8453945211277925], "end_estimate": [2.218, 2.83, 1.858], "arrival_localization_error_m": 0.056, "rolled_after_arrival_m": 0.0, "goal_position_error_m": 0.062, "goal_heading_error_deg": 1.09, "localization_error_m": 0.056, "localization_heading_error_deg": 0.72, "distance_to_item_m": 0.616, "bearing_to_item_error_deg": 3.99, "true_distance_m": 0.57, "true_bearing_deg": 5.6, "nearest_name": "chair", "nearest_height_m": 1.141308, "layout": 13},
+  {"item": "laptop", "surface": "kitchen_counter", "centre": [4.45, 0.33], "status": "arrived", "nav2_status": "arrived", "closest_approach_m": 0.325, "closest_object_gap_m": 0.19061498429115228, "closest_person_gap_m": 0.2888648092904094, "scan_agreement": 0.853, "best_elsewhere": 0.767, "near_item": true, "correct": true, "sim_duration_s": 12.46, "path_length_m": 2.282, "start_truth": [2.488, 2.288, 2.367], "goal": [4.438, 1.012, -1.552], "end_truth": [4.430330701932262, 1.1648660797455979, -1.5277138793317167], "end_estimate": [4.414, 1.043, -1.55], "arrival_localization_error_m": 0.114, "rolled_after_arrival_m": 0.003, "goal_position_error_m": 0.153, "goal_heading_error_deg": 1.42, "localization_error_m": 0.123, "localization_heading_error_deg": 1.28, "distance_to_item_m": 0.835, "bearing_to_item_error_deg": 1.12, "true_distance_m": 0.83, "true_bearing_deg": 1.7, "nearest_name": "kitchen_counter", "nearest_height_m": 0.92, "layout": 13},
+  {"item": "backpack", "surface": "dining_table", "centre": [2.29, 1.48], "status": "arrived", "nav2_status": "arrived", "closest_approach_m": 0.246, "closest_object_gap_m": 0.11275811402066722, "closest_person_gap_m": 0.11275811402066722, "scan_agreement": 0.819, "best_elsewhere": 0.608, "near_item": true, "correct": true, "sim_duration_s": 7.06, "path_length_m": 1.089, "start_truth": [3.428, 2.284, -0.234], "goal": [2.288, 2.013, -1.566], "end_truth": [2.375522668778156, 2.0485555717703603, -1.607615101899222], "end_estimate": [2.338, 2.006, -1.608], "arrival_localization_error_m": 0.059, "rolled_after_arrival_m": 0.0, "goal_position_error_m": 0.095, "goal_heading_error_deg": 2.38, "localization_error_m": 0.056, "localization_heading_error_deg": 0.0, "distance_to_item_m": 0.575, "bearing_to_item_error_deg": 6.44, "true_distance_m": 0.55, "true_bearing_deg": 4.4, "nearest_name": "person", "nearest_height_m": 1.740529, "layout": 14},
+  {"item": "suitcase", "surface": "floor", "centre": [2.4, 3.15], "status": "collided", "nav2_status": "cancelled", "closest_approach_m": 0.132, "closest_object_gap_m": 0.0, "closest_person_gap_m": 0.0, "scan_agreement": 0.603, "best_elsewhere": 0.475, "near_item": true, "correct": false, "sim_duration_s": 15.91, "path_length_m": 1.091, "start_truth": [3.428, 2.284, -0.234], "goal": [2.238, 2.613, 1.277], "end_truth": [2.559499901768901, 2.7750206239894637, 1.6968633406517384], "end_estimate": [2.526, 2.74, 1.709], "arrival_localization_error_m": 0.05, "rolled_after_arrival_m": 0.022, "goal_position_error_m": 0.361, "goal_heading_error_deg": 24.04, "localization_error_m": 0.049, "localization_heading_error_deg": 0.71, "distance_to_item_m": 0.407, "bearing_to_item_error_deg": 15.82, "true_distance_m": 0.38, "true_bearing_deg": 18.9, "nearest_name": "person", "nearest_height_m": 1.740529, "contact_name": "person", "contact_height_m": 1.740529, "layout": 14},
+  {"item": "chair", "surface": "floor", "centre": [3.56, 3.44], "status": "arrived", "nav2_status": "arrived", "closest_approach_m": 0.201, "closest_object_gap_m": 0.0663474003569928, "closest_person_gap_m": 0.6200635836011851, "scan_agreement": 0.694, "best_elsewhere": 0.603, "near_item": true, "correct": true, "sim_duration_s": 5.26, "path_length_m": 0.644, "start_truth": [3.428, 2.284, -0.234], "goal": [3.312, 2.938, 1.113], "end_truth": [3.3296256142773686, 2.917083843804249, 1.0961940346848058], "end_estimate": [3.314, 2.89, 1.101], "arrival_localization_error_m": 0.031, "rolled_after_arrival_m": 0.002, "goal_position_error_m": 0.027, "goal_heading_error_deg": 0.97, "localization_error_m": 0.031, "localization_heading_error_deg": 0.27, "distance_to_item_m": 0.571, "bearing_to_item_error_deg": 3.42, "true_distance_m": 0.68, "true_bearing_deg": 1.0, "nearest_name": "shoe", "nearest_height_m": 0.08955099999999999, "layout": 14},
+  {"item": "hat", "surface": "dining_table", "centre": [1.86, 1.06], "status": "arrived", "nav2_status": "arrived", "closest_approach_m": 0.185, "closest_object_gap_m": 0.2677771809520316, "closest_person_gap_m": 0.7335978148079313, "scan_agreement": 0.903, "best_elsewhere": 0.714, "near_item": true, "correct": true, "sim_duration_s": 15.88, "path_length_m": 2.976, "start_truth": [3.428, 2.284, -0.234], "goal": [1.863, 0.588, 1.576], "end_truth": [1.9335528416017713, 0.6152597273892344, 1.622503391914958], "end_estimate": [1.89, 0.567, 1.628], "arrival_localization_error_m": 0.058, "rolled_after_arrival_m": 0.003, "goal_position_error_m": 0.076, "goal_heading_error_deg": 2.66, "localization_error_m": 0.065, "localization_heading_error_deg": 0.3, "distance_to_item_m": 0.451, "bearing_to_item_error_deg": 6.43, "true_distance_m": 0.44, "true_bearing_deg": 8.4, "nearest_name": "dining_table", "nearest_height_m": 0.75, "layout": 14},
+  {"item": "suitcase", "surface": "floor", "centre": [2.39, 2.18], "status": "arrived", "nav2_status": "arrived", "closest_approach_m": 0.158, "closest_object_gap_m": 0.030480991715336855, "closest_person_gap_m": 1.6275976986463752, "scan_agreement": 0.819, "best_elsewhere": 0.625, "near_item": true, "correct": true, "sim_duration_s": 8.96, "path_length_m": 1.439, "start_truth": [2.274, 3.447, -2.755], "goal": [1.838, 2.087, 0.166], "end_truth": [1.85874487849592, 2.1311851400605204, 0.11805177509137618], "end_estimate": [1.806, 2.114, 0.12], "arrival_localization_error_m": 0.058, "rolled_after_arrival_m": 0.002, "goal_position_error_m": 0.049, "goal_heading_error_deg": 2.74, "localization_error_m": 0.055, "localization_heading_error_deg": 0.14, "distance_to_item_m": 0.533, "bearing_to_item_error_deg": 1.51, "true_distance_m": 0.51, "true_bearing_deg": 4.0, "nearest_name": "suitcase", "nearest_height_m": 0.769816, "layout": 15},
+  {"item": "chair", "surface": "floor", "centre": [3.74, 2.57], "status": "arrived", "nav2_status": "arrived", "closest_approach_m": 0.289, "closest_object_gap_m": 0.16499314546645358, "closest_person_gap_m": 0.7039009429133294, "scan_agreement": 0.806, "best_elsewhere": 0.706, "near_item": true, "correct": true, "sim_duration_s": 13.82, "path_length_m": 2.641, "start_truth": [2.274, 3.447, -2.755], "goal": [4.237, 2.312, 2.664], "end_truth": [4.246712559843796, 2.3587970915520824, 2.7376194172373887], "end_estimate": [4.248, 2.32, 2.733], "arrival_localization_error_m": 0.031, "rolled_after_arrival_m": 0.001, "goal_position_error_m": 0.047, "goal_heading_error_deg": 4.22, "localization_error_m": 0.039, "localization_heading_error_deg": 0.26, "distance_to_item_m": 0.549, "bearing_to_item_error_deg": 0.52, "true_distance_m": 0.68, "true_bearing_deg": 6.8, "nearest_name": "chair", "nearest_height_m": 1.141308, "layout": 15},
+  {"item": "hat", "surface": "sideboard", "centre": [0.22, 2.28], "status": "arrived", "nav2_status": "arrived", "closest_approach_m": 0.182, "closest_object_gap_m": 0.047696567079107605, "closest_person_gap_m": 1.613190987882006, "scan_agreement": 0.861, "best_elsewhere": 0.697, "near_item": true, "correct": true, "sim_duration_s": 12.28, "path_length_m": 2.264, "start_truth": [2.274, 3.447, -2.755], "goal": [0.713, 2.288, -3.126], "end_truth": [0.8487477041706923, 2.303009399491375, -3.1269876960829754], "end_estimate": [0.754, 2.283, -3.121], "arrival_localization_error_m": 0.1, "rolled_after_arrival_m": 0.001, "goal_position_error_m": 0.137, "goal_heading_error_deg": 0.04, "localization_error_m": 0.097, "localization_heading_error_deg": 0.35, "distance_to_item_m": 0.629, "bearing_to_item_error_deg": 1.26, "true_distance_m": 0.62, "true_bearing_deg": 0.8, "nearest_name": "coffee_table", "nearest_height_m": 0.42, "layout": 15},
+  {"item": "laptop", "surface": "dining_table", "centre": [1.56, 1.07], "status": "collided", "nav2_status": "cancelled", "closest_approach_m": 0.105, "closest_object_gap_m": 4.271013973046467e-05, "closest_person_gap_m": 1.6622981854065362, "scan_agreement": 0.811, "best_elsewhere": 0.664, "near_item": false, "correct": false, "sim_duration_s": 2.2, "path_length_m": 0.384, "start_truth": [2.274, 3.447, -2.755], "goal": [1.562, 0.588, 1.576], "end_truth": [2.477443752019443, 3.1338690740891866, -1.7548171267682053], "end_estimate": [2.457, 3.127, -1.751], "arrival_localization_error_m": 0.005, "rolled_after_arrival_m": 0.032, "goal_position_error_m": 2.706, "goal_heading_error_deg": 169.16, "localization_error_m": 0.022, "localization_heading_error_deg": 0.23, "distance_to_item_m": 2.259, "bearing_to_item_error_deg": 13.42, "true_distance_m": 2.25, "true_bearing_deg": 13.2, "nearest_name": "shoe", "nearest_height_m": 0.08955099999999999, "contact_name": "shoe", "contact_height_m": 0.08955099999999999, "layout": 15}
+ ]
+}

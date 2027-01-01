@@ -5,6 +5,7 @@ import sys
 from types import SimpleNamespace
 import xml.etree.ElementTree as ET
 
+import numpy as np
 import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "sim"))
@@ -21,20 +22,26 @@ def room(tmp_path, monkeypatch):
     monkeypatch.setattr(drives, "SIM", tmp_path)
     folder = tmp_path / "build" / "fake"
     folder.mkdir(parents=True)
-    args = SimpleNamespace(scene="fake", rooms=1, json=tmp_path / "answers.json", out=tmp_path / "scores.json")
+    args = SimpleNamespace(scene="fake", rooms=1, first=0, guard="on", json=tmp_path / "answers.json", out=tmp_path / "scores.json")
     scene = dict(layout=0, room="cluttered", true={"chair": [2, 2.5, 0.5], "hat": [4, 4, 1]},
                  move={"chair": [2, 2, 0, math.pi / 2], "hat": [4, 4, 0.8, 0],
                        "person": [1, 4, 0, 0], "laptop": [0, 0, -4, 0]})
     write(folder / "plan.json", {"seed": 100, "placements": [
         dict(scene, room="tidy"), scene, dict(scene, layout=1)]})
-    write(folder / "room.json", {"room": {"width_m": 6, "depth_m": 6}, "surfaces": [
-        {"name": "floor"}, {"name": "table", "x_bounds": [3, 5], "y_bounds": [3, 5]}]})
-    models = "".join(f'<model name="{name}"><pose/><link/></model>'
+    write(folder / "room.json", {"room": {"width_m": 6, "depth_m": 6, "height_m": 3}, "surfaces": [
+        {"name": "floor"}, {"name": "table", "height_m": 0.8, "x_bounds": [3, 5], "y_bounds": [3, 5]}]})
+    models = "".join(f'<model name="{name}"><pose/><link><visual><pose>0.1 0 0 0 0 0</pose>'
+                     f'<geometry><mesh><uri>{name}/mesh.obj</uri><scale>2 1 1</scale></mesh></geometry>'
+                     '</visual></link></model>'
                      for name in [*scene["move"], "cam_sw"])
     (folder / "cameras.sdf").write_text(f"<sdf><world>{models}</world></sdf>")
-    for name in ("chair", "hat"):
+    for name in ("chair", "hat", "person"):
         (folder / name).mkdir()
-        (folder / name / "mesh.obj").write_text("v -0.2 -0.1 0\nv 1.2 0.1 1\n")
+        height = 1.8 if name == "person" else 1
+        (folder / name / "mesh.obj").write_text(
+            f"v -0.15 -0.1 0\nv 0.55 -0.1 0\nv 0.55 0.1 0\nv -0.15 0.1 0\nv 0 0 {height}\n"
+            "f 1 2 3 4\nf 1 2 5\n")
+        (folder / name / "mesh_Col.obj").write_text("v 0 0 0\n")
     answer = dict(layout=0, room="cluttered", quality="clear", surface="floor", sent_to=[1, 1])
     write(args.json, {"questions": [
         dict(answer, item="chair"), dict(answer, item="laptop"), dict(answer, item="hat", surface="table"),
@@ -49,20 +56,69 @@ def test_prepare(room):
     drives.prepare(args)
     assert (folder / "drive_00_notes.txt").read_text() == "keep"
     assert not (folder / "drive_01.sdf").exists()
-    stops = json.loads((folder / "drive_00_stops.json").read_text())
+    stops = []
+    for i in range(1, 4):
+        route = json.loads((folder / f"drive_00_{i:02d}_stops.json").read_text())
+        assert len(route) == 1
+        stops.extend(route)
     assert [s["item"] for s in stops] == ["chair", "laptop", "hat"]
     assert stops[0]["standoff"] == 0.55 and "standoff" not in stops[2]
     world = ET.parse(folder / "drive_00.sdf").getroot().find("world")
     assert {m.get("name") for m in world} == {"chair", "hat", "person"}
     for model in world:
-        assert model.find("link/collision/geometry/box") is not None
+        visual, collision = model.find("link/visual"), model.find("link/collision")
+        assert collision.findtext("pose") == visual.findtext("pose")
+        for tag in ("uri", "scale"):
+            assert collision.findtext(f"geometry/mesh/{tag}") == visual.findtext(f"geometry/mesh/{tag}")
     chair = world.find("model[@name='chair']")
     assert list(map(float, chair.findtext("pose").split())) == pytest.approx([2, 2, 0, 0, 0, math.pi / 2])
-    assert list(map(float, chair.findtext("link/collision/pose").split())) == [0.5, 0, 0.5, 0, 0, 0]
-    boxes = json.loads((folder / "drive_00_obstacles.json").read_text())
-    assert len(boxes) == 2
-    assert boxes[0] == pytest.approx([2, 2.5, 0.7, 0.1, math.pi / 2])
-    assert boxes[1] == [1, 4, 0.25, 0.25, 0]
+    obstacles = json.loads((folder / "drive_00_obstacles.json").read_text())
+    assert [o["name"] for o in obstacles] == ["chair", "person"]
+    points = np.array(obstacles[0]["points"])
+    assert points.min(0) == pytest.approx([1.9, 1.8], abs=0.01)
+    assert points.max(0) == pytest.approx([2.1, 3.2], abs=0.01)
+    assert len(np.unique(np.rint(points / 0.01), axis=0)) == len(points)
+
+
+def test_overhang_and_height_cut_across_triangle(room):
+    from rover.drive_checks import ObjectGaps
+
+    folder, args = room
+    (folder / "chair" / "mesh.obj").write_text(
+        "v 0 0 0\nv 0.5 0 0.3\nv 0.5 0.1 0.3\nv 0 0.1 0.3\nf 1 2 3\nf 2 3 4\n")
+    drives.prepare(args)
+    chair = json.loads((folder / "drive_00_obstacles.json").read_text())[0]
+    gaps = ObjectGaps([chair])
+    gaps.update((2, 2.6, 0))
+    assert gaps.closest == pytest.approx(0, abs=0.001)
+    gaps.reset((2, 3.1, 0))
+    assert gaps.closest == pytest.approx(0.415, abs=0.01)
+
+
+def test_large_triangle_has_no_sampling_holes():
+    triangle = np.array([[[0, 0, 0], [1, 0, 0], [0, 1, 0]]])
+    samples = drives.world_points(drives.sample_floor(triangle), 0, 0, 0)
+    for x in np.linspace(0, 1, 51):
+        for y in np.linspace(0, 1 - x, 21):
+            assert np.linalg.norm(samples - [x, y], axis=1).min() < 0.01
+
+
+@pytest.mark.parametrize("yaw", [0, math.pi / 2, -0.73, 2.4])
+def test_contact_at_any_heading_and_minimum_through_settling(yaw):
+    from rover.drive_checks import ObjectGaps
+
+    c, s = math.cos(yaw), math.sin(yaw)
+    gaps = ObjectGaps([dict(name="person", points=[[0.115 * c, 0.115 * s]]),
+                       dict(name="chair", points=[[5, 5]])])
+    gaps.reset((-c, -s, yaw))
+    assert not gaps.collided
+    gaps.update((0, 0, yaw))
+    gaps.update((-c, -s, yaw))
+    assert gaps.collided
+    assert gaps.closest == pytest.approx(0.01)
+    assert gaps.report()["closest_person_gap_m"] == pytest.approx(0.01)
+    gaps.reset((-c, -s, yaw))
+    assert not gaps.collided
 
 
 def test_start_rejects_actual_box_even_outside_nominal_radius(room, monkeypatch):
@@ -73,6 +129,20 @@ def test_start_rejects_actual_box_even_outside_nominal_radius(room, monkeypatch)
     monkeypatch.setattr(benchmark_world, "spot", lambda *a: next(candidates))
     drives.prepare(args)
     assert (folder / "drive_00_start.txt").read_bytes() == b"x:=5.5 y:=1 yaw:=0\n"
+
+
+def test_start_checks_person_outline_without_redrawing_for_an_overhang(room, monkeypatch):
+    import benchmark_world
+
+    folder, args = room
+    # The foot extends beyond the old start exclusion, the arm is above the rover.
+    (folder / "person" / "mesh.obj").write_text(
+        "v 0.25 0 0\nv 0.2 0.1 0\nv 0 0 0\nf 1 2 3\n"
+        "v -0.5 0 1\nv 0 0 1\nv 0 0.1 1\nf 4 5 6\n")
+    candidates = iter([[1.7, 4, 0, 0], [0.35, 4, 0, 0], [5.5, 1, 0, 0]])
+    monkeypatch.setattr(benchmark_world, "spot", lambda *a: next(candidates))
+    drives.prepare(args)
+    assert (folder / "drive_00_start.txt").read_bytes() == b"x:=0.35 y:=4 yaw:=0\n"
 
 
 def test_turned_box():
@@ -102,8 +172,9 @@ def test_contact_latches_through_settling():
 def test_score_uses_unrounded_truth(room, pose, correct):
     folder, args = room
     drives.prepare(args)
-    write(folder / "drive_00_result.json", [
-        dict(item="chair", status="arrived", end_truth=pose, correct=not correct),
+    write(folder / "drive_00_01_on_result.json", [
+        dict(item="chair", status="arrived", end_truth=pose, correct=not correct)])
+    write(folder / "drive_00_02_on_result.json", [
         dict(item="laptop", status="arrived", end_truth=[1, 1, 0], correct=True)])
     drives.score(args)
     chair, laptop, hat = json.loads(args.out.read_text())
@@ -118,7 +189,7 @@ def test_bad_result_reported(room, result, capsys):
     folder, args = room
     drives.prepare(args)
     if result is not None:
-        (folder / "drive_00_result.json").write_text(result)
+        (folder / "drive_00_01_on_result.json").write_text(result)
     drives.score(args)
     assert all(t["status"] == "no result" and not t["correct"] for t in json.loads(args.out.read_text()))
     assert "no result" in capsys.readouterr().out
@@ -127,12 +198,13 @@ def test_bad_result_reported(room, result, capsys):
 def test_resume_requires_matching_complete_route(room):
     folder, args = room
     drives.prepare(args)
-    result = folder / "drive_00_result.json"
-    stops = json.loads((folder / "drive_00_stops.json").read_text())
+    result = folder / "drive_00_01_on_result.json"
+    stops = json.loads((folder / "drive_00_01_stops.json").read_text())
+    assert len(stops) == 1
     reports = [dict(item=s["item"], status="failed") for s in stops]
-    write(result, reports[:1])
+    write(result, [])
     assert not drives.complete(stops, result)
-    write(result, reports[::-1])
+    write(result, [dict(item="hat", status="failed")])
     assert not drives.complete(stops, result)
     write(result, reports)
     assert drives.complete(stops, result)
@@ -161,7 +233,7 @@ def test_first_cluttered_layout_is_not_necessarily_zero(room):
     answers["questions"][0]["layout"] = 105
     write(args.json, answers)
     drives.prepare(args)
-    assert (folder / "drive_105_stops.json").exists()
+    assert (folder / "drive_105_01_stops.json").exists()
     drives.score(args)
     assert json.loads(args.out.read_text()) == [
         dict(layout=105, item="chair", status="no result", correct=False)]
@@ -170,20 +242,72 @@ def test_first_cluttered_layout_is_not_necessarily_zero(room):
 def test_collided_is_never_a_correct_arrival(room):
     folder, args = room
     drives.prepare(args)
-    write(folder / "drive_00_result.json", [
+    write(folder / "drive_00_01_on_result.json", [
         dict(item="chair", status="collided", end_truth=[2, 2, math.pi / 2], correct=True)])
     drives.score(args)
     chair = json.loads(args.out.read_text())[0]
     assert chair["true_distance_m"] == 0.5 and not chair["correct"]
+    assert chair["contact_name"] == "chair" and chair["contact_height_m"] == 1
+
+
+def test_score_uses_turned_body_gap_even_without_contact(room):
+    folder, args = room
+    drives.prepare(args)
+    # The wall is closer to the centre, but the long side reaches nearer the chair.
+    write(folder / "drive_00_obstacles.json", [dict(name="chair", height_m=1, points=[[0.4, 1]])])
+    write(folder / "drive_00_01_on_result.json", [dict(item="chair", status="arrived", end_truth=[0.2, 1, 0])])
+    drives.score(args)
+    trip = json.loads(args.out.read_text())[0]
+    assert (trip["nearest_name"], trip["nearest_height_m"]) == ("chair", 1)
+
+
+def test_skip_cluttered_rooms_keeps_start_and_cleans_old_trips(room):
+    folder, args = room
+    args.rooms = 2
+    drives.prepare(args)
+    start = (folder / "drive_01_start.txt").read_bytes()
+    (folder / "drive_00_01_on_result.started").touch()
+    args.first, args.rooms = 1, 1
+    drives.prepare(args)
+    assert not list(folder.glob("drive_00*"))
+    assert (folder / "drive_01_start.txt").read_bytes() == start
+    assert (folder / "drive_01_01_stops.json").exists()
+
+
+def test_contact_names_and_low_objects(room, capsys):
+    folder, args = room
+    (folder / "chair" / "mesh.obj").write_text("v -0.15 -0.1 0\nv 0.55 0.1 0.08\nv 0 0 0\nf 1 2 3\n")
+    drives.prepare(args)
+    for i, item, pose in [(1, "chair", [2, 2, 0]), (2, "laptop", [3, 4, 0]), (3, "hat", [1, 4, 0])]:
+        write(folder / f"drive_00_{i:02d}_on_result.json", [
+            dict(item=item, status="collided", end_truth=pose, closest_person_gap_m=0.04 * i)])
+    drives.score(args)
+    trips = json.loads(args.out.read_text())
+    assert [(t["contact_name"], t["contact_height_m"]) for t in trips] == [
+        ("chair", 0.08), ("table", 0.8), ("person", 1.8)]
+    output = capsys.readouterr().out
+    assert "Smallest gap to the person: 0.04 m" in output
+    low = output.split("Below lidar")[-1].split("Smallest gap")[0]
+    assert "chair" in low and "table" not in low and "person" not in low
+
+
+def test_wall_contact_is_not_attributed_to_distant_furniture(room):
+    folder, args = room
+    drives.prepare(args)
+    write(folder / "drive_00_01_on_result.json", [
+        dict(item="chair", status="collided", end_truth=[0.09, 1, 0])])
+    drives.score(args)
+    trip = json.loads(args.out.read_text())[0]
+    assert trip["contact_name"] == "wall_west" and trip["contact_height_m"] == 3
 
 
 def test_runner_retries_startup_and_skips_completed_robot_failure(room, monkeypatch):
     folder, args = room
     drives.prepare(args)
-    result = folder / "drive_00_result.json"
+    result = folder / "drive_00_01_on_result.json"
     calls = []
 
-    def drive(stops_file, output, count):
+    def drive(stops_file, output, guard):
         calls.append(stops_file)
         stops = json.loads(stops_file.read_text())
         if len(calls) == 1:
@@ -195,8 +319,13 @@ def test_runner_retries_startup_and_skips_completed_robot_failure(room, monkeypa
     monkeypatch.setattr(drives, "drive_room", drive)
     assert drives.run(args) == 0
     assert drives.run(args) == 0
-    assert len(calls) == 2
+    assert [p.name for p in calls] == [
+        "drive_00_01_stops.json", "drive_00_01_stops.json",
+        "drive_00_02_stops.json", "drive_00_03_stops.json"]
     assert result.exists()
+    args.guard = "off"
+    assert drives.run(args) == 0
+    assert len(calls) == 7
 
 
 def test_runner_does_not_retry_after_first_trip_started(room, monkeypatch):
@@ -204,7 +333,7 @@ def test_runner_does_not_retry_after_first_trip_started(room, monkeypatch):
     drives.prepare(args)
     calls = []
 
-    def drive(stops_file, output, count):
+    def drive(stops_file, output, guard):
         calls.append(stops_file)
         output.with_suffix(".started").touch()
         write(output, [])
@@ -212,15 +341,16 @@ def test_runner_does_not_retry_after_first_trip_started(room, monkeypatch):
 
     monkeypatch.setattr(drives, "drive_room", drive)
     assert drives.run(args) == 2
-    assert len(calls) == 1
-    assert not (folder / "drive_00_result.json").exists()
-    assert not (folder / "drive_00_result.started").exists()
+    assert len(calls) == 3
+    assert not (folder / "drive_00_01_on_result.json").exists()
+    assert not (folder / "drive_00_01_on_result.started").exists()
 
 
 @pytest.mark.parametrize("failure", ["startup", "timeout", "interrupt"])
 def test_process_cleanup(room, monkeypatch, failure):
     folder, args = room
     drives.prepare(args)
+    args.guard = "off"
     started, signals = [], []
 
     class Process:
@@ -240,7 +370,7 @@ def test_process_cleanup(room, monkeypatch, failure):
             if timeout > 5:
                 if failure == "interrupt":
                     raise KeyboardInterrupt
-                assert timeout == 60 + 3 * 150 + 30
+                assert timeout == 60 + 30 + 150 + 30
                 raise drives.subprocess.TimeoutExpired("driver", timeout)
 
     monkeypatch.setattr(drives.subprocess, "Popen", Process)
@@ -252,7 +382,8 @@ def test_process_cleanup(room, monkeypatch, failure):
             drives.run(args)
     else:
         assert drives.run(args) == 2
-    assert len(started) == {"startup": 2, "timeout": 4, "interrupt": 2}[failure]
+    assert len(started) == {"startup": 6, "timeout": 12, "interrupt": 2}[failure]
+    assert "guard:=false" in started[0]
     assert started[0][:2] == ["bash", "run_sim.sh"]
     if failure != "startup":
         assert "--obstacles" in started[1]
@@ -260,4 +391,4 @@ def test_process_cleanup(room, monkeypatch, failure):
     for pid in range(1, len(started) + 1):
         assert (pid, drives.signal.SIGTERM) in signals
         assert (pid, drives.signal.SIGKILL) in signals
-    assert not (folder / "drive_00_result.json").exists()
+    assert not (folder / "drive_00_01_off_result.json").exists()

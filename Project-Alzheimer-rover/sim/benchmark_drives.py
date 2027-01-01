@@ -2,11 +2,11 @@
 
     python benchmark_drives.py prepare --scene newrooms --json ../results/benchmark_new_rooms.json
     bash run_drives.sh newrooms                       # ROS 2 / WSL
-    python benchmark_drives.py score --scene newrooms --out ../results/benchmark_drives.json
+    python benchmark_drives.py score --scene newrooms --guard on --out build/drives_on.json
 
 Takes the first cluttered rooms and every item the system gave a place for.
-The items, clutter and person are solid and are not on the robot's map. The
-robot starts at a random free spot and drives the answers one after another.
+The items, clutter and person are solid and are not on the robot's map.
+Each answer gets a fresh simulation from the same random free spot in its room.
 Scored against the items' true positions, not the calculated ones.
 """
 import argparse
@@ -19,34 +19,92 @@ import subprocess
 import sys
 import time
 import xml.etree.ElementTree as ET
+from copy import deepcopy
 from pathlib import Path
+
+import numpy as np
 
 SIM = Path(__file__).resolve().parent
 sys.path.insert(0, str(SIM.parent))
-from rover.drive_checks import box_clearance, item_error, near_item  # noqa: E402
+from rover.drive_checks import (CONTACT_CENTRE_M, CONTACT_GAP_M, ObjectGaps, body_gap,  # noqa: E402
+                                box_clearance, box_distance, item_error, near_item)
 
-PERSON = ((-0.25, -0.25, 0.0), (0.25, 0.25, 1.8))
 START_CLEARANCE = 0.25
 TRIP_TIMEOUT_S = 150
+BODY_HEIGHT_M = 0.15
+GRID_M = 0.01
 
 
-def bounds(folder, name):
-    import numpy as np
+def sample_floor(triangles):
+    """Clip at the roof, then bisect the longest projected edge until all are under 1 cm."""
+    low = triangles[:, :, 2] <= BODY_HEIGHT_M
+    pieces = [triangles[low.all(axis=1), :, :2]]
+    for triangle in triangles[low.any(axis=1) & ~low.all(axis=1)]:
+        a, b, c = triangle[np.argsort(triangle[:, 2])]
+        ac = a + (c - a) * ((BODY_HEIGHT_M - a[2]) / (c[2] - a[2]))
+        if b[2] > BODY_HEIGHT_M:
+            ab = a + (b - a) * ((BODY_HEIGHT_M - a[2]) / (b[2] - a[2]))
+            pieces.append(np.array([[a, ab, ac]])[:, :, :2])
+        else:
+            bc = b + (c - b) * ((BODY_HEIGHT_M - b[2]) / (c[2] - b[2]))
+            pieces.append(np.array([[a, b, ac], [b, bc, ac]])[:, :, :2])
 
-    if name == "person":
-        return tuple(map(np.array, PERSON))
-    mesh = next(p for p in (folder / name).rglob("*.obj") if "_Col" not in p.name)
-    with open(mesh, errors="ignore") as lines:
-        points = np.array([parts[1:4] for line in lines if (parts := line.split()) and parts[0] == "v"], float)
-    return points.min(0), points.max(0)
+    triangles = np.concatenate(pieces)
+    samples = []
+    while len(triangles):
+        edges = triangles - np.roll(triangles, -1, axis=1)
+        lengths = np.linalg.norm(edges, axis=2)
+        split = lengths.max(axis=1) >= GRID_M
+        samples.append(triangles[~split].reshape(-1, 2))
+        first = lengths[split].argmax(axis=1)
+        order = (first[:, None] + np.arange(3)) % 3
+        a, b, c = triangles[split][np.arange(len(first))[:, None], order].transpose(1, 0, 2)
+        middle = (a + b) / 2
+        triangles = np.stack((a, middle, c, middle, b, c), axis=1).reshape(-1, 3, 2)
+    return np.concatenate(samples) if samples else np.empty((0, 2))
+
+
+def world_points(samples, x, y, yaw):
+    """Keep the surface sample nearest each world grid point."""
+    c, s = math.cos(yaw), math.sin(yaw)
+    xy = samples @ [[c, s], [-s, c]] + [x, y]
+    grid = np.rint(xy / GRID_M)
+    order = np.argsort(np.sum((xy - grid * GRID_M) ** 2, axis=1))
+    _, first = np.unique(grid[order], axis=0, return_index=True)
+    return xy[order[first]]
+
+
+def mesh_geometry(folder, visual):
+    """Read the actual visual OBJ in link coordinates, including its scale and pose."""
+    mesh = visual.find("geometry/mesh")
+    path = folder / mesh.findtext("uri")
+    if "_Col" in path.name:
+        raise ValueError(f"expected visual mesh, got {path}")
+    vertices, faces = [], []
+    with path.open(errors="ignore") as lines:
+        for line in lines:
+            parts = line.partition("#")[0].split()
+            if parts and parts[0] == "v":
+                vertices.append(parts[1:4])
+            elif parts and parts[0] == "f":
+                indices = [int(v.split("/")[0]) for v in parts[1:]]
+                indices = [i - 1 if i > 0 else len(vertices) + i for i in indices]
+                faces.extend((indices[0], a, b) for a, b in zip(indices[1:], indices[2:]))
+    points = np.array(vertices, dtype=float) * np.fromstring(mesh.findtext("scale", "1 1 1"), sep=" ")
+    pose = np.fromstring(visual.findtext("pose", "0 0 0 0 0 0"), sep=" ")
+    for axis, angle in enumerate(pose[3:]):
+        i, j = (axis + 1) % 3, (axis + 2) % 3
+        c, s = math.cos(angle), math.sin(angle)
+        points[:, [i, j]] = points[:, [i, j]] @ [[c, s], [-s, c]]
+    points += pose[:3]
+    return points.min(0), points.max(0), points[np.asarray(faces, dtype=int).reshape(-1, 3)]
 
 
 def prepare(args):
-    import numpy as np
     from demo import FLOOR_STANDOFF_M
     from benchmark_world import CLUTTER, QUESTIONS, spot
     from big_world import ITEMS
-    from camera_world import text
+    from generate_world import WALL
 
     need = {**{n: ITEMS[n][4] for n in QUESTIONS}, **{n: CLUTTER[n][4] for n in CLUTTER}}
     folder = SIM / "build" / args.scene
@@ -58,12 +116,15 @@ def prepare(args):
         raise ValueError("benchmark and plan have different seeds")
     answers = benchmark["questions"]
     rng = np.random.default_rng(plan["seed"])
-    scenes = [s for s in plan["placements"] if s["room"] == "cluttered"][:args.rooms]
+    meshes, samples = {}, {}
+    scenes = [s for s in plan["placements"] if s["room"] == "cluttered"][:args.first + args.rooms]
     for old in folder.glob("drive_*"):
-        if re.fullmatch(r"drive_\d+(?:\.sdf|\.log|_start\.txt|_(?:stops|obstacles|result)\.json|_result\.tmp)",
-                        old.name) and old.is_file():
+        if re.fullmatch(r"drive_\d+(?:_\d+)?(?:_(?:on|off))?"
+                        r"(?:\.sdf|\.log|_start\.txt|_(?:stops|obstacles|contacts|result)\.json"
+                        r"|_result\.(?:tmp|started))", old.name) and old.is_file():
             old.unlink()
-    for scene in scenes:
+    # Draw skipped starts too, so a split run uses the same seeded starts.
+    for index, scene in enumerate(scenes):
         layout = scene["layout"]
         stops = [{"item": a["item"], "surface": a.get("surface"), "centre": a["sent_to"],
                   **({"standoff": FLOOR_STANDOFF_M} if a.get("surface") == "floor" else {})}
@@ -71,7 +132,7 @@ def prepare(args):
                  and a["quality"] == "clear" and a["sent_to"] is not None]
         tree = ET.parse(folder / "cameras.sdf")
         world = tree.getroot().find("world")
-        obstacles, footprints, taken = [], [], []
+        obstacles, contacts, footprints, taken = [], [], [], []
         for model in list(world.findall("model")):
             name = model.get("name")
             if name.startswith("cam_"):
@@ -83,28 +144,58 @@ def prepare(args):
                 world.remove(model)
                 continue
             model.find("pose").text = f"{x} {y} {z} 0 0 {yaw}"
-            low, high = bounds(folder, name)
+            link = model.find("link")
+            visual = link.find("visual")
+            collision = ET.SubElement(link, "collision", name="collision")
+            for tag in ("pose", "geometry"):
+                if visual.find(tag) is not None:
+                    collision.append(deepcopy(visual.find(tag)))
+            if name not in meshes:
+                meshes[name] = mesh_geometry(folder, visual)
+            low, high, triangles = meshes[name]
             middle, size = (low + high) / 2, high - low
-            collision = ET.SubElement(model.find("link"), "collision", name="collision")
-            text(collision, "pose", (*middle, 0, 0, 0))
-            text(ET.SubElement(ET.SubElement(collision, "geometry"), "box"), "size", tuple(size))
             c, s = math.cos(yaw), math.sin(yaw)
-            box = [x + c * middle[0] - s * middle[1], y + s * middle[0] + c * middle[1],
-                   size[0] / 2, size[1] / 2, yaw]
-            footprints.append(box)
+            # Preserve the original rejection draws. These bounds are only for
+            # choosing starts, with the reachable mesh checked separately below.
+            if name == "person":
+                footprints.append([x, y, 0.25, 0.25, yaw])
+            else:
+                footprints.append([x + c * middle[0] - s * middle[1], y + s * middle[0] + c * middle[1],
+                                   size[0] / 2, size[1] / 2, yaw])
             if z == 0:
-                obstacles.append(box)
+                if name not in samples:
+                    samples[name] = sample_floor(triangles)
+                xy = world_points(samples[name], x, y, yaw)
+                obstacles.append(dict(name=name, height_m=float(size[2]), points=xy.tolist()))
                 taken.append((x, y, need[name]))
+        gaps = ObjectGaps(obstacles)
         for _ in range(20000):
             start = spot(rng, raw["room"], furniture, "floor", START_CLEARANCE, taken.copy())
-            if box_clearance(*start[:2], footprints) >= START_CLEARANCE:
+            gaps.reset((start[0], start[1], start[3]))
+            if gaps.centre >= START_CLEARANCE and box_clearance(*start[:2], footprints) >= START_CLEARANCE:
                 break
         else:
             raise RuntimeError(f"no free start in layout {layout}")
+        if index < args.first:
+            continue
+        room = raw["room"]
+        w, d, half = room["width_m"], room["depth_m"], WALL / 2
+        for name, box in (("wall_west", [-half, d / 2, half, d / 2, 0]),
+                          ("wall_east", [w + half, d / 2, half, d / 2, 0]),
+                          ("wall_south", [w / 2, -half, w / 2, half, 0]),
+                          ("wall_north", [w / 2, d + half, w / 2, half, 0])):
+            contacts.append(dict(name=name, height_m=room["height_m"], box=box))
+        for surface in furniture:
+            x0, x1 = surface["x_bounds"]
+            y0, y1 = surface["y_bounds"]
+            box = [(x0 + x1) / 2, (y0 + y1) / 2, (x1 - x0) / 2, (y1 - y0) / 2, 0]
+            contacts.append(dict(name=surface["name"], height_m=surface["height_m"], box=box))
         stem = folder / f"drive_{layout:02d}"
         ET.indent(tree)
         tree.write(f"{stem}.sdf", encoding="utf-8", xml_declaration=True)
-        Path(f"{stem}_stops.json").write_text(json.dumps(stops, indent=1), encoding="utf-8")
+        for number, stop in enumerate(stops, 1):
+            Path(f"{stem}_{number:02d}_stops.json").write_text(json.dumps([stop], indent=1), encoding="utf-8")
+        Path(f"{stem}_contacts.json").write_text(json.dumps(contacts), encoding="utf-8")
         Path(f"{stem}_obstacles.json").write_text(json.dumps(obstacles), encoding="utf-8")
         Path(f"{stem}_start.txt").write_bytes(f"x:={start[0]} y:={start[1]} yaw:={start[3]}\n".encode())
         print(stem.name, "start", [round(v, 2) for v in start[:2]], [s["item"] for s in stops])
@@ -150,14 +241,23 @@ def stop_group(process):
     process.wait(timeout=5)
 
 
-def drive_room(stops_file, output, count):
-    stem = stops_file.name.removesuffix("_stops.json")
+def trip_files(folder, guard):
+    for route in sorted(folder.glob("drive_*_stops.json")):
+        match = re.fullmatch(r"(drive_\d+)_\d+_stops\.json", route.name)
+        if match:
+            result = route.with_name(route.name.replace("_stops.json", f"_{guard}_result.json"))
+            yield route, match[1], result
+
+
+def drive_room(stops_file, output, guard):
+    stem = stops_file.name.rsplit("_", 2)[0]
     folder = stops_file.parent
     start = (folder / f"{stem}_start.txt").read_text().split()
     env = dict(os.environ, SIM_WORLD=f"{folder.name}/{stem}.sdf")
-    log = folder / f"{stem}.log"
+    log = output.with_suffix(".log")
+    setting = "guard:=true" if guard == "on" else "guard:=false"
     with log.open("wb") as stream:
-        sim = subprocess.Popen(["bash", "run_sim.sh", *start], cwd=SIM, env=env,
+        sim = subprocess.Popen(["bash", "run_sim.sh", *start, setting], cwd=SIM, env=env,
                                stdout=stream, stderr=subprocess.STDOUT, start_new_session=True)
         try:
             for _ in range(60):
@@ -174,8 +274,8 @@ def drive_room(stops_file, output, count):
                  "--json", output, "--started", output.with_suffix(".started")],
                 cwd=SIM, start_new_session=True)
             try:
-                # 60 s to connect, then the trip budgets plus time for cancellation, settling and shutdown.
-                return driver.wait(timeout=60 + count * TRIP_TIMEOUT_S + 30)
+                # 60 s to connect, 30 s for steady TF and lidar, then the trip and cleanup.
+                return driver.wait(timeout=60 + 30 + TRIP_TIMEOUT_S + 30)
             finally:
                 stop_group(driver)
         finally:
@@ -185,14 +285,17 @@ def drive_room(stops_file, output, count):
 def run(args):
     folder = SIM / "build" / args.scene
     failed = False
-    routes = sorted(folder.glob("drive_*_stops.json"))
+    routes = list(trip_files(folder, args.guard))
     if not routes:
-        print(f"No prepared rooms in {folder}", file=sys.stderr)
+        print(f"No prepared trips in {folder}", file=sys.stderr)
         return 2
-    for stops_file in routes:
+    for stops_file, _, result in routes:
         stops = json.loads(stops_file.read_text(encoding="utf-8"))
-        result = stops_file.with_name(stops_file.name.replace("_stops.json", "_result.json"))
-        if not stops or complete(stops, result):
+        if len(stops) != 1:
+            print(f"{stops_file.name}: expected one stop", file=sys.stderr)
+            failed = True
+            continue
+        if complete(stops, result):
             continue
         pending = result.with_suffix(".tmp")
         started = pending.with_suffix(".started")
@@ -201,7 +304,7 @@ def run(args):
             try:
                 pending.unlink(missing_ok=True)
                 started.unlink(missing_ok=True)
-                code = drive_room(stops_file, pending, len(stops))
+                code = drive_room(stops_file, pending, args.guard)
                 # Exit 1 means a completed route with at least one unsuccessful trip.
                 if code not in (0, 1):
                     raise RuntimeError(f"trip process exited {code}")
@@ -213,7 +316,7 @@ def run(args):
                 if attempt == 0 and not started.exists() and not read_reports(stops, pending):
                     print(f"{stops_file.name}: {error}, retrying with a fresh simulation", file=sys.stderr, flush=True)
                     continue
-                print(f"{stops_file.name}: room failed to run: {error}", file=sys.stderr, flush=True)
+                print(f"{stops_file.name}: trip failed to run: {error}", file=sys.stderr, flush=True)
                 failed = True
                 break
             finally:
@@ -222,28 +325,67 @@ def run(args):
     return 2 if failed else 0
 
 
+def nearest_at_end(folder, stem, pose):
+    boxes = json.loads((folder / f"{stem}_contacts.json").read_text(encoding="utf-8"))
+    obstacles = json.loads((folder / f"{stem}_obstacles.json").read_text(encoding="utf-8"))
+    # Furniture and walls use the existing centre clearance, with the same 1 cm contact allowance.
+    def gap(obj):
+        if "box" in obj:
+            return max(0.0, box_distance(*pose[:2], obj["box"]) - (CONTACT_CENTRE_M - CONTACT_GAP_M))
+        if not obj["points"]:
+            return math.inf
+        dx, dy = (np.asarray(obj["points"]) - pose[:2]).T
+        return body_gap(dx, dy, pose[2])
+
+    return min(obstacles + boxes, key=gap)
+
+
 def score(args):
+    from generate_world import LIDAR_HEIGHT_M
+
     folder = SIM / "build" / args.scene
     plan = json.loads((folder / "plan.json").read_text(encoding="utf-8"))
-    trips = []
-    for stops_file in sorted(folder.glob("drive_*_stops.json")):
-        layout = int(stops_file.name.removeprefix("drive_").removesuffix("_stops.json"))
-        true = next(s for s in plan["placements"] if s["layout"] == layout and s["room"] == "cluttered")["true"]
-        result = folder / f"drive_{layout:02d}_result.json"
+    truth = {s["layout"]: s["true"] for s in plan["placements"] if s["room"] == "cluttered"}
+    trips, low = [], []
+    for stops_file, stem, result in trip_files(folder, args.guard):
+        layout = int(stem.removeprefix("drive_"))
         stops = json.loads(stops_file.read_text(encoding="utf-8"))
+        stop, = stops
         done = read_reports(stops, result)
-        for index, stop in enumerate(stops):
-            trip = done[index] if index < len(done) else {"item": stop["item"], "status": "no result"}
-            good = False
-            if "end_truth" in trip and stop["item"] in true:
-                distance, bearing = item_error(trip["end_truth"], true[stop["item"]][:2])
-                good = trip["status"] == "arrived" and near_item(distance, bearing)
-                trip["true_distance_m"] = round(distance, 2)
-                trip["true_bearing_deg"] = round(bearing, 1)
-            trip["correct"] = good
-            trips.append({**trip, "layout": layout})
-            print(f"room {layout:2} {stop['item']:9} {trip['status']:10} {'ok ' if good else 'NO '} "
-                  f"{trip.get('true_distance_m', '-')} m from it, closest {trip.get('closest_approach_m', '-')} m {trip.get('reason', '')}")
+        trip = done[0] if done else {"item": stop["item"], "status": "no result"}
+        good = False
+        if "end_truth" in trip and stop["item"] in truth[layout]:
+            distance, bearing = item_error(trip["end_truth"], truth[layout][stop["item"]][:2])
+            good = trip["status"] == "arrived" and near_item(distance, bearing)
+            trip["true_distance_m"] = round(distance, 2)
+            trip["true_bearing_deg"] = round(bearing, 1)
+        trip["correct"] = good
+        contact = ""
+        pose = trip.get("end_truth")
+        if pose is None and trip.get("moved") is False:
+            start = (folder / f"{stem}_start.txt").read_text().split()
+            pose = [float(arg.split(":=")[1]) for arg in start]
+        if pose is not None:
+            nearest = nearest_at_end(folder, stem, pose)
+            name, height = nearest["name"], nearest["height_m"]
+            trip["nearest_name"], trip["nearest_height_m"] = name, height
+            contact = f" near {name} ({height:.3f} m high)"
+            if trip["status"] == "collided":
+                trip["contact_name"], trip["contact_height_m"] = name, height
+                if height < LIDAR_HEIGHT_M:
+                    low.append(f"room {layout:2} {stop['item']}{contact}")
+        elif trip["status"] == "collided":
+            contact = " (end pose unavailable)"
+        trips.append({**trip, "layout": layout})
+        print(f"room {layout:2} {stop['item']:9} {trip['status']:10} {'ok ' if good else 'NO '} "
+              f"{trip.get('true_distance_m', '-')} m from it, closest {trip.get('closest_approach_m', '-')} m "
+              f"{trip.get('reason', '')}{contact}")
+    print(f"Below lidar ({LIDAR_HEIGHT_M} m): {len(low)} contacts")
+    for line in low:
+        print(line)
+    person = min((t["closest_person_gap_m"] for t in trips if t.get("closest_person_gap_m") is not None),
+                 default=None)
+    print("Smallest gap to the person:", f"{person:.3g} m" if person is not None else "unavailable")
     print(f"{sum(t['correct'] for t in trips)}/{len(trips)} correct; "
           f"arrived in the wrong place: {sum(t['status'] == 'arrived' and not t['correct'] for t in trips)}; "
           f"contact: {sum(t['status'] == 'collided' for t in trips)}; "
@@ -257,11 +399,13 @@ def main():
     parser.add_argument("step", choices=("prepare", "run", "score"))
     parser.add_argument("--scene", default="newrooms")
     parser.add_argument("--json", type=Path, help="prepare: the benchmark's answers")
+    parser.add_argument("--first", type=int, default=0, help="prepare: skip this many cluttered rooms")
+    parser.add_argument("--guard", choices=("on", "off"), default="on", help="run and score: proximity guard")
     parser.add_argument("--rooms", type=int, default=8)
     parser.add_argument("--out", type=Path, help="score: write the trips here")
     args = parser.parse_args()
-    if args.step == "prepare" and (args.json is None or args.rooms < 1):
-        parser.error("prepare requires --json and a positive room count")
+    if args.step == "prepare" and (args.json is None or args.rooms < 1 or args.first < 0):
+        parser.error("prepare requires --json and a positive room count and nonnegative --first")
     if args.step == "run":
         for sig in (signal.SIGTERM, signal.SIGHUP):
             signal.signal(sig, signal.default_int_handler)

@@ -1,10 +1,14 @@
 """Ground-truth checks shared by the simulated trip and benchmark."""
 import math
 
+import numpy as np
+
 CORRECT_DISTANCE_M = 1.0
 CORRECT_BEARING_DEG = 30.0
 # Half the robot's width is 0.085 m. Use the same contact rule as for furniture.
 CONTACT_CENTRE_M = 0.095
+CONTACT_GAP_M = 0.01
+BODY_RADIUS_M = math.hypot(0.105, 0.085)
 
 
 def box_distance(x, y, box):
@@ -18,6 +22,53 @@ def box_distance(x, y, box):
 
 def box_clearance(x, y, boxes):
     return min((box_distance(x, y, box) for box in boxes), default=math.inf)
+
+
+def body_gap(dx, dy, yaw):
+    c, s = math.cos(yaw), math.sin(yaw)
+    along = np.maximum(np.abs(c * dx + s * dy) - 0.105, 0)
+    across = np.maximum(np.abs(-s * dx + c * dy) - 0.085, 0)
+    return float(np.hypot(along, across).min())
+
+
+class ObjectGaps:
+    """Ground-truth distances to the reachable part of each floor mesh."""
+
+    def __init__(self, obstacles):
+        self.objects = {}
+        for obj in obstacles:
+            points = np.asarray(obj["points"], dtype=float)
+            if points.size:
+                x, y = points.T
+                self.objects[obj["name"]] = (x, y, x.min(), x.max(), y.min(), y.max())
+        self.closest = self.person = self.centre = math.inf
+
+    def reset(self, pose):
+        self.closest = self.person = self.centre = math.inf
+        self.update(pose)
+
+    def update(self, pose):
+        x, y, yaw = pose
+        for name, (px, py, x0, x1, y0, y1) in self.objects.items():
+            # Even the nearest corner of the robot cannot improve these minima.
+            bound = math.hypot(max(x0 - x, x - x1, 0), max(y0 - y, y - y1, 0))
+            limit = self.person if name == "person" else self.closest
+            if bound >= self.centre and bound - BODY_RADIUS_M >= limit:
+                continue
+            dx, dy = px - x, py - y
+            self.centre = min(self.centre, float(np.hypot(dx, dy).min()))
+            gap = body_gap(dx, dy, yaw)
+            self.closest = min(self.closest, gap)
+            if name == "person":
+                self.person = min(self.person, gap)
+
+    @property
+    def collided(self):
+        return self.closest <= CONTACT_GAP_M + 1e-12
+
+    def report(self):
+        return {"closest_object_gap_m": self.closest if math.isfinite(self.closest) else None,
+                "closest_person_gap_m": self.person if math.isfinite(self.person) else None}
 
 
 def item_error(pose, centre):

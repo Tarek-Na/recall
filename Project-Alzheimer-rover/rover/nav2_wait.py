@@ -4,6 +4,27 @@ import time
 REPLY_S = 5.0
 
 
+class SteadyStart:
+    """Require three uninterrupted simulated seconds of fresh TF and lidar."""
+
+    def __init__(self):
+        self._since_ns = None
+        self.last_issue = "simulated clock did not advance enough"
+
+    def sample(self, now_ns, transform_ns, scan_ns):
+        late = []
+        for name, stamp in (("odom -> base_link", transform_ns), ("lidar scan", scan_ns)):
+            if stamp is None or abs(now_ns - stamp) > 200_000_000:
+                late.append(name)
+        if late:
+            self._since_ns = None
+            self.last_issue = "late or missing " + " and ".join(late)
+            return False
+        if self._since_ns is None or now_ns < self._since_ns:
+            self._since_ns = now_ns
+        return now_ns - self._since_ns >= 3_000_000_000
+
+
 def wait_for_active(clients, request, spin, deadline):
     for name, client in clients.items():
         while True:

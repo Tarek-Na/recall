@@ -48,7 +48,7 @@ estimated end poses, and the localization error at the end.
 | `generate_world.py` | Room file → `build/room.sdf` (Gazebo world), `build/room_scan_map` (what a 12 cm lidar sees: walls, solid furniture, table legs; used by AMCL and the planner) and `build/room_map` (every furniture footprint; the Nav2 keepout mask) |
 | `models/mentorpi/model.sdf` | Simplified MentorPi M1: chassis, 360° 12 m lidar at 0.12 m, holonomic velocity control, exact odometry (`/odom_exact`), ground-truth pose publisher |
 | `drifting_odom.py` | Adds systematic scale and yaw error plus random slip to `/odom_exact`, giving the `/odom` the robot uses. Launch argument `seed:=N` changes the slip |
-| `cmd_watchdog.py` | Halts the robot when Nav2's commands stop arriving |
+| `cmd_watchdog.py` | Halts the robot when Nav2's commands stop arriving; with `guard:=true` also slows or stops it near what the lidar sees |
 | `route_room.json` | One stop per furniture surface, for `recall_trip.py --route` |
 | `make_nav2_params.py` | Nav2 parameters from the installed release's defaults, with this robot's limits (0.2 m/s, 1 rad/s, radius 0.14 m) and AMCL's omnidirectional motion model |
 | `recall_sim.launch.py` | Gazebo, robot spawn, ROS–Gazebo bridge, Nav2, keepout filter, rosbridge (port 9090) |
@@ -155,24 +155,38 @@ before, so this says nothing about other belongings.
 
 ```bash
 python benchmark_drives.py prepare --scene newrooms --json ../results/benchmark_new_rooms.json
-bash run_drives.sh newrooms                       # ROS 2 / WSL
-python benchmark_drives.py score --scene newrooms --out ../results/benchmark_drives.json
+bash run_drives.sh newrooms --guard on             # ROS 2 / WSL, or --guard off
+python benchmark_drives.py score --scene newrooms --guard on --out build/drives_on.json
 ```
 
-Every answer in the first eight cluttered new rooms, 31 trips. The items, the
-clutter and a standing person are solid and unknown to the robot.
+Every answer in 16 cluttered new rooms, 61 trips, each in a fresh simulation.
+Add `--first 8` to `prepare` for the last eight rooms. The items, the clutter
+and a standing person are solid, with their real shape, and unknown to the robot.
 
-| Outcome | Trips |
-|---|---:|
-| Arrived within 1 m of the item, facing it | 15 |
-| Touched something: a glove twice, the person, the chair, the coffee table | 5 |
-| Gave up at a tight gap | 1 |
-| Not driven: still touching, or stuck, after an earlier contact in that room | 10 |
-| Arrived in the wrong place | 0 |
+"New" widens the margin around obstacles (inflation radius 0.24 to 0.35 m) and
+adds a guard that slows or stops the robot when its lidar sees something close
+in its path (`rover/proximity.py`). Rooms 0-7 were used while making that
+change; rooms 8-15 were not.
 
-**Not safe around people or clutter yet.** The robot tries gaps that are too
-tight, and the 5 cm glove is below its 12 cm lidar. Its position estimate was
-4-8 cm off on the trips that ended in contact, so being lost is not the cause.
+| Outcome | Rooms 0-7, old | new | Rooms 8-15, old | new | All, old | new |
+|---|---:|---:|---:|---:|---:|---:|
+| Arrived within 1 m of the item, facing it | 19 of 31 | 22 of 31 | 20 of 30 | 18 of 30 | 39 of 61 | 40 of 61 |
+| Touched something | 9 | 7 | 9 | 10 | 18 | 17 |
+| Gave up, ran out of time or got lost | 3 | 2 | 1 | 2 | 4 | 4 |
+| Arrived in the wrong place | 0 | 0 | 0 | 0 | 0 | 0 |
+
+**Not safe around people or clutter, and the change did not fix it.** All 17
+contacts with the new settings were with things below the 12 cm lidar: a glove
+(8), a shoe (5) and the standing person's feet (4). The lidar sees the legs but
+not the feet, which reach about 15 cm further. The only contacts with something
+the lidar can see were three with one coffee table, under the old settings. The
+robot needs a sensor that sees the floor in front of it, such as a depth camera.
+
+One trip (room 8, backpack, new) was run again after a Nav2 reply was lost.
+Results are in `results/benchmark_drives.json`. The old settings are not a
+switch: set `inflation_radius` to 0.24 in `make_nav2_params.py`. An earlier
+version of this section had 15 of 31 arriving. It chained trips, so ten were
+never driven, and used oversized boxes as the objects' solid shapes.
 
 ## Results so far (simulation only)
 
@@ -320,5 +334,5 @@ Each of these failed silently or misleadingly first:
   used here (`NavigateToPose`, AMCL, costmap filters) exist in both, but
   parameters should be re-checked against Humble before running on the robot.
 - The odometry drift sizes are assumptions, not MentorPi measurements.
-- One room, static furniture, no people. The person-blocking behaviour is still
-  only exercised in the kinematic simulator.
+- People stand still, and only in the drives above. The person-blocking
+  behaviour is still only exercised in the kinematic simulator.

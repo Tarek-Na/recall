@@ -5,6 +5,31 @@ import pytest
 from rover import nav2_wait
 
 
+def test_steady_start_requires_three_simulated_seconds():
+    check = nav2_wait.SteadyStart()
+    for now in range(1_000_000_000, 4_000_000_000, 100_000_000):
+        assert not check.sample(now, now - 200_000_000, now)
+    assert not check.sample(3_999_999_999, 3_999_999_999, 3_999_999_999)
+    assert check.sample(4_000_000_000, 4_000_000_000, 3_800_000_000)
+
+
+@pytest.mark.parametrize("transform, scan, late", [
+    (3_799_999_999, 4_000_000_000, "odom -> base_link"),
+    (4_000_000_000, 3_500_000_000, "lidar scan"),
+    (None, 4_000_000_000, "odom -> base_link"),
+    (4_000_000_000, None, "lidar scan"),
+    (None, None, "odom -> base_link and lidar scan"),
+])
+def test_steady_start_restarts_after_one_late_or_missing_sample(transform, scan, late):
+    check = nav2_wait.SteadyStart()
+    assert not check.sample(1_000_000_000, 1_000_000_000, 1_000_000_000)
+    assert not check.sample(4_000_000_000, transform, scan)
+    for now in range(4_100_000_000, 7_100_000_000, 100_000_000):
+        assert not check.sample(now, now, now)
+    assert late in check.last_issue
+    assert check.sample(7_100_000_000, 7_100_000_000, 7_100_000_000)
+
+
 @pytest.fixture
 def clock(monkeypatch):
     clock = SimpleNamespace(now=0.0)
