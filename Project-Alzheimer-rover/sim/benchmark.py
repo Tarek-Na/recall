@@ -25,7 +25,7 @@ import numpy as np
 SIM = Path(__file__).resolve().parent
 sys.path.insert(0, str(SIM))
 
-from demo import ROOT, SIZES, WORDS, understand  # noqa: E402  (also puts the projects on the path)
+from demo import ROOT, SIZES, WORDS, resting_on, understand  # noqa: E402  (also puts the projects on the path)
 from fast_owl import FastOwl  # noqa: E402
 from perception.config import ItemConfig, RoomConfig  # noqa: E402
 
@@ -54,11 +54,11 @@ def blurry(image, rng):
 QUALITY = {"clear": clear, "dim": dim, "blurry": blurry}
 
 
-def detect(plan, limit):
+def detect(plan, limit, qualities):
     path = BUILD / "detections.json"
     done = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
     # Clear photos of every scene first, so a partial run is still balanced.
-    todo = [(quality, index, camera) for quality in QUALITY for index in range(len(plan["placements"]))
+    todo = [(quality, index, camera) for quality in qualities for index in range(len(plan["placements"]))
             for camera in plan["cameras"]]
     todo = [(q, i, c) for q, i, c in todo
             if done.get(f"{q}/{i:02d}_{c}", {}).get("mtime") != (BUILD / "images" / f"{i:02d}_{c}.png").stat().st_mtime]
@@ -92,14 +92,28 @@ def interval(hits, total):
     return [round(100 * (centre - half)), round(100 * (centre + half))]
 
 
+def answer_surface(room_file, area):
+    if area.surface_name:
+        return area.surface_name
+    try:
+        return resting_on(room_file, *area.centre_xy, area.height_m)
+    except ValueError:
+        # An estimate outside the room can have no support underneath it.
+        return None
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--json", type=Path)
     parser.add_argument("--limit", type=int, help="look at this many photos, then score what is complete")
     parser.add_argument("--no-size-check", action="store_true", help="score as if the items had not been measured")
+    parser.add_argument("--quality", nargs="+", choices=QUALITY, default=list(QUALITY))
+    parser.add_argument("--scene", default="benchmark", help="folder under build/, as CAMERA_SCENE and benchmark_world.py --out")
     args = parser.parse_args()
+    global BUILD
+    BUILD = SIM / "build" / args.scene
     plan = json.loads((BUILD / "plan.json").read_text(encoding="utf-8"))
-    found = detect(plan, args.limit)
+    found = detect(plan, args.limit, args.quality)
 
     config = RoomConfig.load(BUILD / "room.json")
     config = replace(config, detector=None, items=[
@@ -107,7 +121,7 @@ def main():
                    size_m=None if args.no_size_check else SIZES[n]) for n in WORDS])
     blank = {c: np.zeros((1520, 2688, 3), np.uint8) for c in plan["cameras"]}
     rows = []
-    for quality in QUALITY:
+    for quality in args.quality:
         for index, scene in enumerate(plan["placements"]):
             keys = {c: f"{quality}/{index:02d}_{c}" for c in plan["cameras"]}
             if any(k not in found for k in keys.values()):
@@ -127,6 +141,7 @@ def main():
                 rows.append({"room": scene["room"], "quality": quality, "layout": scene["layout"], "item": item,
                              "result": result, "error_cm": None if error is None else round(error * 100, 1),
                              "sent_to": None if response.area is None else [round(float(v), 2) for v in response.area.centre_xy],
+                             "surface": None if response.area is None else answer_surface(BUILD / "room.json", response.area),
                              "cameras": sum(any(d["label"] == item for d in ds) for ds in by_camera.values())})
 
     groups = defaultdict(list)

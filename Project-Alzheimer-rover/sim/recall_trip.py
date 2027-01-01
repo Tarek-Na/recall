@@ -19,9 +19,13 @@ import sys
 import threading
 import time
 from collections import deque
+from functools import partial
+from pathlib import Path
 
 import rclpy
 from geometry_msgs.msg import PoseStamped, PoseWithCovarianceStamped
+from lifecycle_msgs.srv import GetState
+from nav2_msgs.action import NavigateToPose
 from nav2_simple_commander.robot_navigator import BasicNavigator, TaskResult
 from nav_msgs.msg import Odometry
 from rclpy.executors import ExternalShutdownException, SingleThreadedExecutor
@@ -34,15 +38,12 @@ from tf2_ros import Buffer, TransformException, TransformListener
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from rover import Mission, MissionConfig, StandoffPolicy, load_room  # noqa: E402
+from rover.drive_checks import CONTACT_CENTRE_M, box_clearance, item_error, near_item  # noqa: E402
 from rover.localization import LocalizationPolicy, ScanMap, localized_globally  # noqa: E402
+from rover.nav2_wait import await_reply, send_goal, wait_for_active  # noqa: E402
 
 SCAN_MAP = os.path.join(os.path.dirname(os.path.abspath(__file__)), "build", "room_scan_map.yaml")
 
-CORRECT_DISTANCE_M = 1.0
-CORRECT_BEARING_DEG = 30.0
-# Half the robot's width is 0.085 m: with its centre this close to a wall or
-# to furniture, it is touching.
-CONTACT_CENTRE_M = 0.095
 # Give up once the lidar has disagreed with the map for this long. One bad scan
 # is not enough: 1-3% of scans from a good pose fail the check
 # (results/LOCALIZATION_CHECK.md).
@@ -66,11 +67,12 @@ class Observer:
     subscribes to it.
     """
 
-    def __init__(self):
+    def __init__(self, boxes=None):
         self.node = Node("trip_observer", parameter_overrides=[
             Parameter("use_sim_time", Parameter.Type.BOOL, True)])
         self.stamp, self.truth, self.path_length = None, None, 0.0
         self.room, self.clearance = load_room(), math.inf
+        self.boxes = boxes  # for ground-truth scoring only
         self._history = deque(maxlen=60)
         self.buffer = Buffer()
         self._listener = TransformListener(self.buffer, self.node)
@@ -103,7 +105,8 @@ class Observer:
             self.path_length += math.dist(pose[:2], self.truth[:2])
         x, y = pose[:2]
         self.clearance = min(self.clearance, x, y, self.room.width_m - x, self.room.depth_m - y,
-                             *(float(f.distance(x, y)) for f in self.room.furniture))
+                             *(float(f.distance(x, y)) for f in self.room.furniture),
+                             box_clearance(x, y, self.boxes or ()))
         self.stamp, self.truth = Time.from_msg(msg.header.stamp), pose
         self._history.append((self.stamp, pose))
 
@@ -171,28 +174,37 @@ class Observer:
             time.sleep(0.05)
         raise RuntimeError("the pose stream stopped: is the simulation still running?")
 
-def spin_until(node, predicate, timeout_s):
-    end = time.monotonic() + timeout_s
-    while not predicate() and time.monotonic() < end:
-        rclpy.spin_once(node, timeout_sec=0.1)
+def spin_until(node, predicate, deadline):
+    while not predicate() and (remaining := deadline - time.monotonic()) > 0:
+        rclpy.spin_once(node, timeout_sec=min(0.1, remaining))
     return predicate()
 
 
-def connect():
+def connect(boxes=None):
     """A navigator on simulated time, with ground truth and the robot's estimate flowing."""
+    deadline = time.monotonic() + 60.0
     navigator = BasicNavigator()
-    # Durations are simulated seconds, the same unit as the kinematic simulator.
+    # This sets the local node parameter synchronously, without a service reply.
     navigator.set_parameters([Parameter("use_sim_time", Parameter.Type.BOOL, True)])
-    observer = Observer()
-    # Discovery in a fresh process can take well over 15 s on a loaded laptop.
-    if not spin_until(navigator, lambda: navigator.get_clock().now().nanoseconds > 0, 60.0):
-        raise RuntimeError("no /clock: is the simulation running?")
-    # Not localizer="amcl": that path re-publishes the commander's default
-    # (0, 0) initial pose until /amcl_pose arrives, overriding AMCL's own
-    # configured start pose (make_nav2_params.py).
-    navigator.waitUntilNav2Active(localizer="map_server")
-    if not spin_until(navigator, lambda: observer.matched() is not None, 60.0):
-        raise RuntimeError(f"no pose: truth={observer.truth}, no map -> base_link estimate")
+    observer = Observer(boxes)
+    try:
+        # Discovery in a fresh process can take well over 15 s on a loaded laptop.
+        if not spin_until(navigator, lambda: navigator.get_clock().now().nanoseconds > 0, deadline):
+            raise RuntimeError("no /clock: is the simulation running?")
+        # Not localizer="amcl": that path re-publishes the commander's default
+        # (0, 0) initial pose until /amcl_pose arrives, overriding AMCL's own
+        # configured start pose (make_nav2_params.py).
+        clients = {name: navigator.create_client(GetState, f"{name}/get_state")
+                   for name in ("map_server", "bt_navigator")}
+        wait_for_active(clients, GetState.Request(), partial(rclpy.spin_until_future_complete, navigator), deadline)
+        for client in clients.values():
+            navigator.destroy_client(client)
+        if not spin_until(navigator, lambda: observer.matched() is not None, deadline):
+            raise RuntimeError(f"no pose: truth={observer.truth}, no map -> base_link estimate")
+    except RuntimeError:
+        observer.close()
+        navigator.destroy_node()
+        raise
     return navigator, observer
 
 
@@ -224,10 +236,25 @@ def trip(navigator, observer, centre, *, surface=None, item="item", radius=0.20,
 
     started, start_truth = observer.stamp, observer.truth
     path_before = observer.path_length
-    if not navigator.goToPose(target):
+    if observer.boxes is not None:
+        # Include the start and the time spent waiting for Nav2 to accept the goal.
+        observer.clearance = box_clearance(*start_truth[:2], observer.boxes)
+        if observer.clearance <= CONTACT_CENTRE_M:
+            return {**base, "status": "collided", "correct": False, "moved": False,
+                    "closest_approach_m": round(observer.clearance, 3)}
+    spin = partial(rclpy.spin_until_future_complete, navigator)
+    request = NavigateToPose.Goal()
+    request.pose = target
+    navigator.goal_handle = send_goal(navigator.nav_to_pose_client, request, spin)
+    if not navigator.goal_handle.accepted:
+        if observer.boxes is not None and observer.clearance <= CONTACT_CENTRE_M:
+            return {**base, "status": "collided", "correct": False,
+                    "closest_approach_m": round(observer.clearance, 3)}
         return {**base, "status": "rejected", "correct": False}
+    navigator.result_future = navigator.goal_handle.get_result_async()
     deadline = time.monotonic() + timeout_s
-    observer.clearance = math.inf
+    if observer.boxes is None:
+        observer.clearance = math.inf
     cancelled = collided = lost = False
     checked, doubt_since = started.nanoseconds, None
     while not navigator.isTaskComplete():
@@ -241,7 +268,8 @@ def trip(navigator, observer, centre, *, surface=None, item="item", radius=0.20,
                 doubt_since = checked if doubt_since is None else doubt_since
                 lost = lost or checked - doubt_since >= LOST_AFTER_S * 1e9
         if not cancelled and (collided or lost or time.monotonic() > deadline):
-            navigator.cancelTask()
+            await_reply(navigator.goal_handle.cancel_goal_async(), spin, "cancellation")
+            await_reply(navigator.result_future, spin, "result after cancellation")
             cancelled = True
     outcome = navigator.getResult()
     # Nav2 declares arrival while still rolling: note that instant, then score
@@ -254,15 +282,14 @@ def trip(navigator, observer, centre, *, surface=None, item="item", radius=0.20,
     _, (tx, ty, tyaw), (ex, ey, eyaw) = settled
     if not lost:
         fit, elsewhere = observer.scan_agreement_after(settled[0].nanoseconds)
-    item_bearing = math.atan2(centre[1] - ty, centre[0] - tx)
-    distance_to_item = math.dist((tx, ty), centre)
-    bearing_error = angle_deg(item_bearing - tyaw)
+    distance_to_item, bearing_error = item_error((tx, ty, tyaw), centre)
+    near = near_item(distance_to_item, bearing_error)
     status = {TaskResult.SUCCEEDED: "arrived", TaskResult.CANCELED: "cancelled",
               TaskResult.FAILED: "failed"}.get(outcome, str(outcome))
     # Nav2 succeeds on the robot's own estimate. If the lidar does not fit the map
     # there, the robot is lost and must not say "around here".
     nav2_status = status
-    if collided:
+    if collided or (observer.boxes is not None and observer.clearance <= CONTACT_CENTRE_M):
         status = "collided"
     elif lost or (status == "arrived" and not localized_globally(fit, elsewhere, policy)):
         status = "lost"
@@ -273,14 +300,13 @@ def trip(navigator, observer, centre, *, surface=None, item="item", radius=0.20,
         "closest_approach_m": round(observer.clearance, 3),
         "scan_agreement": round(fit.fraction, 3),
         "best_elsewhere": round(elsewhere.fraction, 3),
-        "near_item": distance_to_item <= CORRECT_DISTANCE_M and bearing_error <= CORRECT_BEARING_DEG,
-        "correct": status == "arrived" and distance_to_item <= CORRECT_DISTANCE_M
-                   and bearing_error <= CORRECT_BEARING_DEG,
+        "near_item": near,
+        "correct": status == "arrived" and near,
         "sim_duration_s": round(duration, 2),
         "path_length_m": round(path_length, 3),
         "start_truth": [round(v, 3) for v in start_truth],
         "goal": [round(goal.xy[0], 3), round(goal.xy[1], 3), round(goal.yaw_rad, 3)],
-        "end_truth": [round(tx, 3), round(ty, 3), round(tyaw, 3)],
+        "end_truth": [tx, ty, tyaw] if observer.boxes is not None else [round(tx, 3), round(ty, 3), round(tyaw, 3)],
         "end_estimate": [round(ex, 3), round(ey, 3), round(eyaw, 3)],
         "arrival_localization_error_m": round(math.dist(at_arrival[:2], believed[:2]), 3),
         "rolled_after_arrival_m": round(math.dist(at_arrival[:2], (tx, ty)), 3),
@@ -307,6 +333,8 @@ def main():
     parser.add_argument("--mislead", nargs=3, type=float, metavar=("DX", "DY", "DYAW_DEG"),
                         help="fault test: shift the robot's belief by this much before every trip")
     parser.add_argument("--json", help="also write all reports to this file")
+    parser.add_argument("--started", type=Path, help="mark the start of the first trip for the benchmark")
+    parser.add_argument("--obstacles", help="JSON list of [x, y, half x, half y, yaw]: scored as contact, unknown to the robot")
     args = parser.parse_args()
     if args.route:
         with open(args.route) as stream:
@@ -318,13 +346,20 @@ def main():
     navigator = observer = None
     reports = []
     try:
-        navigator, observer = connect()
+        boxes = None
+        if args.obstacles:
+            with open(args.obstacles) as stream:
+                boxes = json.load(stream)
+        navigator, observer = connect(boxes)
         for stop in stops:
+            if args.started and not reports:
+                args.started.touch()
             if args.mislead:
                 dx, dy, dyaw = args.mislead
                 observer.mislead(dx, dy, math.radians(dyaw))
             report = trip(navigator, observer, stop["centre"], surface=stop.get("surface"),
-                          item=stop.get("item", "item"), radius=args.radius, standoff=args.standoff,
+                          item=stop.get("item", "item"), radius=args.radius,
+                          standoff=stop.get("standoff", args.standoff) if args.obstacles else args.standoff,
                           timeout_s=args.timeout)
             reports.append(report)
             print(json.dumps(report), flush=True)

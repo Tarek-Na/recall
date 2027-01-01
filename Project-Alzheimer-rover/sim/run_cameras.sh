@@ -5,7 +5,7 @@
 set -eo pipefail
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 source /opt/ros/jazzy/setup.bash
-[ -e /dev/dxg ] && export GALLIUM_DRIVER=d3d12
+[ -e /dev/dxg ] && export GALLIUM_DRIVER="${GALLIUM_DRIVER:-d3d12}"
 
 pids=()
 cleanup() { kill "${pids[@]}" 2>/dev/null || true; sleep 1; kill -9 "${pids[@]}" 2>/dev/null || true; pkill -9 -f "/cameras.sdf" || true; }

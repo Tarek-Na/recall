@@ -55,6 +55,7 @@ estimated end poses, and the localization error at the end.
 | `camera_world.py`, `run_cameras.sh`, `capture_cameras.py`, `locate_phone.py` | The ceiling-camera test with a marked phone |
 | `demo_world.py`, `demo.py`, `fast_owl.py`, `big_world.py` | The full demo, its world, OWLv2 on the CPU through OpenVINO, and random layouts of large items |
 | `benchmark_world.py`, `benchmark.py` | Success rate over random tidy and cluttered layouts |
+| `benchmark_drives.py`, `run_drives.sh` | Drives to a sample of those answers, among solid objects the robot does not know about |
 | `item_world.py`, `locate_items.py` | The same cameras with OWLv2 and unmarked items |
 | `run_sim.sh`, `stop_sim.sh` | Generate and launch; stop everything |
 | `recall_trip.py` | One trip to a search area, scored against ground truth |
@@ -132,8 +133,46 @@ An item that was present was never put in the wrong place; the rest were
 declined. The size check (`size_m` in the room file) sets aside objects far too
 small to be the item: a lunch box and a toy box had been taken for the suitcase.
 Its 70% limit was chosen on these same scenes, so the "with" columns are
-optimistic until it is tried on new layouts. The three photo qualities reuse the
-same 20 layouts, so they are not independent.
+optimistic; the next section tries it on new ones. The three photo qualities
+reuse the same 20 layouts, so they are not independent.
+
+### New rooms
+
+Twenty layouts that played no part in choosing the limit, clear photos only
+(`results/benchmark_new_rooms.json`; `benchmark_world.py --seed 200 --out
+build/newrooms`, `CAMERA_SCENE=newrooms`, `benchmark.py --scene newrooms
+--quality clear`):
+
+| Room | Right, no size check | Right, with it | Sent for a missing item, before | After |
+|---|---:|---:|---:|---:|
+| Tidy | 74/80 | 76/80 | 0/20 | 0/20 |
+| Cluttered | 65/80 | 77/80 | 2/20 | 0/20 |
+
+No item was put in the wrong place. Same five items and same clutter objects as
+before, so this says nothing about other belongings.
+
+### Driving to the answers
+
+```bash
+python benchmark_drives.py prepare --scene newrooms --json ../results/benchmark_new_rooms.json
+bash run_drives.sh newrooms                       # ROS 2 / WSL
+python benchmark_drives.py score --scene newrooms --out ../results/benchmark_drives.json
+```
+
+Every answer in the first eight cluttered new rooms, 31 trips. The items, the
+clutter and a standing person are solid and unknown to the robot.
+
+| Outcome | Trips |
+|---|---:|
+| Arrived within 1 m of the item, facing it | 15 |
+| Touched something: a glove twice, the person, the chair, the coffee table | 5 |
+| Gave up at a tight gap | 1 |
+| Not driven: still touching, or stuck, after an earlier contact in that room | 10 |
+| Arrived in the wrong place | 0 |
+
+**Not safe around people or clutter yet.** The robot tries gaps that are too
+tight, and the 5 cm glove is below its 12 cm lidar. Its position estimate was
+4-8 cm off on the trips that ended in contact, so being lost is not the cause.
 
 ## Results so far (simulation only)
 
