@@ -22,7 +22,8 @@ def room(tmp_path, monkeypatch):
     monkeypatch.setattr(drives, "SIM", tmp_path)
     folder = tmp_path / "build" / "fake"
     folder.mkdir(parents=True)
-    args = SimpleNamespace(scene="fake", rooms=1, first=0, guard="on", json=tmp_path / "answers.json", out=tmp_path / "scores.json")
+    args = SimpleNamespace(scene="fake", rooms=1, first=0, guard="on", camera="on",
+                           json=tmp_path / "answers.json", out=tmp_path / "scores.json")
     scene = dict(layout=0, room="cluttered", true={"chair": [2, 2.5, 0.5], "hat": [4, 4, 1]},
                  move={"chair": [2, 2, 0, math.pi / 2], "hat": [4, 4, 0.8, 0],
                        "person": [1, 4, 0, 0], "laptop": [0, 0, -4, 0]})
@@ -50,6 +51,23 @@ def room(tmp_path, monkeypatch):
     return folder, args
 
 
+def test_camera_results_are_separate_and_cleaned(room):
+    folder, args = room
+    drives.prepare(args)
+    names = set()
+    for guard in ("on", "off"):
+        for camera in ("on", "off"):
+            result = next(drives.trip_files(folder, guard, camera))[2]
+            names.add(result.name)
+            for suffix in (".json", ".log", ".tmp", ".started"):
+                result.with_suffix(suffix).touch()
+    assert len(names) == 4
+    assert "drive_00_01_on_result.json" not in names
+    assert "drive_00_01_off_result.json" not in names
+    drives.prepare(args)
+    assert not list(folder.glob("drive_*_result.*"))
+
+
 def test_prepare(room):
     folder, args = room
     (folder / "drive_00_notes.txt").write_text("keep")
@@ -73,11 +91,42 @@ def test_prepare(room):
     chair = world.find("model[@name='chair']")
     assert list(map(float, chair.findtext("pose").split())) == pytest.approx([2, 2, 0, 0, 0, math.pi / 2])
     obstacles = json.loads((folder / "drive_00_obstacles.json").read_text())
-    assert [o["name"] for o in obstacles] == ["chair", "person"]
+    assert [o["name"] for o in obstacles if "kind" not in o] == ["chair", "person"]
+    assert [o["kind"] for o in obstacles[2:]] == ["wall"] * 4 + ["furniture"] * 4
+    assert not (folder / "drive_00_contacts.json").exists()
+    for obj in obstacles[2:]:
+        outline = np.array(obj["points"])
+        assert np.linalg.norm(np.diff(outline, axis=0), axis=1).max() < 0.01
     points = np.array(obstacles[0]["points"])
     assert points.min(0) == pytest.approx([1.9, 1.8], abs=0.01)
     assert points.max(0) == pytest.approx([2.1, 3.2], abs=0.01)
     assert len(np.unique(np.rint(points / 0.01), axis=0)) == len(points)
+
+
+@pytest.mark.parametrize("pose,contact,expected_gap,nearest", [
+    ((3.02, 4, 0), False, 0.84, "person"),
+    ((3.05, 3.05, 0), True, 0, "table"),
+    ((4 - math.hypot(0.105, 0.085), 1.5, math.atan2(0.085, 0.105)), True, 0, "cabinet"),
+    ((0.115, 1, 0), True, 0.01, "wall_west"),
+])
+def test_contact_with_reachable_room_geometry(room, pose, contact, expected_gap, nearest):
+    from rover.drive_checks import ObjectGaps
+
+    folder, args = room
+    path = folder / "room.json"
+    raw = json.loads(path.read_text())
+    raw["surfaces"].append(dict(name="cabinet", height_m=1, x_bounds=[4, 5], y_bounds=[1, 2]))
+    write(path, raw)
+    drives.prepare(args)
+    obstacles = json.loads((folder / "drive_00_obstacles.json").read_text())
+    gaps = ObjectGaps(obstacles)
+    gaps.reset(pose)
+    assert gaps.collided is contact
+    report = gaps.report()
+    assert report["closest_furniture_gap_m"] == pytest.approx(expected_gap, abs=1e-12)
+    assert report["closest_object_gap_m"] > 0.01
+    assert report["closest_person_gap_m"] > 0.01
+    assert drives.nearest_at_end(folder, "drive_00", pose)["name"] == nearest
 
 
 def test_overhang_and_height_cut_across_triangle(room):
@@ -172,9 +221,9 @@ def test_contact_latches_through_settling():
 def test_score_uses_unrounded_truth(room, pose, correct):
     folder, args = room
     drives.prepare(args)
-    write(folder / "drive_00_01_on_result.json", [
+    write(folder / "drive_00_01_on_camera_on_result.json", [
         dict(item="chair", status="arrived", end_truth=pose, correct=not correct)])
-    write(folder / "drive_00_02_on_result.json", [
+    write(folder / "drive_00_02_on_camera_on_result.json", [
         dict(item="laptop", status="arrived", end_truth=[1, 1, 0], correct=True)])
     drives.score(args)
     chair, laptop, hat = json.loads(args.out.read_text())
@@ -189,7 +238,7 @@ def test_bad_result_reported(room, result, capsys):
     folder, args = room
     drives.prepare(args)
     if result is not None:
-        (folder / "drive_00_01_on_result.json").write_text(result)
+        (folder / "drive_00_01_on_camera_on_result.json").write_text(result)
     drives.score(args)
     assert all(t["status"] == "no result" and not t["correct"] for t in json.loads(args.out.read_text()))
     assert "no result" in capsys.readouterr().out
@@ -198,7 +247,7 @@ def test_bad_result_reported(room, result, capsys):
 def test_resume_requires_matching_complete_route(room):
     folder, args = room
     drives.prepare(args)
-    result = folder / "drive_00_01_on_result.json"
+    result = folder / "drive_00_01_on_camera_on_result.json"
     stops = json.loads((folder / "drive_00_01_stops.json").read_text())
     assert len(stops) == 1
     reports = [dict(item=s["item"], status="failed") for s in stops]
@@ -242,7 +291,7 @@ def test_first_cluttered_layout_is_not_necessarily_zero(room):
 def test_collided_is_never_a_correct_arrival(room):
     folder, args = room
     drives.prepare(args)
-    write(folder / "drive_00_01_on_result.json", [
+    write(folder / "drive_00_01_on_camera_on_result.json", [
         dict(item="chair", status="collided", end_truth=[2, 2, math.pi / 2], correct=True)])
     drives.score(args)
     chair = json.loads(args.out.read_text())[0]
@@ -254,8 +303,10 @@ def test_score_uses_turned_body_gap_even_without_contact(room):
     folder, args = room
     drives.prepare(args)
     # The wall is closer to the centre, but the long side reaches nearer the chair.
-    write(folder / "drive_00_obstacles.json", [dict(name="chair", height_m=1, points=[[0.4, 1]])])
-    write(folder / "drive_00_01_on_result.json", [dict(item="chair", status="arrived", end_truth=[0.2, 1, 0])])
+    write(folder / "drive_00_obstacles.json", [
+        dict(name="wall_west", kind="wall", height_m=3, points=[[0, 1]]),
+        dict(name="chair", height_m=1, points=[[0.39, 1]])])
+    write(folder / "drive_00_01_on_camera_on_result.json", [dict(item="chair", status="arrived", end_truth=[0.2, 1, 0])])
     drives.score(args)
     trip = json.loads(args.out.read_text())[0]
     assert (trip["nearest_name"], trip["nearest_height_m"]) == ("chair", 1)
@@ -266,7 +317,7 @@ def test_skip_cluttered_rooms_keeps_start_and_cleans_old_trips(room):
     args.rooms = 2
     drives.prepare(args)
     start = (folder / "drive_01_start.txt").read_bytes()
-    (folder / "drive_00_01_on_result.started").touch()
+    (folder / "drive_00_01_on_camera_on_result.started").touch()
     args.first, args.rooms = 1, 1
     drives.prepare(args)
     assert not list(folder.glob("drive_00*"))
@@ -278,8 +329,8 @@ def test_contact_names_and_low_objects(room, capsys):
     folder, args = room
     (folder / "chair" / "mesh.obj").write_text("v -0.15 -0.1 0\nv 0.55 0.1 0.08\nv 0 0 0\nf 1 2 3\n")
     drives.prepare(args)
-    for i, item, pose in [(1, "chair", [2, 2, 0]), (2, "laptop", [3, 4, 0]), (3, "hat", [1, 4, 0])]:
-        write(folder / f"drive_00_{i:02d}_on_result.json", [
+    for i, item, pose in [(1, "chair", [2, 2, 0]), (2, "laptop", [3, 3.05, 0]), (3, "hat", [1, 4, 0])]:
+        write(folder / f"drive_00_{i:02d}_on_camera_on_result.json", [
             dict(item=item, status="collided", end_truth=pose, closest_person_gap_m=0.04 * i)])
     drives.score(args)
     trips = json.loads(args.out.read_text())
@@ -294,7 +345,7 @@ def test_contact_names_and_low_objects(room, capsys):
 def test_wall_contact_is_not_attributed_to_distant_furniture(room):
     folder, args = room
     drives.prepare(args)
-    write(folder / "drive_00_01_on_result.json", [
+    write(folder / "drive_00_01_on_camera_on_result.json", [
         dict(item="chair", status="collided", end_truth=[0.09, 1, 0])])
     drives.score(args)
     trip = json.loads(args.out.read_text())[0]
@@ -304,10 +355,10 @@ def test_wall_contact_is_not_attributed_to_distant_furniture(room):
 def test_runner_retries_startup_and_skips_completed_robot_failure(room, monkeypatch):
     folder, args = room
     drives.prepare(args)
-    result = folder / "drive_00_01_on_result.json"
+    result = folder / "drive_00_01_on_camera_on_result.json"
     calls = []
 
-    def drive(stops_file, output, guard):
+    def drive(stops_file, output, guard, camera):
         calls.append(stops_file)
         stops = json.loads(stops_file.read_text())
         if len(calls) == 1:
@@ -333,7 +384,7 @@ def test_runner_does_not_retry_after_first_trip_started(room, monkeypatch):
     drives.prepare(args)
     calls = []
 
-    def drive(stops_file, output, guard):
+    def drive(stops_file, output, guard, camera):
         calls.append(stops_file)
         output.with_suffix(".started").touch()
         write(output, [])
@@ -342,8 +393,8 @@ def test_runner_does_not_retry_after_first_trip_started(room, monkeypatch):
     monkeypatch.setattr(drives, "drive_room", drive)
     assert drives.run(args) == 2
     assert len(calls) == 3
-    assert not (folder / "drive_00_01_on_result.json").exists()
-    assert not (folder / "drive_00_01_on_result.started").exists()
+    assert not (folder / "drive_00_01_on_camera_on_result.json").exists()
+    assert not (folder / "drive_00_01_on_camera_on_result.started").exists()
 
 
 @pytest.mark.parametrize("failure", ["startup", "timeout", "interrupt"])
@@ -384,11 +435,13 @@ def test_process_cleanup(room, monkeypatch, failure):
         assert drives.run(args) == 2
     assert len(started) == {"startup": 6, "timeout": 12, "interrupt": 2}[failure]
     assert "guard:=false" in started[0]
+    assert "floor_camera:=true" in started[0]
     assert started[0][:2] == ["bash", "run_sim.sh"]
     if failure != "startup":
         assert "--obstacles" in started[1]
+        assert started[1][started[1].index("--camera") + 1] == "on"
         assert "--started" in started[1]
     for pid in range(1, len(started) + 1):
         assert (pid, drives.signal.SIGTERM) in signals
         assert (pid, drives.signal.SIGKILL) in signals
-    assert not (folder / "drive_00_01_off_result.json").exists()
+    assert not (folder / "drive_00_01_off_camera_on_result.json").exists()

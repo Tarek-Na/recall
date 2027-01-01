@@ -46,9 +46,10 @@ estimated end poses, and the localization error at the end.
 | File | Role |
 |---|---|
 | `generate_world.py` | Room file → `build/room.sdf` (Gazebo world), `build/room_scan_map` (what a 12 cm lidar sees: walls, solid furniture, table legs; used by AMCL and the planner) and `build/room_map` (every furniture footprint; the Nav2 keepout mask) |
-| `models/mentorpi/model.sdf` | Simplified MentorPi M1: chassis, 360° 12 m lidar at 0.12 m, holonomic velocity control, exact odometry (`/odom_exact`), ground-truth pose publisher |
+| `models/mentorpi/model.sdf` | Simplified MentorPi M1: chassis, 360° 12 m lidar at 0.12 m, depth camera facing the floor ahead, holonomic velocity control, exact odometry (`/odom_exact`), ground-truth pose publisher |
 | `drifting_odom.py` | Adds systematic scale and yaw error plus random slip to `/odom_exact`, giving the `/odom` the robot uses. Launch argument `seed:=N` changes the slip |
 | `cmd_watchdog.py` | Halts the robot when Nav2's commands stop arriving; with `guard:=true` also slows or stops it near what the lidar sees |
+| `floor_scan.py` | Turns the floor camera's depth images into a scan of remembered low obstacles, `/floor_scan`. Launch argument `floor_camera:=false` switches it off |
 | `route_room.json` | One stop per furniture surface, for `recall_trip.py --route` |
 | `make_nav2_params.py` | Nav2 parameters from the installed release's defaults, with this robot's limits (0.2 m/s, 1 rad/s, radius 0.14 m) and AMCL's omnidirectional motion model |
 | `recall_sim.launch.py` | Gazebo, robot spawn, ROS–Gazebo bridge, Nav2, keepout filter, rosbridge (port 9090) |
@@ -155,36 +156,54 @@ before, so this says nothing about other belongings.
 
 ```bash
 python benchmark_drives.py prepare --scene newrooms --json ../results/benchmark_new_rooms.json
-bash run_drives.sh newrooms --guard on             # ROS 2 / WSL, or --guard off
-python benchmark_drives.py score --scene newrooms --guard on --out build/drives_on.json
+bash run_drives.sh newrooms                       # ROS 2 / WSL; --guard off, --camera off
+python benchmark_drives.py score --scene newrooms --out build/drives_on_camera_on.json
 ```
 
 Every answer in 16 cluttered new rooms, 61 trips, each in a fresh simulation.
 Add `--first 8` to `prepare` for the last eight rooms. The items, the clutter
 and a standing person are solid, with their real shape, and unknown to the robot.
 
-"New" widens the margin around obstacles (inflation radius 0.24 to 0.35 m) and
-adds a guard that slows or stops the robot when its lidar sees something close
-in its path (`rover/proximity.py`). Rooms 0-7 were used while making that
-change; rooms 8-15 were not.
+Three settings, same trips:
 
-| Outcome | Rooms 0-7, old | new | Rooms 8-15, old | new | All, old | new |
-|---|---:|---:|---:|---:|---:|---:|
-| Arrived within 1 m of the item, facing it | 19 of 31 | 22 of 31 | 20 of 30 | 18 of 30 | 39 of 61 | 40 of 61 |
-| Touched something | 9 | 7 | 9 | 10 | 18 | 17 |
-| Gave up, ran out of time or got lost | 3 | 2 | 1 | 2 | 4 | 4 |
-| Arrived in the wrong place | 0 | 0 | 0 | 0 | 0 | 0 |
+- **Lidar, old margin:** inflation radius 0.24 m, no guard.
+- **Lidar, guard:** inflation radius 0.35 m, and a guard that slows or stops the
+  robot when its lidar sees something close in its path (`rover/proximity.py`).
+- **Floor camera:** the same, plus a depth camera that looks at the floor ahead.
+  The robot remembers low obstacles after they leave the view
+  (`rover/floor_obstacles.py`), keeps 8 cm from them, and turns to face where it
+  drives, because the camera sees nothing beside or behind it.
 
-**Not safe around people or clutter, and the change did not fix it.** Every
-contact, with either setting, was with something below the 12 cm lidar. With the
-new settings: a glove (8), a shoe (5) and the standing person's feet (4). The
-lidar sees the legs but not the feet, which reach about 15 cm further. The robot
-needs a sensor that sees the floor in front of it, such as a depth camera.
+Settings were chosen on rooms 0-7. Rooms 8-15 were not used for that.
 
-Four trips were run again after a fault in the test: room 8 backpack (new) after
-a lost Nav2 reply, and three in room 7 (old) that were first stopped by a rule
-that treated the edge of a tabletop as solid. Results are in
-`results/benchmark_drives.json`. The old settings are not a switch: set
+| Outcome | Lidar, old margin | Lidar, guard | Floor camera | Rooms 8-15 only: guard | camera |
+|---|---:|---:|---:|---:|---:|
+| Arrived within 1 m of the item, facing it | 39 of 61 | 40 of 61 | 53 of 61 | 18 of 30 | 25 of 30 |
+| Touched something | 18 | 17 | 1 | 10 | 0 |
+| Gave up, ran out of time or got lost | 4 | 4 | 6 | 2 | 4 |
+| Arrived, but not facing the item | 0 | 0 | 1 | 0 | 1 |
+| Average time of a successful trip | 14 s | 13 s | 25 s | 10 s | 25 s |
+
+- Every contact without the camera was with something below the 12 cm lidar: with
+  the guard, a glove (8), a shoe (5) and the standing person's feet (4). The lidar
+  sees legs but not feet, which reach about 15 cm further. The guard alone did
+  not help.
+- The one contact left is with a chair (room 3). The closest pass to the person
+  was 5 cm, on a trip where the robot got lost. **That is still too close.** The
+  person stands still here; nothing has been tested with one who moves.
+- One trip stopped 0.47 m from the chair, turned 30.5 degrees from it. The limit
+  is 30, so it counts as a miss.
+- The camera's range and view are published figures, not checked for our kit, and
+  its height (13 cm) and tilt (30 degrees down) are assumptions. Depth is clean
+  apart from 1 cm of noise: no shiny, black or sunlit floors.
+
+Trips stopped by a fault in the test were run again: one lost Nav2 reply (guard),
+six where the simulation or Nav2 did not start or answer (camera), and eight
+stopped by a rule that treated the edge of a tabletop as solid (three old, five
+camera). That rule was corrected after seeing rooms 8-15; the robot's settings
+were not changed. Results are in `results/benchmark_drives.json`.
+
+`--camera off` switches the camera off. The old margin is not a switch: set
 `inflation_radius` to 0.24 in `make_nav2_params.py`. An earlier version of this
 section had 15 of 31 arriving. It chained trips, so ten were never driven, and
 used oversized boxes as the objects' solid shapes.

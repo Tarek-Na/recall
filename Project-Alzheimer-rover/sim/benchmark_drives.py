@@ -2,7 +2,7 @@
 
     python benchmark_drives.py prepare --scene newrooms --json ../results/benchmark_new_rooms.json
     bash run_drives.sh newrooms                       # ROS 2 / WSL
-    python benchmark_drives.py score --scene newrooms --guard on --out build/drives_on.json
+    python benchmark_drives.py score --scene newrooms --guard on --camera on --out build/drives_on_camera_on.json
 
 Takes the first cluttered rooms and every item the system gave a place for.
 The items, clutter and person are solid and are not on the robot's map.
@@ -26,8 +26,7 @@ import numpy as np
 
 SIM = Path(__file__).resolve().parent
 sys.path.insert(0, str(SIM.parent))
-from rover.drive_checks import (CONTACT_CENTRE_M, CONTACT_GAP_M, ObjectGaps, body_gap,  # noqa: E402
-                                box_clearance, box_distance, item_error, near_item)
+from rover.drive_checks import (ObjectGaps, body_gap, box_clearance, item_error, near_item)  # noqa: E402
 
 START_CLEARANCE = 0.25
 TRIP_TIMEOUT_S = 150
@@ -100,17 +99,44 @@ def mesh_geometry(folder, visual):
     return points.min(0), points.max(0), points[np.asarray(faces, dtype=int).reshape(-1, 3)]
 
 
+def sample_edge(start, end):
+    # Include the midpoint and leave room for rounding at exact centimetre multiples.
+    steps = 2 * math.ceil(math.dist(start, end) / (2 * GRID_M)) + 2
+    return np.linspace(start, end, steps + 1).tolist()
+
+
+def room_obstacles(room, furniture):
+    from generate_world import furniture_boxes, wall_boxes
+
+    for name, (x, y, _), (dx, dy, height) in wall_boxes(room):
+        # Clip to the room to keep only the inner face, including its endpoints.
+        start = (max(0, x - dx / 2), max(0, y - dy / 2))
+        end = (min(room["width_m"], x + dx / 2), min(room["depth_m"], y + dy / 2))
+        yield dict(name=name, kind="wall", height_m=height, points=sample_edge(start, end))
+    for surface in furniture:
+        for _, (x, y, z), (dx, dy, dz) in furniture_boxes(surface):
+            if z - dz / 2 > BODY_HEIGHT_M:
+                continue
+            x0, x1 = x - dx / 2, x + dx / 2
+            y0, y1 = y - dy / 2, y + dy / 2
+            corners = [(x0, y0), (x1, y0), (x1, y1), (x0, y1)]
+            points = []
+            for i, corner in enumerate(corners):
+                points.extend(sample_edge(corners[i - 1], corner)[:-1])
+            yield dict(name=surface["name"], kind="furniture", height_m=surface["height_m"], points=points)
+
+
 def prepare(args):
     from demo import FLOOR_STANDOFF_M
     from benchmark_world import CLUTTER, QUESTIONS, spot
     from big_world import ITEMS
-    from generate_world import WALL
 
     need = {**{n: ITEMS[n][4] for n in QUESTIONS}, **{n: CLUTTER[n][4] for n in CLUTTER}}
     folder = SIM / "build" / args.scene
     plan = json.loads((folder / "plan.json").read_text(encoding="utf-8"))
     raw = json.loads((folder / "room.json").read_text(encoding="utf-8"))
     furniture = [s for s in raw["surfaces"] if s["name"] != "floor"]
+    fixed = list(room_obstacles(raw["room"], furniture))
     benchmark = json.loads(args.json.read_text(encoding="utf-8"))
     if benchmark.get("seed", plan["seed"]) != plan["seed"]:
         raise ValueError("benchmark and plan have different seeds")
@@ -119,9 +145,9 @@ def prepare(args):
     meshes, samples = {}, {}
     scenes = [s for s in plan["placements"] if s["room"] == "cluttered"][:args.first + args.rooms]
     for old in folder.glob("drive_*"):
-        if re.fullmatch(r"drive_\d+(?:_\d+)?(?:_(?:on|off))?"
+        if re.fullmatch(r"drive_\d+(?:_\d+)?(?:_(?:on|off)(?:_camera_(?:on|off))?)?"
                         r"(?:\.sdf|\.log|_start\.txt|_(?:stops|obstacles|contacts|result)\.json"
-                        r"|_result\.(?:tmp|started))", old.name) and old.is_file():
+                        r"|_result\.(?:log|tmp|started))", old.name) and old.is_file():
             old.unlink()
     # Draw skipped starts too, so a split run uses the same seeded starts.
     for index, scene in enumerate(scenes):
@@ -132,7 +158,7 @@ def prepare(args):
                  and a["quality"] == "clear" and a["sent_to"] is not None]
         tree = ET.parse(folder / "cameras.sdf")
         world = tree.getroot().find("world")
-        obstacles, contacts, footprints, taken = [], [], [], []
+        obstacles, footprints, taken = [], [], []
         for model in list(world.findall("model")):
             name = model.get("name")
             if name.startswith("cam_"):
@@ -178,24 +204,12 @@ def prepare(args):
             raise RuntimeError(f"no free start in layout {layout}")
         if index < args.first:
             continue
-        room = raw["room"]
-        w, d, half = room["width_m"], room["depth_m"], WALL / 2
-        for name, box in (("wall_west", [-half, d / 2, half, d / 2, 0]),
-                          ("wall_east", [w + half, d / 2, half, d / 2, 0]),
-                          ("wall_south", [w / 2, -half, w / 2, half, 0]),
-                          ("wall_north", [w / 2, d + half, w / 2, half, 0])):
-            contacts.append(dict(name=name, height_m=room["height_m"], box=box))
-        for surface in furniture:
-            x0, x1 = surface["x_bounds"]
-            y0, y1 = surface["y_bounds"]
-            box = [(x0 + x1) / 2, (y0 + y1) / 2, (x1 - x0) / 2, (y1 - y0) / 2, 0]
-            contacts.append(dict(name=surface["name"], height_m=surface["height_m"], box=box))
+        obstacles.extend(fixed)
         stem = folder / f"drive_{layout:02d}"
         ET.indent(tree)
         tree.write(f"{stem}.sdf", encoding="utf-8", xml_declaration=True)
         for number, stop in enumerate(stops, 1):
             Path(f"{stem}_{number:02d}_stops.json").write_text(json.dumps([stop], indent=1), encoding="utf-8")
-        Path(f"{stem}_contacts.json").write_text(json.dumps(contacts), encoding="utf-8")
         Path(f"{stem}_obstacles.json").write_text(json.dumps(obstacles), encoding="utf-8")
         Path(f"{stem}_start.txt").write_bytes(f"x:={start[0]} y:={start[1]} yaw:={start[3]}\n".encode())
         print(stem.name, "start", [round(v, 2) for v in start[:2]], [s["item"] for s in stops])
@@ -241,35 +255,37 @@ def stop_group(process):
     process.wait(timeout=5)
 
 
-def trip_files(folder, guard):
+def trip_files(folder, guard, camera="on"):
     for route in sorted(folder.glob("drive_*_stops.json")):
         match = re.fullmatch(r"(drive_\d+)_\d+_stops\.json", route.name)
         if match:
-            result = route.with_name(route.name.replace("_stops.json", f"_{guard}_result.json"))
+            result = route.with_name(route.name.replace("_stops.json", f"_{guard}_camera_{camera}_result.json"))
             yield route, match[1], result
 
 
-def drive_room(stops_file, output, guard):
+def drive_room(stops_file, output, guard, camera):
     stem = stops_file.name.rsplit("_", 2)[0]
     folder = stops_file.parent
     start = (folder / f"{stem}_start.txt").read_text().split()
     env = dict(os.environ, SIM_WORLD=f"{folder.name}/{stem}.sdf")
     log = output.with_suffix(".log")
     setting = "guard:=true" if guard == "on" else "guard:=false"
+    camera_setting = "floor_camera:=true" if camera == "on" else "floor_camera:=false"
     with log.open("wb") as stream:
-        sim = subprocess.Popen(["bash", "run_sim.sh", *start, setting], cwd=SIM, env=env,
+        sim = subprocess.Popen(["bash", "run_sim.sh", *start, setting, camera_setting], cwd=SIM, env=env,
                                stdout=stream, stderr=subprocess.STDOUT, start_new_session=True)
         try:
-            for _ in range(60):
+            for _ in range(120):
                 if sim.poll() is not None:
                     raise RuntimeError("simulation exited during startup")
                 if log.read_bytes().count(b"Managed nodes are active") >= 3:
                     break
                 time.sleep(1)
             else:
-                raise RuntimeError("simulation did not become ready in 60 seconds")
+                raise RuntimeError("simulation did not become ready in 120 seconds")
             driver = subprocess.Popen(
                 [sys.executable, "recall_trip.py", "--route", stops_file,
+                 "--camera", camera,
                  "--obstacles", folder / f"{stem}_obstacles.json", "--timeout", str(TRIP_TIMEOUT_S),
                  "--json", output, "--started", output.with_suffix(".started")],
                 cwd=SIM, start_new_session=True)
@@ -285,7 +301,7 @@ def drive_room(stops_file, output, guard):
 def run(args):
     folder = SIM / "build" / args.scene
     failed = False
-    routes = list(trip_files(folder, args.guard))
+    routes = list(trip_files(folder, args.guard, args.camera))
     if not routes:
         print(f"No prepared trips in {folder}", file=sys.stderr)
         return 2
@@ -304,7 +320,7 @@ def run(args):
             try:
                 pending.unlink(missing_ok=True)
                 started.unlink(missing_ok=True)
-                code = drive_room(stops_file, pending, args.guard)
+                code = drive_room(stops_file, pending, args.guard, args.camera)
                 # Exit 1 means a completed route with at least one unsuccessful trip.
                 if code not in (0, 1):
                     raise RuntimeError(f"trip process exited {code}")
@@ -326,18 +342,15 @@ def run(args):
 
 
 def nearest_at_end(folder, stem, pose):
-    boxes = json.loads((folder / f"{stem}_contacts.json").read_text(encoding="utf-8"))
     obstacles = json.loads((folder / f"{stem}_obstacles.json").read_text(encoding="utf-8"))
-    # Furniture and walls use the existing centre clearance, with the same 1 cm contact allowance.
+
     def gap(obj):
-        if "box" in obj:
-            return max(0.0, box_distance(*pose[:2], obj["box"]) - (CONTACT_CENTRE_M - CONTACT_GAP_M))
         if not obj["points"]:
             return math.inf
         dx, dy = (np.asarray(obj["points"]) - pose[:2]).T
         return body_gap(dx, dy, pose[2])
 
-    return min(obstacles + boxes, key=gap)
+    return min(obstacles, key=gap)
 
 
 def score(args):
@@ -347,7 +360,7 @@ def score(args):
     plan = json.loads((folder / "plan.json").read_text(encoding="utf-8"))
     truth = {s["layout"]: s["true"] for s in plan["placements"] if s["room"] == "cluttered"}
     trips, low = [], []
-    for stops_file, stem, result in trip_files(folder, args.guard):
+    for stops_file, stem, result in trip_files(folder, args.guard, args.camera):
         layout = int(stem.removeprefix("drive_"))
         stops = json.loads(stops_file.read_text(encoding="utf-8"))
         stop, = stops
@@ -401,6 +414,7 @@ def main():
     parser.add_argument("--json", type=Path, help="prepare: the benchmark's answers")
     parser.add_argument("--first", type=int, default=0, help="prepare: skip this many cluttered rooms")
     parser.add_argument("--guard", choices=("on", "off"), default="on", help="run and score: proximity guard")
+    parser.add_argument("--camera", choices=("on", "off"), default="on", help="run and score: floor camera")
     parser.add_argument("--rooms", type=int, default=8)
     parser.add_argument("--out", type=Path, help="score: write the trips here")
     args = parser.parse_args()

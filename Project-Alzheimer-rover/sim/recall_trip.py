@@ -67,7 +67,7 @@ class Observer:
     subscribes to it.
     """
 
-    def __init__(self, obstacles=None):
+    def __init__(self, obstacles=None, floor_camera=True):
         self.node = Node("trip_observer", parameter_overrides=[
             Parameter("use_sim_time", Parameter.Type.BOOL, True)])
         self.stamp, self.truth, self.path_length = None, None, 0.0
@@ -81,6 +81,9 @@ class Observer:
         self._scans = deque(maxlen=20)
         self.scan_map = ScanMap.load(SCAN_MAP)
         self.node.create_subscription(LaserScan, "/scan", lambda m: self._scans.append(m), qos_profile_sensor_data)
+        self._floor = deque(maxlen=1) if floor_camera else None
+        if floor_camera:
+            self.node.create_subscription(LaserScan, "/floor_scan", lambda m: self._floor.append(m), qos_profile_sensor_data)
         self._initial = self.node.create_publisher(PoseWithCovarianceStamped, "/initialpose", 1)
         self._executor = SingleThreadedExecutor()
         self._executor.add_node(self.node)
@@ -120,7 +123,9 @@ class Observer:
                 self.gaps.reset(self.truth)
 
     def collided(self):
-        return self.clearance <= CONTACT_CENTRE_M or (self.gaps is not None and self.gaps.collided)
+        if self.gaps is not None:
+            return self.gaps.collided
+        return self.clearance <= CONTACT_CENTRE_M
 
     def gap_report(self):
         with self._gap_lock:
@@ -136,7 +141,14 @@ class Observer:
         except TransformException:
             transform_ns = None
         scan_ns = Time.from_msg(self._scans[-1].header.stamp).nanoseconds if self._scans else None
-        return check.sample(self.node.get_clock().now().nanoseconds, transform_ns, scan_ns)
+        now = self.node.get_clock().now().nanoseconds
+        if self._floor is not None:
+            floor_ns = Time.from_msg(self._floor[-1].header.stamp).nanoseconds if self._floor else None
+            if floor_ns is None or abs(now - floor_ns) > 200_000_000:
+                check.sample(now, transform_ns, None)
+                check.last_issue = "late or missing floor scan"
+                return False
+        return check.sample(now, transform_ns, scan_ns)
 
     def matched(self):
         """(stamp, truth, estimate) at the newest instant both are known, or None."""
@@ -210,13 +222,13 @@ def spin_until(node, predicate, deadline):
     return False
 
 
-def connect(obstacles=None):
+def connect(obstacles=None, floor_camera=True):
     """A navigator on simulated time, with ground truth and the robot's estimate flowing."""
     deadline = time.monotonic() + 60.0
     navigator = BasicNavigator()
     # This sets the local node parameter synchronously, without a service reply.
     navigator.set_parameters([Parameter("use_sim_time", Parameter.Type.BOOL, True)])
-    observer = Observer(obstacles)
+    observer = Observer(obstacles, floor_camera)
     try:
         # Discovery in a fresh process can take well over 15 s on a loaded laptop.
         if not spin_until(navigator, lambda: navigator.get_clock().now().nanoseconds > 0, deadline):
@@ -233,7 +245,7 @@ def connect(obstacles=None):
             raise RuntimeError(f"no pose: truth={observer.truth}, no map -> base_link estimate")
         check = SteadyStart()
         if not spin_until(navigator, lambda: observer.steady(check), time.monotonic() + 30.0):
-            raise RuntimeError(f"timed out waiting for steady odom and lidar: {check.last_issue}")
+            raise RuntimeError(f"timed out waiting for steady odom and scans: {check.last_issue}")
     except RuntimeError:
         observer.close()
         navigator.destroy_node()
@@ -369,7 +381,8 @@ def main():
                         help="fault test: shift the robot's belief by this much before every trip")
     parser.add_argument("--json", help="also write all reports to this file")
     parser.add_argument("--started", type=Path, help="mark the start of the first trip for the benchmark")
-    parser.add_argument("--obstacles", help="JSON list of named floor meshes with world XY samples, for scoring only")
+    parser.add_argument("--camera", choices=("on", "off"), default="on")
+    parser.add_argument("--obstacles", help="JSON list of floor meshes and room outlines with world XY samples, for scoring only")
     args = parser.parse_args()
     if args.route:
         with open(args.route) as stream:
@@ -385,7 +398,7 @@ def main():
         if args.obstacles:
             with open(args.obstacles) as stream:
                 obstacles = json.load(stream)
-        navigator, observer = connect(obstacles)
+        navigator, observer = connect(obstacles, args.camera == "on")
         for stop in stops:
             if args.started and not reports:
                 args.started.touch()

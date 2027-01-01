@@ -117,11 +117,12 @@ def test_watchdog_rechecks_held_command_without_resetting_silence():
     def twist():
         return SimpleNamespace(linear=SimpleNamespace(x=0, y=0), angular=SimpleNamespace(z=0))
 
-    space = dict(math=math, Node=object, Twist=twist, STOP=STOP)
+    space = dict(math=math, Node=object, Twist=twist, STOP=STOP, ProximityGuard=ProximityGuard)
     exec(source[source.index("class Watchdog"):source.index("def main")], space)
     node = space["CommandWatchdog"].__new__(space["CommandWatchdog"])
     node.watchdog = space["Watchdog"]()
     node.guard = ProximityGuard()
+    node.floor_guard = None
     node.blocked = node.moving = False
     node.pose = ZERO
     messages, warnings = [], []
@@ -147,3 +148,29 @@ def test_watchdog_rechecks_held_command_without_resetting_silence():
     node.on_scan(SimpleNamespace(header=header, ranges=[1], angle_min=0,
                                  angle_increment=0.01, range_min=0.1, range_max=8))
     assert len(messages) == 6
+
+    node.floor_guard = ProximityGuard()
+    node.floor_empty = False
+    node.watchdog.tick(0.501)
+    clock.nanoseconds = 501000000
+    node.on_command(command)
+    assert messages[-1].linear.x == 0
+    floor = SimpleNamespace(header=header, ranges=[math.inf] * 360, angle_min=0,
+                            angle_increment=math.tau / 360, range_min=0., range_max=4.)
+    node.on_floor_scan(floor)
+    assert messages[-1].linear.x == 0.2
+    floor.ranges[0] = 0.30  # the floor margin is 3 cm wider than the lidar's
+    node.on_floor_scan(floor)
+    assert messages[-1].linear.x == 0.1
+    node.on_scan(SimpleNamespace(header=header, ranges=[0.21], angle_min=0,
+                                 angle_increment=0.01, range_min=0.1, range_max=8))
+    assert messages[-1].linear.x == 0.05
+    header.stamp.nanosec = 900000000
+    node.on_scan(SimpleNamespace(header=header, ranges=[1], angle_min=0,
+                                 angle_increment=0.01, range_min=0.1, range_max=8))
+    node.on_odom(SimpleNamespace(header=header, pose=SimpleNamespace(pose=pose)))
+    node.on_command(command)
+    assert messages[-1].linear.x == 0.1
+    header.stamp.sec, header.stamp.nanosec = 1, 2000000
+    node.on_odom(SimpleNamespace(header=header, pose=SimpleNamespace(pose=pose)))
+    assert messages[-1].linear.x == 0

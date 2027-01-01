@@ -32,7 +32,7 @@ def node(params, name):
     return params.setdefault(name, {}).setdefault("ros__parameters", {})
 
 
-def configure(params, start):
+def configure(params, start, floor_camera=True):
     x, y, yaw = start
     for name, values in params.items():
         if isinstance(values, dict) and "ros__parameters" in values:
@@ -78,6 +78,17 @@ def configure(params, start):
         follow.update({"motion_model": "Omni", "vx_max": MAX_SPEED_MPS, "vx_min": -MAX_SPEED_MPS,
                        "vy_max": MAX_SPEED_MPS, "wz_max": MAX_YAW_RATE_RPS,
                        "model_dt": 1.0 / controller["controller_frequency"], "batch_size": 1000})
+        if floor_camera:
+            # The camera only sees ahead: face the way it drives, never sideways. Creeping
+            # back a little corrects an overshoot, over floor the robot has just left.
+            follow.update({"motion_model": "DiffDrive", "vx_min": -0.05, "vy_max": 0.0})
+            # Turn on the spot toward the path first, and to the goal heading at the end.
+            follow.update({"primary_controller": follow["plugin"],
+                           "plugin": "nav2_rotation_shim_controller::RotationShimController",
+                           "angular_dist_threshold": 0.6, "angular_disengage_threshold": 0.3,
+                           "forward_sampling_distance": 0.3, "rotate_to_heading_angular_vel": 0.8,
+                           "max_angular_accel": 3.0, "simulate_ahead_time": 1.0,
+                           "rotate_to_goal_heading": True})
     else:
         follow.update({
             "plugin": "dwb_core::DWBLocalPlanner",
@@ -90,7 +101,9 @@ def configure(params, start):
         })
     for checker in ("general_goal_checker", "goal_checker"):
         if checker in controller:
-            controller[checker].update({"xy_goal_tolerance": 0.05, "yaw_goal_tolerance": 0.1})
+            controller[checker].update({
+                # Without sideways motion the last few centimetres cannot be corrected.
+                "xy_goal_tolerance": 0.10 if floor_camera else 0.05, "yaw_goal_tolerance": 0.1})
 
     for costmap in ("local_costmap", "global_costmap"):
         section = params.setdefault(costmap, {}).setdefault(costmap, {}).setdefault("ros__parameters", {})
@@ -100,6 +113,21 @@ def configure(params, start):
         inflation = section.setdefault("inflation_layer", {})
         # Give the planner room for localization error before the lidar guard has to brake.
         inflation["inflation_radius"] = 0.35
+        if floor_camera:
+            # Keep the two sources independent and inflate their combined costs.
+            plugins = section.setdefault("plugins", ["static_layer", "obstacle_layer", "inflation_layer"])
+            plugins.insert(plugins.index("inflation_layer"), "floor_layer")
+            section["floor_layer"] = {
+                "plugin": "nav2_costmap_2d::ObstacleLayer",
+                "observation_sources": "floor",
+                "floor": {
+                    "topic": "/floor_scan", "data_type": "LaserScan",
+                    "marking": True, "clearing": True, "inf_is_valid": True,
+                    # The scan lies on the floor; the default height limit of 0 could drop it.
+                    "min_obstacle_height": -0.1, "max_obstacle_height": 2.0,
+                    "obstacle_max_range": 5.9, "raytrace_max_range": 6.0,
+                },
+            }
         # Furniture is no-go even where the lidar sees only legs (the rover
         # project's rule): a keepout mask, separate from the localization map.
         section["filters"] = ["keepout_filter"]
@@ -132,12 +160,13 @@ def configure(params, start):
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("out")
+    parser.add_argument("--floor-camera", choices=("true", "false"), default="true")
     parser.add_argument("--start", nargs=3, type=float, default=(3.2, 2.4, 0.0), metavar=("X", "Y", "YAW"))
     args = parser.parse_args()
     if not all(math.isfinite(v) for v in args.start):
         parser.error("start pose must be finite")
     with open(args.out, "w") as stream:
-        yaml.safe_dump(configure(default_params(), args.start), stream, sort_keys=False)
+        yaml.safe_dump(configure(default_params(), args.start, args.floor_camera == "true"), stream, sort_keys=False)
     print(args.out)
 
 

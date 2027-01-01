@@ -25,8 +25,9 @@
         </inertia>
       </inertial>
       <collision name="chassis_collision">
-        <pose>0 0 0.06 0 0 0</pose>
-        <geometry><box><size>0.21 0.17 0.10</size></box></geometry>
+        <!-- Down to the floor, so the robot does not drop and lower its sensors. -->
+        <pose>0 0 0.055 0 0 0</pose>
+        <geometry><box><size>0.21 0.17 0.11</size></box></geometry>
         <surface>
           <friction><ode><mu>0</mu><mu2>0</mu2></ode></friction>
         </surface>
@@ -83,6 +84,24 @@
             <stddev>0.01</stddev>
           </noise>
         </lidar>
+      </sensor>
+      <!-- Published figures, not checked for our kit: 73.8 degrees, 4:3, 0.2-4 m.
+           Assumed mount and pitch: just ahead of the bumper, 30 degrees down.
+           Even the top corners of the view point forward of the chassis. -->
+      <sensor name="floor_camera" type="depth_camera">
+        <pose>0.11 0 0.13 0 0.523598776 0</pose>
+        <topic>/floor_camera/depth</topic>
+        <gz_frame_id>floor_camera_optical</gz_frame_id>
+        <update_rate>5</update_rate>
+        <always_on>true</always_on>
+        <visualize>false</visualize>
+        <camera>
+          <camera_info_topic>/floor_camera/camera_info</camera_info_topic>
+          <horizontal_fov>1.288052988</horizontal_fov>
+          <image><width>160</width><height>120</height></image>
+          <clip><near>0.2</near><far>4</far></clip>
+          <noise><type>gaussian</type><mean>0</mean><stddev>0.01</stddev></noise>
+        </camera>
       </sensor>
     </link>
 

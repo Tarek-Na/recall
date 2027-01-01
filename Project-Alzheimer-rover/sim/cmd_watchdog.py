@@ -52,10 +52,17 @@ class Watchdog:
 
 
 class CommandWatchdog(Node):
+    # The floor camera misses the lowest 2.5 cm (toe tips) and rounds to 2 cm cells. In one
+    # trip that hid 4 cm of a person's foot, so low obstacles get more room than the lidar's 5 cm.
+    FLOOR_MARGIN_M = 0.08
+
     def __init__(self):
         super().__init__("cmd_watchdog")
         self.watchdog = Watchdog(self.declare_parameter("timeout_s", 0.5).value)
         self.guard = ProximityGuard() if self.declare_parameter("guard", True).value else None
+        camera = self.declare_parameter("floor_camera", True).value
+        self.floor_guard = ProximityGuard(self.FLOOR_MARGIN_M) if self.guard and camera else None
+        self.floor_empty = False
         self.pose = None
         self.command = STOP
         self.blocked = False
@@ -65,15 +72,26 @@ class CommandWatchdog(Node):
         self.create_subscription(Odometry, "/odom", self.on_odom, 1)
         if self.guard:
             self.create_subscription(LaserScan, "/scan", self.on_scan, qos_profile_sensor_data)
+        if self.floor_guard:
+            self.create_subscription(LaserScan, "/floor_scan", self.on_floor_scan, qos_profile_sensor_data)
 
     def publish_command(self):
         safe = self.command
         if self.guard:
             now = max(self.watchdog.now or 0, self.get_clock().now().nanoseconds * 1e-9)
             safe = self.guard.limit(self.command, now)
+            clearance = self.guard.clearance
+            if self.floor_guard:
+                floor = self.floor_guard
+                if self.floor_empty and floor.stamp is not None and 0 <= now - floor.stamp <= 0.5:
+                    # A fresh, complete virtual scan can legitimately be all clear.
+                    limited = self.command
+                else:
+                    limited = floor.limit(self.command, now)
+                if math.hypot(*limited) < math.hypot(*safe):
+                    safe, clearance = limited, floor.clearance
             blocked = safe != self.command
             if blocked and not self.blocked:
-                clearance = self.guard.clearance
                 detail = "unavailable" if clearance is None else f"{clearance:.3f} m"
                 self.get_logger().warning(f"proximity guard limited command, clearance {detail}")
             self.blocked = blocked
@@ -89,9 +107,18 @@ class CommandWatchdog(Node):
         self.publish_command()
 
     def on_scan(self, msg):
+        self.update_scan(self.guard, msg)
+
+    def on_floor_scan(self, msg):
+        # Each virtual scan already contains the full memory, including close returns.
+        self.floor_guard = ProximityGuard(self.FLOOR_MARGIN_M)
+        self.floor_empty = len(msg.ranges) == 360 and all(r == math.inf for r in msg.ranges)
+        self.update_scan(self.floor_guard, msg)
+
+    def update_scan(self, guard, msg):
         stamp = msg.header.stamp.sec + msg.header.stamp.nanosec * 1e-9
-        self.guard.scan(stamp, self.pose, msg.ranges, msg.angle_min, msg.angle_increment,
-                        msg.range_min, msg.range_max)
+        guard.scan(stamp, self.pose, msg.ranges, msg.angle_min, msg.angle_increment,
+                   msg.range_min, msg.range_max)
         if not self.watchdog.stopped:
             self.publish_command()
 
@@ -106,7 +133,7 @@ class CommandWatchdog(Node):
                 self.get_logger().warning("commands stopped while moving: robot halted")
             self.moving = False
             self.blocked = False
-        elif self.guard and self.moving and now - self.guard.stamp > 0.5:
+        elif self.moving and any(g and now - g.stamp > 0.5 for g in (self.guard, self.floor_guard)):
             self.publish_command()
 
 
