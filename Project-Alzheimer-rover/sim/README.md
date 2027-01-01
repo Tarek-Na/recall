@@ -175,18 +175,19 @@ change; rooms 8-15 were not.
 | Gave up, ran out of time or got lost | 3 | 2 | 1 | 2 | 4 | 4 |
 | Arrived in the wrong place | 0 | 0 | 0 | 0 | 0 | 0 |
 
-**Not safe around people or clutter, and the change did not fix it.** All 17
-contacts with the new settings were with things below the 12 cm lidar: a glove
-(8), a shoe (5) and the standing person's feet (4). The lidar sees the legs but
-not the feet, which reach about 15 cm further. The only contacts with something
-the lidar can see were three with one coffee table, under the old settings. The
-robot needs a sensor that sees the floor in front of it, such as a depth camera.
+**Not safe around people or clutter, and the change did not fix it.** Every
+contact, with either setting, was with something below the 12 cm lidar. With the
+new settings: a glove (8), a shoe (5) and the standing person's feet (4). The
+lidar sees the legs but not the feet, which reach about 15 cm further. The robot
+needs a sensor that sees the floor in front of it, such as a depth camera.
 
-One trip (room 8, backpack, new) was run again after a Nav2 reply was lost.
-Results are in `results/benchmark_drives.json`. The old settings are not a
-switch: set `inflation_radius` to 0.24 in `make_nav2_params.py`. An earlier
-version of this section had 15 of 31 arriving. It chained trips, so ten were
-never driven, and used oversized boxes as the objects' solid shapes.
+Four trips were run again after a fault in the test: room 8 backpack (new) after
+a lost Nav2 reply, and three in room 7 (old) that were first stopped by a rule
+that treated the edge of a tabletop as solid. Results are in
+`results/benchmark_drives.json`. The old settings are not a switch: set
+`inflation_radius` to 0.24 in `make_nav2_params.py`. An earlier version of this
+section had 15 of 31 arriving. It chained trips, so ten were never driven, and
+used oversized boxes as the objects' solid shapes.
 
 ## Results so far (simulation only)
 
