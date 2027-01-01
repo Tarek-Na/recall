@@ -49,7 +49,7 @@ class Studio(Node):
         if not future.done() or not future.result().success:
             raise RuntimeError(f"could not move {name}")
 
-    def shoot(self, timeout_s=30.0):
+    def shoot(self, timeout_s=120.0):
         """One image per camera, rendered after this call.
 
         Images are matched by their simulated time stamp. Taking whatever

@@ -1,0 +1,1137 @@
+[
+ {
+  "item": "suitcase",
+  "surface": "floor",
+  "centre": [
+   2.84,
+   2.2
+  ],
+  "status": "arrived",
+  "nav2_status": "arrived",
+  "closest_approach_m": 0.256,
+  "scan_agreement": 0.8,
+  "best_elsewhere": 0.714,
+  "near_item": true,
+  "correct": true,
+  "sim_duration_s": 10.12,
+  "path_length_m": 1.747,
+  "start_truth": [
+   0.886,
+   1.814,
+   0.009
+  ],
+  "goal": [
+   2.413,
+   2.562,
+   -0.703
+  ],
+  "end_truth": [
+   2.4067615759310637,
+   2.5789258856605906,
+   -0.7081581493672922
+  ],
+  "end_estimate": [
+   2.37,
+   2.576,
+   -0.711
+  ],
+  "arrival_localization_error_m": 0.037,
+  "rolled_after_arrival_m": 0.001,
+  "goal_position_error_m": 0.017,
+  "goal_heading_error_deg": 0.28,
+  "localization_error_m": 0.037,
+  "localization_heading_error_deg": 0.16,
+  "distance_to_item_m": 0.576,
+  "bearing_to_item_error_deg": 0.6,
+  "true_distance_m": 0.59,
+  "true_bearing_deg": 4.0,
+  "layout": 0
+ },
+ {
+  "item": "chair",
+  "surface": "floor",
+  "centre": [
+   4.38,
+   1.94
+  ],
+  "status": "arrived",
+  "nav2_status": "arrived",
+  "closest_approach_m": 0.108,
+  "scan_agreement": 0.739,
+  "best_elsewhere": 0.658,
+  "near_item": true,
+  "correct": true,
+  "sim_duration_s": 16.96,
+  "path_length_m": 2.551,
+  "start_truth": [
+   2.407,
+   2.579,
+   -0.708
+  ],
+  "goal": [
+   4.288,
+   1.388,
+   1.405
+  ],
+  "end_truth": [
+   4.291482228779727,
+   1.403290072802693,
+   1.5430390134158223
+  ],
+  "end_estimate": [
+   4.281,
+   1.26,
+   1.497
+  ],
+  "arrival_localization_error_m": 0.143,
+  "rolled_after_arrival_m": 0.0,
+  "goal_position_error_m": 0.016,
+  "goal_heading_error_deg": 7.91,
+  "localization_error_m": 0.143,
+  "localization_heading_error_deg": 2.64,
+  "distance_to_item_m": 0.544,
+  "bearing_to_item_error_deg": 7.77,
+  "true_distance_m": 0.6,
+  "true_bearing_deg": 4.0,
+  "layout": 0
+ },
+ {
+  "item": "hat",
+  "surface": "sideboard",
+  "centre": [
+   0.22,
+   2.19
+  ],
+  "status": "arrived",
+  "nav2_status": "arrived",
+  "closest_approach_m": 0.114,
+  "scan_agreement": 0.894,
+  "best_elsewhere": 0.733,
+  "near_item": true,
+  "correct": true,
+  "sim_duration_s": 21.71,
+  "path_length_m": 4.24,
+  "start_truth": [
+   4.291,
+   1.403,
+   1.543
+  ],
+  "goal": [
+   0.713,
+   2.188,
+   3.137
+  ],
+  "end_truth": [
+   0.8370103593022095,
+   2.219627576257297,
+   3.134782525035159
+  ],
+  "end_estimate": [
+   0.756,
+   2.197,
+   3.13
+  ],
+  "arrival_localization_error_m": 0.088,
+  "rolled_after_arrival_m": 0.001,
+  "goal_position_error_m": 0.129,
+  "goal_heading_error_deg": 0.1,
+  "localization_error_m": 0.085,
+  "localization_heading_error_deg": 0.27,
+  "distance_to_item_m": 0.618,
+  "bearing_to_item_error_deg": 3.14,
+  "true_distance_m": 0.61,
+  "true_bearing_deg": 2.9,
+  "layout": 0
+ },
+ {
+  "item": "laptop",
+  "surface": "kitchen_counter",
+  "centre": [
+   3.85,
+   0.29
+  ],
+  "status": "arrived",
+  "nav2_status": "arrived",
+  "closest_approach_m": 0.107,
+  "scan_agreement": 0.883,
+  "best_elsewhere": 0.75,
+  "near_item": true,
+  "correct": true,
+  "sim_duration_s": 36.36,
+  "path_length_m": 4.92,
+  "start_truth": [
+   0.837,
+   2.22,
+   3.135
+  ],
+  "goal": [
+   3.388,
+   0.288,
+   0.005
+  ],
+  "end_truth": [
+   3.3096575038257536,
+   0.3413348013177491,
+   0.06133688778682366
+  ],
+  "end_estimate": [
+   3.342,
+   0.299,
+   0.088
+  ],
+  "arrival_localization_error_m": 0.055,
+  "rolled_after_arrival_m": 0.0,
+  "goal_position_error_m": 0.095,
+  "goal_heading_error_deg": 3.2,
+  "localization_error_m": 0.054,
+  "localization_heading_error_deg": 1.51,
+  "distance_to_item_m": 0.543,
+  "bearing_to_item_error_deg": 8.94,
+  "true_distance_m": 0.55,
+  "true_bearing_deg": 6.0,
+  "layout": 0
+ },
+ {
+  "item": "backpack",
+  "surface": "floor",
+  "centre": [
+   4.59,
+   3.66
+  ],
+  "status": "arrived",
+  "nav2_status": "arrived",
+  "closest_approach_m": 0.322,
+  "scan_agreement": 0.806,
+  "best_elsewhere": 0.733,
+  "near_item": true,
+  "correct": true,
+  "sim_duration_s": 5.47,
+  "path_length_m": 0.776,
+  "start_truth": [
+   3.292,
+   3.298,
+   1.659
+  ],
+  "goal": [
+   4.088,
+   3.413,
+   0.458
+  ],
+  "end_truth": [
+   4.053675243857269,
+   3.418796818611834,
+   0.44021314380745596
+  ],
+  "end_estimate": [
+   4.045,
+   3.411,
+   0.445
+  ],
+  "arrival_localization_error_m": 0.013,
+  "rolled_after_arrival_m": 0.0,
+  "goal_position_error_m": 0.034,
+  "goal_heading_error_deg": 1.0,
+  "localization_error_m": 0.012,
+  "localization_heading_error_deg": 0.3,
+  "distance_to_item_m": 0.588,
+  "bearing_to_item_error_deg": 1.01,
+  "true_distance_m": 0.57,
+  "true_bearing_deg": 2.6,
+  "layout": 1
+ },
+ {
+  "item": "chair",
+  "surface": "floor",
+  "centre": [
+   4.47,
+   2.18
+  ],
+  "status": "arrived",
+  "nav2_status": "arrived",
+  "closest_approach_m": 0.165,
+  "scan_agreement": 0.758,
+  "best_elsewhere": 0.689,
+  "near_item": true,
+  "correct": true,
+  "sim_duration_s": 7.34,
+  "path_length_m": 1.132,
+  "start_truth": [
+   4.054,
+   3.419,
+   0.44
+  ],
+  "goal": [
+   3.913,
+   2.238,
+   -0.103
+  ],
+  "end_truth": [
+   3.9204344758899903,
+   2.315184813850164,
+   -0.11561047239189343
+  ],
+  "end_estimate": [
+   3.883,
+   2.279,
+   -0.115
+  ],
+  "arrival_localization_error_m": 0.054,
+  "rolled_after_arrival_m": 0.002,
+  "goal_position_error_m": 0.078,
+  "goal_heading_error_deg": 0.74,
+  "localization_error_m": 0.052,
+  "localization_heading_error_deg": 0.05,
+  "distance_to_item_m": 0.566,
+  "bearing_to_item_error_deg": 7.2,
+  "true_distance_m": 0.65,
+  "true_bearing_deg": 14.4,
+  "layout": 1
+ },
+ {
+  "item": "hat",
+  "surface": "dining_table",
+  "centre": [
+   2.45,
+   1.5
+  ],
+  "status": "arrived",
+  "nav2_status": "arrived",
+  "closest_approach_m": 0.165,
+  "scan_agreement": 0.897,
+  "best_elsewhere": 0.697,
+  "near_item": true,
+  "correct": true,
+  "sim_duration_s": 8.42,
+  "path_length_m": 1.43,
+  "start_truth": [
+   3.92,
+   2.315,
+   -0.116
+  ],
+  "goal": [
+   2.438,
+   2.013,
+   -1.546
+  ],
+  "end_truth": [
+   2.526089884214019,
+   2.0600675532430905,
+   -1.5588201985386
+  ],
+  "end_estimate": [
+   2.484,
+   2.033,
+   -1.57
+  ],
+  "arrival_localization_error_m": 0.06,
+  "rolled_after_arrival_m": 0.001,
+  "goal_position_error_m": 0.101,
+  "goal_heading_error_deg": 0.71,
+  "localization_error_m": 0.05,
+  "localization_heading_error_deg": 0.67,
+  "distance_to_item_m": 0.565,
+  "bearing_to_item_error_deg": 8.42,
+  "true_distance_m": 0.55,
+  "true_bearing_deg": 7.3,
+  "layout": 1
+ },
+ {
+  "item": "laptop",
+  "surface": "kitchen_counter",
+  "centre": [
+   4.64,
+   0.47
+  ],
+  "status": "collided",
+  "nav2_status": "cancelled",
+  "closest_approach_m": 0.085,
+  "scan_agreement": 0.794,
+  "best_elsewhere": 0.622,
+  "near_item": false,
+  "correct": false,
+  "sim_duration_s": 17.24,
+  "path_length_m": 1.585,
+  "start_truth": [
+   2.526,
+   2.06,
+   -1.559
+  ],
+  "goal": [
+   4.638,
+   1.012,
+   -1.566
+  ],
+  "end_truth": [
+   3.891562882417954,
+   1.7524679021124967,
+   0.6885768043745231
+  ],
+  "end_estimate": [
+   3.868,
+   1.68,
+   0.669
+  ],
+  "arrival_localization_error_m": 0.068,
+  "rolled_after_arrival_m": 0.005,
+  "goal_position_error_m": 1.051,
+  "goal_heading_error_deg": 129.19,
+  "localization_error_m": 0.076,
+  "localization_heading_error_deg": 1.12,
+  "distance_to_item_m": 1.485,
+  "bearing_to_item_error_deg": 99.19,
+  "true_distance_m": 1.47,
+  "true_bearing_deg": 99.6,
+  "layout": 1
+ },
+ {
+  "item": "backpack",
+  "surface": "kitchen_counter",
+  "centre": [
+   3.84,
+   0.55
+  ],
+  "status": "arrived",
+  "nav2_status": "arrived",
+  "closest_approach_m": 0.264,
+  "scan_agreement": 0.928,
+  "best_elsewhere": 0.728,
+  "near_item": true,
+  "correct": true,
+  "sim_duration_s": 5.36,
+  "path_length_m": 0.558,
+  "start_truth": [
+   3.132,
+   1.092,
+   3.004
+  ],
+  "goal": [
+   3.388,
+   0.537,
+   0.028
+  ],
+  "end_truth": [
+   3.3364082629575913,
+   0.5887980208520164,
+   -0.05979631092818722
+  ],
+  "end_estimate": [
+   3.345,
+   0.547,
+   -0.042
+  ],
+  "arrival_localization_error_m": 0.039,
+  "rolled_after_arrival_m": 0.0,
+  "goal_position_error_m": 0.072,
+  "goal_heading_error_deg": 5.01,
+  "localization_error_m": 0.043,
+  "localization_heading_error_deg": 1.03,
+  "distance_to_item_m": 0.505,
+  "bearing_to_item_error_deg": 0.98,
+  "true_distance_m": 0.53,
+  "true_bearing_deg": 1.3,
+  "layout": 2
+ },
+ {
+  "item": "suitcase",
+  "surface": "floor",
+  "centre": [
+   2.68,
+   2.45
+  ],
+  "status": "arrived",
+  "nav2_status": "arrived",
+  "closest_approach_m": 0.233,
+  "scan_agreement": 0.853,
+  "best_elsewhere": 0.672,
+  "near_item": true,
+  "correct": true,
+  "sim_duration_s": 13.21,
+  "path_length_m": 2.522,
+  "start_truth": [
+   3.336,
+   0.589,
+   -0.06
+  ],
+  "goal": [
+   2.838,
+   2.988,
+   -1.856
+  ],
+  "end_truth": [
+   2.8758947019194667,
+   2.9923808937738903,
+   -1.908861327044646
+  ],
+  "end_estimate": [
+   2.86,
+   2.98,
+   -1.908
+  ],
+  "arrival_localization_error_m": 0.022,
+  "rolled_after_arrival_m": 0.001,
+  "goal_position_error_m": 0.039,
+  "goal_heading_error_deg": 3.04,
+  "localization_error_m": 0.02,
+  "localization_heading_error_deg": 0.07,
+  "distance_to_item_m": 0.577,
+  "bearing_to_item_error_deg": 0.49,
+  "true_distance_m": 0.59,
+  "true_bearing_deg": 1.9,
+  "layout": 2
+ },
+ {
+  "item": "hat",
+  "surface": "sideboard",
+  "centre": [
+   0.23,
+   2.52
+  ],
+  "status": "arrived",
+  "nav2_status": "arrived",
+  "closest_approach_m": 0.214,
+  "scan_agreement": 0.892,
+  "best_elsewhere": 0.764,
+  "near_item": true,
+  "correct": true,
+  "sim_duration_s": 12.53,
+  "path_length_m": 2.329,
+  "start_truth": [
+   2.876,
+   2.992,
+   -1.909
+  ],
+  "goal": [
+   0.713,
+   2.388,
+   2.874
+  ],
+  "end_truth": [
+   0.8626687605362937,
+   2.3815778325018715,
+   2.85934628967923
+  ],
+  "end_estimate": [
+   0.749,
+   2.374,
+   2.858
+  ],
+  "arrival_localization_error_m": 0.107,
+  "rolled_after_arrival_m": 0.001,
+  "goal_position_error_m": 0.15,
+  "goal_heading_error_deg": 0.82,
+  "localization_error_m": 0.114,
+  "localization_heading_error_deg": 0.08,
+  "distance_to_item_m": 0.648,
+  "bearing_to_item_error_deg": 3.83,
+  "true_distance_m": 0.64,
+  "true_bearing_deg": 4.1,
+  "layout": 2
+ },
+ {
+  "item": "laptop",
+  "surface": "coffee_table",
+  "centre": [
+   0.83,
+   3.19
+  ],
+  "status": "arrived",
+  "nav2_status": "arrived",
+  "closest_approach_m": 0.195,
+  "scan_agreement": 0.944,
+  "best_elsewhere": 0.753,
+  "near_item": true,
+  "correct": true,
+  "sim_duration_s": 2.92,
+  "path_length_m": 0.089,
+  "start_truth": [
+   0.863,
+   2.382,
+   2.859
+  ],
+  "goal": [
+   0.838,
+   2.388,
+   1.58
+  ],
+  "end_truth": [
+   0.9403545835255388,
+   2.4049424003203836,
+   1.6594075214556776
+  ],
+  "end_estimate": [
+   0.859,
+   2.383,
+   1.656
+  ],
+  "arrival_localization_error_m": 0.088,
+  "rolled_after_arrival_m": 0.0,
+  "goal_position_error_m": 0.104,
+  "goal_heading_error_deg": 4.54,
+  "localization_error_m": 0.084,
+  "localization_heading_error_deg": 0.17,
+  "distance_to_item_m": 0.793,
+  "bearing_to_item_error_deg": 2.92,
+  "true_distance_m": 0.77,
+  "true_bearing_deg": 3.1,
+  "layout": 2
+ },
+ {
+  "item": "backpack",
+  "surface": "floor",
+  "centre": [
+   3.16,
+   2.55
+  ],
+  "status": "arrived",
+  "nav2_status": "arrived",
+  "closest_approach_m": 0.105,
+  "scan_agreement": 0.794,
+  "best_elsewhere": 0.594,
+  "near_item": true,
+  "correct": true,
+  "sim_duration_s": 12.53,
+  "path_length_m": 1.623,
+  "start_truth": [
+   1.236,
+   2.061,
+   1.768
+  ],
+  "goal": [
+   2.713,
+   2.212,
+   0.646
+  ],
+  "end_truth": [
+   2.734529391911445,
+   2.216269910939805,
+   0.7203167518275667
+  ],
+  "end_estimate": [
+   2.685,
+   2.184,
+   0.725
+  ],
+  "arrival_localization_error_m": 0.055,
+  "rolled_after_arrival_m": 0.0,
+  "goal_position_error_m": 0.022,
+  "goal_heading_error_deg": 4.25,
+  "localization_error_m": 0.059,
+  "localization_heading_error_deg": 0.24,
+  "distance_to_item_m": 0.541,
+  "bearing_to_item_error_deg": 3.16,
+  "true_distance_m": 0.5,
+  "true_bearing_deg": 2.0,
+  "layout": 3
+ },
+ {
+  "item": "suitcase",
+  "surface": "floor",
+  "centre": [
+   4.12,
+   3.35
+  ],
+  "status": "collided",
+  "nav2_status": "cancelled",
+  "closest_approach_m": 0.085,
+  "scan_agreement": 0.803,
+  "best_elsewhere": 0.603,
+  "near_item": false,
+  "correct": false,
+  "sim_duration_s": 0.61,
+  "path_length_m": 0.039,
+  "start_truth": [
+   2.735,
+   2.216,
+   0.72
+  ],
+  "goal": [
+   3.963,
+   2.812,
+   1.286
+  ],
+  "end_truth": [
+   2.7017623450889463,
+   2.218076567016234,
+   0.7070561299487772
+  ],
+  "end_estimate": [
+   2.651,
+   2.186,
+   0.712
+  ],
+  "arrival_localization_error_m": 0.06,
+  "rolled_after_arrival_m": 0.002,
+  "goal_position_error_m": 1.394,
+  "goal_heading_error_deg": 33.16,
+  "localization_error_m": 0.06,
+  "localization_heading_error_deg": 0.29,
+  "distance_to_item_m": 1.815,
+  "bearing_to_item_error_deg": 1.92,
+  "true_distance_m": 1.84,
+  "true_bearing_deg": 2.1,
+  "layout": 3
+ },
+ {
+  "item": "chair",
+  "surface": "floor",
+  "centre": [
+   3.9,
+   2.4
+  ],
+  "status": "collided",
+  "correct": false,
+  "moved": false,
+  "closest_approach_m": 0.085,
+  "layout": 3
+ },
+ {
+  "item": "laptop",
+  "surface": "dining_table",
+  "centre": [
+   1.8,
+   1.39
+  ],
+  "status": "collided",
+  "correct": false,
+  "moved": false,
+  "closest_approach_m": 0.085,
+  "layout": 3
+ },
+ {
+  "item": "backpack",
+  "surface": "coffee_table",
+  "centre": [
+   1.03,
+   3.22
+  ],
+  "status": "arrived",
+  "nav2_status": "arrived",
+  "closest_approach_m": 0.179,
+  "scan_agreement": 0.892,
+  "best_elsewhere": 0.719,
+  "near_item": true,
+  "correct": true,
+  "sim_duration_s": 16.06,
+  "path_length_m": 3.443,
+  "start_truth": [
+   4.265,
+   3.539,
+   1.109
+  ],
+  "goal": [
+   1.038,
+   2.388,
+   1.58
+  ],
+  "end_truth": [
+   1.149056688733594,
+   2.396925314969234,
+   1.6090416431189265
+  ],
+  "end_estimate": [
+   1.085,
+   2.387,
+   1.605
+  ],
+  "arrival_localization_error_m": 0.073,
+  "rolled_after_arrival_m": 0.002,
+  "goal_position_error_m": 0.112,
+  "goal_heading_error_deg": 1.68,
+  "localization_error_m": 0.064,
+  "localization_heading_error_deg": 0.24,
+  "distance_to_item_m": 0.832,
+  "bearing_to_item_error_deg": 6.04,
+  "true_distance_m": 0.85,
+  "true_bearing_deg": 6.8,
+  "layout": 4
+ },
+ {
+  "item": "suitcase",
+  "surface": "floor",
+  "centre": [
+   4.45,
+   1.46
+  ],
+  "status": "failed",
+  "nav2_status": "failed",
+  "closest_approach_m": 0.203,
+  "scan_agreement": 0.706,
+  "best_elsewhere": 0.633,
+  "near_item": true,
+  "correct": false,
+  "sim_duration_s": 110.66,
+  "path_length_m": 6.07,
+  "start_truth": [
+   1.149,
+   2.397,
+   1.609
+  ],
+  "goal": [
+   4.088,
+   1.888,
+   -0.867
+  ],
+  "end_truth": [
+   3.9414697149061757,
+   1.756312971229797,
+   -0.19344700637000312
+  ],
+  "end_estimate": [
+   3.915,
+   1.717,
+   -0.196
+  ],
+  "arrival_localization_error_m": 0.047,
+  "rolled_after_arrival_m": 0.0,
+  "goal_position_error_m": 0.196,
+  "goal_heading_error_deg": 38.62,
+  "localization_error_m": 0.047,
+  "localization_heading_error_deg": 0.17,
+  "distance_to_item_m": 0.589,
+  "bearing_to_item_error_deg": 19.15,
+  "true_distance_m": 0.57,
+  "true_bearing_deg": 20.5,
+  "layout": 4
+ },
+ {
+  "item": "hat",
+  "surface": "kitchen_counter",
+  "centre": [
+   4.06,
+   0.51
+  ],
+  "status": "arrived",
+  "nav2_status": "arrived",
+  "closest_approach_m": 0.233,
+  "scan_agreement": 0.764,
+  "best_elsewhere": 0.694,
+  "near_item": true,
+  "correct": true,
+  "sim_duration_s": 7.27,
+  "path_length_m": 0.736,
+  "start_truth": [
+   3.941,
+   1.756,
+   -0.193
+  ],
+  "goal": [
+   4.062,
+   1.012,
+   -1.576
+  ],
+  "end_truth": [
+   4.072560018598886,
+   1.1111687449866134,
+   -1.5528388815784784
+  ],
+  "end_estimate": [
+   4.014,
+   1.005,
+   -1.575
+  ],
+  "arrival_localization_error_m": 0.121,
+  "rolled_after_arrival_m": 0.0,
+  "goal_position_error_m": 0.099,
+  "goal_heading_error_deg": 1.31,
+  "localization_error_m": 0.121,
+  "localization_heading_error_deg": 1.26,
+  "distance_to_item_m": 0.601,
+  "bearing_to_item_error_deg": 2.23,
+  "true_distance_m": 0.6,
+  "true_bearing_deg": 3.2,
+  "layout": 4
+ },
+ {
+  "item": "suitcase",
+  "surface": "floor",
+  "centre": [
+   3.17,
+   1.3
+  ],
+  "status": "collided",
+  "nav2_status": "cancelled",
+  "closest_approach_m": 0.085,
+  "scan_agreement": 0.769,
+  "best_elsewhere": 0.622,
+  "near_item": true,
+  "correct": false,
+  "sim_duration_s": 34.85,
+  "path_length_m": 1.635,
+  "start_truth": [
+   3.881,
+   1.647,
+   -0.489
+  ],
+  "goal": [
+   3.013,
+   0.763,
+   1.286
+  ],
+  "end_truth": [
+   3.4514407200155834,
+   0.9703533140306141,
+   2.22960597950987
+  ],
+  "end_estimate": [
+   3.447,
+   0.925,
+   2.214
+  ],
+  "arrival_localization_error_m": 0.049,
+  "rolled_after_arrival_m": 0.003,
+  "goal_position_error_m": 0.486,
+  "goal_heading_error_deg": 54.08,
+  "localization_error_m": 0.045,
+  "localization_heading_error_deg": 0.87,
+  "distance_to_item_m": 0.433,
+  "bearing_to_item_error_deg": 2.74,
+  "true_distance_m": 0.44,
+  "true_bearing_deg": 2.9,
+  "layout": 5
+ },
+ {
+  "item": "chair",
+  "surface": "floor",
+  "centre": [
+   2.34,
+   3.37
+  ],
+  "status": "collided",
+  "correct": false,
+  "moved": false,
+  "closest_approach_m": 0.085,
+  "layout": 5
+ },
+ {
+  "item": "hat",
+  "surface": "dining_table",
+  "centre": [
+   2.0,
+   1.18
+  ],
+  "status": "collided",
+  "correct": false,
+  "moved": false,
+  "closest_approach_m": 0.085,
+  "layout": 5
+ },
+ {
+  "item": "laptop",
+  "surface": "coffee_table",
+  "centre": [
+   1.05,
+   3.08
+  ],
+  "status": "collided",
+  "correct": false,
+  "moved": false,
+  "closest_approach_m": 0.085,
+  "layout": 5
+ },
+ {
+  "item": "backpack",
+  "surface": "coffee_table",
+  "centre": [
+   0.94,
+   3.18
+  ],
+  "status": "arrived",
+  "nav2_status": "arrived",
+  "closest_approach_m": 0.105,
+  "scan_agreement": 0.931,
+  "best_elsewhere": 0.742,
+  "near_item": true,
+  "correct": true,
+  "sim_duration_s": 19.19,
+  "path_length_m": 3.863,
+  "start_truth": [
+   4.68,
+   1.799,
+   -1.244
+  ],
+  "goal": [
+   0.938,
+   2.388,
+   1.568
+  ],
+  "end_truth": [
+   1.048841376343993,
+   2.395187174167352,
+   1.630668240996278
+  ],
+  "end_estimate": [
+   0.979,
+   2.367,
+   1.641
+  ],
+  "arrival_localization_error_m": 0.079,
+  "rolled_after_arrival_m": 0.003,
+  "goal_position_error_m": 0.112,
+  "goal_heading_error_deg": 3.61,
+  "localization_error_m": 0.075,
+  "localization_heading_error_deg": 0.57,
+  "distance_to_item_m": 0.792,
+  "bearing_to_item_error_deg": 4.47,
+  "true_distance_m": 0.81,
+  "true_bearing_deg": 5.8,
+  "layout": 6
+ },
+ {
+  "item": "chair",
+  "surface": "floor",
+  "centre": [
+   4.04,
+   2.98
+  ],
+  "status": "collided",
+  "nav2_status": "cancelled",
+  "closest_approach_m": 0.085,
+  "scan_agreement": 0.781,
+  "best_elsewhere": 0.667,
+  "near_item": false,
+  "correct": false,
+  "sim_duration_s": 22.28,
+  "path_length_m": 2.704,
+  "start_truth": [
+   1.049,
+   2.395,
+   1.631
+  ],
+  "goal": [
+   3.488,
+   2.888,
+   0.166
+  ],
+  "end_truth": [
+   3.3598977638908716,
+   2.797686853439864,
+   1.6934980705289973
+  ],
+  "end_estimate": [
+   3.323,
+   2.777,
+   1.69
+  ],
+  "arrival_localization_error_m": 0.036,
+  "rolled_after_arrival_m": 0.006,
+  "goal_position_error_m": 0.156,
+  "goal_heading_error_deg": 87.53,
+  "localization_error_m": 0.042,
+  "localization_heading_error_deg": 0.17,
+  "distance_to_item_m": 0.704,
+  "bearing_to_item_error_deg": 82.02,
+  "true_distance_m": 0.58,
+  "true_bearing_deg": 88.8,
+  "layout": 6
+ },
+ {
+  "item": "hat",
+  "surface": "kitchen_counter",
+  "centre": [
+   4.6,
+   0.38
+  ],
+  "status": "collided",
+  "correct": false,
+  "moved": false,
+  "closest_approach_m": 0.088,
+  "layout": 6
+ },
+ {
+  "item": "laptop",
+  "surface": "dining_table",
+  "centre": [
+   1.97,
+   1.51
+  ],
+  "status": "collided",
+  "correct": false,
+  "moved": false,
+  "closest_approach_m": 0.088,
+  "layout": 6
+ },
+ {
+  "item": "backpack",
+  "surface": "floor",
+  "centre": [
+   4.07,
+   3.21
+  ],
+  "status": "collided",
+  "nav2_status": "cancelled",
+  "closest_approach_m": 0.075,
+  "scan_agreement": 0.928,
+  "best_elsewhere": 0.753,
+  "near_item": false,
+  "correct": false,
+  "sim_duration_s": 6.3,
+  "path_length_m": 1.379,
+  "start_truth": [
+   0.808,
+   1.268,
+   0.814
+  ],
+  "goal": [
+   3.812,
+   2.713,
+   1.093
+  ],
+  "end_truth": [
+   1.143783188795138,
+   2.5244751766540388,
+   -0.27866738392825124
+  ],
+  "end_estimate": [
+   1.076,
+   2.513,
+   -0.266
+  ],
+  "arrival_localization_error_m": 0.075,
+  "rolled_after_arrival_m": 0.05,
+  "goal_position_error_m": 2.675,
+  "goal_heading_error_deg": 78.6,
+  "localization_error_m": 0.069,
+  "localization_heading_error_deg": 0.71,
+  "distance_to_item_m": 3.005,
+  "bearing_to_item_error_deg": 29.15,
+  "true_distance_m": 3.0,
+  "true_bearing_deg": 29.2,
+  "layout": 7
+ },
+ {
+  "item": "suitcase",
+  "surface": "floor",
+  "centre": [
+   3.08,
+   2.92
+  ],
+  "status": "refused",
+  "correct": false,
+  "reason": "the robot's start position is not free floor",
+  "layout": 7
+ },
+ {
+  "item": "hat",
+  "surface": "kitchen_counter",
+  "centre": [
+   3.99,
+   0.58
+  ],
+  "status": "refused",
+  "correct": false,
+  "reason": "the robot's start position is not free floor",
+  "layout": 7
+ },
+ {
+  "item": "laptop",
+  "surface": "coffee_table",
+  "centre": [
+   1.21,
+   3.34
+  ],
+  "status": "refused",
+  "correct": false,
+  "reason": "the robot's start position is not free floor",
+  "layout": 7
+ }
+]
