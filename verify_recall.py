@@ -16,7 +16,7 @@ def main():
     env = dict(os.environ, HF_HUB_OFFLINE="1", OMP_NUM_THREADS="2")
     env.pop("PYTHONPATH", None)
     batches = {
-        ".": ["test_recall_demo.py"],
+        ".": ["test_recall_demo.py", "test_evaluate_guidance.py"],
         "Project-Alzheimer-assistant": ["tests/test_assistant.py", "tests/test_dialogue.py", "tests/test_intent.py"],
         "Project-Alzheimer-rover": ["tests"],
         "Project-Alzheimer": ["tests/test_acceptance_geometry.py", "tests/test_visual_evidence.py",

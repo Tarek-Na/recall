@@ -1,0 +1,530 @@
+[
+  {
+    "item": "remote_tv",
+    "surface": "coffee_table",
+    "centre": [
+      1.2,
+      3.1
+    ],
+    "status": "arrived",
+    "nav2_status": "arrived",
+    "closest_approach_m": 0.208,
+    "scan_agreement": 1.0,
+    "near_item": true,
+    "correct": true,
+    "sim_duration_s": 10.76,
+    "path_length_m": 1.956,
+    "start_truth": [
+      3.2,
+      2.4,
+      0.0
+    ],
+    "goal": [
+      1.188,
+      2.388,
+      1.553
+    ],
+    "end_truth": [
+      1.276,
+      2.392,
+      1.605
+    ],
+    "end_estimate": [
+      1.228,
+      2.37,
+      1.6
+    ],
+    "arrival_localization_error_m": 0.051,
+    "rolled_after_arrival_m": 0.004,
+    "goal_position_error_m": 0.088,
+    "goal_heading_error_deg": 2.97,
+    "localization_error_m": 0.053,
+    "localization_heading_error_deg": 0.27,
+    "distance_to_item_m": 0.712,
+    "bearing_to_item_error_deg": 4.14
+  },
+  {
+    "item": "glasses_reading",
+    "surface": "dining_table",
+    "centre": [
+      1.84,
+      1.3
+    ],
+    "status": "arrived",
+    "nav2_status": "arrived",
+    "closest_approach_m": 0.197,
+    "scan_agreement": 1.0,
+    "near_item": true,
+    "correct": true,
+    "sim_duration_s": 15.59,
+    "path_length_m": 2.887,
+    "start_truth": [
+      1.276,
+      2.392,
+      1.605
+    ],
+    "goal": [
+      1.838,
+      0.588,
+      1.567
+    ],
+    "end_truth": [
+      1.836,
+      0.603,
+      1.52
+    ],
+    "end_estimate": [
+      1.795,
+      0.565,
+      1.523
+    ],
+    "arrival_localization_error_m": 0.057,
+    "rolled_after_arrival_m": 0.002,
+    "goal_position_error_m": 0.016,
+    "goal_heading_error_deg": 2.72,
+    "localization_error_m": 0.056,
+    "localization_heading_error_deg": 0.17,
+    "distance_to_item_m": 0.697,
+    "bearing_to_item_error_deg": 2.56
+  },
+  {
+    "item": "phone_mobile",
+    "surface": "kitchen_counter",
+    "centre": [
+      4.3,
+      0.4
+    ],
+    "status": "arrived",
+    "nav2_status": "arrived",
+    "closest_approach_m": 0.195,
+    "scan_agreement": 0.933,
+    "near_item": true,
+    "correct": true,
+    "sim_duration_s": 14.11,
+    "path_length_m": 2.671,
+    "start_truth": [
+      1.836,
+      0.603,
+      1.52
+    ],
+    "goal": [
+      4.288,
+      1.012,
+      -1.55
+    ],
+    "end_truth": [
+      4.259,
+      1.14,
+      -1.495
+    ],
+    "end_estimate": [
+      4.24,
+      1.028,
+      -1.518
+    ],
+    "arrival_localization_error_m": 0.117,
+    "rolled_after_arrival_m": 0.004,
+    "goal_position_error_m": 0.13,
+    "goal_heading_error_deg": 3.17,
+    "localization_error_m": 0.113,
+    "localization_heading_error_deg": 1.3,
+    "distance_to_item_m": 0.741,
+    "bearing_to_item_error_deg": 1.14
+  },
+  {
+    "item": "keys_house",
+    "surface": "sideboard",
+    "centre": [
+      0.25,
+      2.25
+    ],
+    "status": "arrived",
+    "nav2_status": "arrived",
+    "closest_approach_m": 0.276,
+    "scan_agreement": 1.0,
+    "near_item": true,
+    "correct": true,
+    "sim_duration_s": 18.5,
+    "path_length_m": 3.752,
+    "start_truth": [
+      4.259,
+      1.14,
+      -1.495
+    ],
+    "goal": [
+      0.713,
+      2.238,
+      3.115
+    ],
+    "end_truth": [
+      0.814,
+      2.248,
+      3.117
+    ],
+    "end_estimate": [
+      0.759,
+      2.226,
+      3.115
+    ],
+    "arrival_localization_error_m": 0.059,
+    "rolled_after_arrival_m": 0.002,
+    "goal_position_error_m": 0.102,
+    "goal_heading_error_deg": 0.15,
+    "localization_error_m": 0.06,
+    "localization_heading_error_deg": 0.15,
+    "distance_to_item_m": 0.564,
+    "bearing_to_item_error_deg": 1.16
+  },
+  {
+    "item": "remote_tv",
+    "surface": "coffee_table",
+    "centre": [
+      1.2,
+      3.1
+    ],
+    "status": "arrived",
+    "nav2_status": "arrived",
+    "closest_approach_m": 0.203,
+    "scan_agreement": 1.0,
+    "near_item": true,
+    "correct": true,
+    "sim_duration_s": 3.92,
+    "path_length_m": 0.416,
+    "start_truth": [
+      0.814,
+      2.248,
+      3.117
+    ],
+    "goal": [
+      1.188,
+      2.388,
+      1.553
+    ],
+    "end_truth": [
+      1.198,
+      2.397,
+      1.59
+    ],
+    "end_estimate": [
+      1.143,
+      2.375,
+      1.584
+    ],
+    "arrival_localization_error_m": 0.061,
+    "rolled_after_arrival_m": 0.0,
+    "goal_position_error_m": 0.014,
+    "goal_heading_error_deg": 2.08,
+    "localization_error_m": 0.06,
+    "localization_heading_error_deg": 0.33,
+    "distance_to_item_m": 0.703,
+    "bearing_to_item_error_deg": 1.22
+  },
+  {
+    "item": "glasses_reading",
+    "surface": "dining_table",
+    "centre": [
+      1.84,
+      1.3
+    ],
+    "status": "arrived",
+    "nav2_status": "arrived",
+    "closest_approach_m": 0.192,
+    "scan_agreement": 1.0,
+    "near_item": true,
+    "correct": true,
+    "sim_duration_s": 15.3,
+    "path_length_m": 2.84,
+    "start_truth": [
+      1.198,
+      2.397,
+      1.59
+    ],
+    "goal": [
+      1.838,
+      0.588,
+      1.567
+    ],
+    "end_truth": [
+      1.835,
+      0.608,
+      1.518
+    ],
+    "end_estimate": [
+      1.801,
+      0.56,
+      1.522
+    ],
+    "arrival_localization_error_m": 0.058,
+    "rolled_after_arrival_m": 0.005,
+    "goal_position_error_m": 0.021,
+    "goal_heading_error_deg": 2.81,
+    "localization_error_m": 0.059,
+    "localization_heading_error_deg": 0.18,
+    "distance_to_item_m": 0.692,
+    "bearing_to_item_error_deg": 2.61
+  },
+  {
+    "item": "phone_mobile",
+    "surface": "kitchen_counter",
+    "centre": [
+      4.3,
+      0.4
+    ],
+    "status": "arrived",
+    "nav2_status": "arrived",
+    "closest_approach_m": 0.18,
+    "scan_agreement": 0.986,
+    "near_item": true,
+    "correct": true,
+    "sim_duration_s": 14.0,
+    "path_length_m": 2.717,
+    "start_truth": [
+      1.835,
+      0.608,
+      1.518
+    ],
+    "goal": [
+      4.288,
+      1.012,
+      -1.55
+    ],
+    "end_truth": [
+      4.266,
+      1.116,
+      -1.517
+    ],
+    "end_estimate": [
+      4.245,
+      1.029,
+      -1.536
+    ],
+    "arrival_localization_error_m": 0.089,
+    "rolled_after_arrival_m": 0.004,
+    "goal_position_error_m": 0.105,
+    "goal_heading_error_deg": 1.93,
+    "localization_error_m": 0.089,
+    "localization_heading_error_deg": 1.08,
+    "distance_to_item_m": 0.716,
+    "bearing_to_item_error_deg": 0.34
+  },
+  {
+    "item": "keys_house",
+    "surface": "sideboard",
+    "centre": [
+      0.25,
+      2.25
+    ],
+    "status": "arrived",
+    "nav2_status": "arrived",
+    "closest_approach_m": 0.264,
+    "scan_agreement": 1.0,
+    "near_item": true,
+    "correct": true,
+    "sim_duration_s": 18.5,
+    "path_length_m": 3.771,
+    "start_truth": [
+      4.266,
+      1.116,
+      -1.517
+    ],
+    "goal": [
+      0.713,
+      2.238,
+      3.115
+    ],
+    "end_truth": [
+      0.817,
+      2.256,
+      3.109
+    ],
+    "end_estimate": [
+      0.752,
+      2.229,
+      3.107
+    ],
+    "arrival_localization_error_m": 0.067,
+    "rolled_after_arrival_m": 0.002,
+    "goal_position_error_m": 0.106,
+    "goal_heading_error_deg": 0.34,
+    "localization_error_m": 0.07,
+    "localization_heading_error_deg": 0.12,
+    "distance_to_item_m": 0.567,
+    "bearing_to_item_error_deg": 2.5
+  },
+  {
+    "item": "remote_tv",
+    "surface": "coffee_table",
+    "centre": [
+      1.2,
+      3.1
+    ],
+    "status": "arrived",
+    "nav2_status": "arrived",
+    "closest_approach_m": 0.198,
+    "scan_agreement": 1.0,
+    "near_item": true,
+    "correct": true,
+    "sim_duration_s": 3.71,
+    "path_length_m": 0.406,
+    "start_truth": [
+      0.817,
+      2.256,
+      3.109
+    ],
+    "goal": [
+      1.188,
+      2.388,
+      1.553
+    ],
+    "end_truth": [
+      1.191,
+      2.402,
+      1.586
+    ],
+    "end_estimate": [
+      1.138,
+      2.379,
+      1.587
+    ],
+    "arrival_localization_error_m": 0.052,
+    "rolled_after_arrival_m": 0.0,
+    "goal_position_error_m": 0.015,
+    "goal_heading_error_deg": 1.86,
+    "localization_error_m": 0.058,
+    "localization_heading_error_deg": 0.09,
+    "distance_to_item_m": 0.698,
+    "bearing_to_item_error_deg": 1.6
+  },
+  {
+    "item": "glasses_reading",
+    "surface": "dining_table",
+    "centre": [
+      1.84,
+      1.3
+    ],
+    "status": "arrived",
+    "nav2_status": "arrived",
+    "closest_approach_m": 0.198,
+    "scan_agreement": 1.0,
+    "near_item": true,
+    "correct": true,
+    "sim_duration_s": 15.16,
+    "path_length_m": 2.839,
+    "start_truth": [
+      1.191,
+      2.402,
+      1.586
+    ],
+    "goal": [
+      1.838,
+      0.588,
+      1.567
+    ],
+    "end_truth": [
+      1.815,
+      0.596,
+      1.475
+    ],
+    "end_estimate": [
+      1.793,
+      0.548,
+      1.486
+    ],
+    "arrival_localization_error_m": 0.044,
+    "rolled_after_arrival_m": 0.0,
+    "goal_position_error_m": 0.024,
+    "goal_heading_error_deg": 5.29,
+    "localization_error_m": 0.053,
+    "localization_heading_error_deg": 0.63,
+    "distance_to_item_m": 0.704,
+    "bearing_to_item_error_deg": 3.46
+  },
+  {
+    "item": "phone_mobile",
+    "surface": "kitchen_counter",
+    "centre": [
+      4.3,
+      0.4
+    ],
+    "status": "arrived",
+    "nav2_status": "arrived",
+    "closest_approach_m": 0.186,
+    "scan_agreement": 0.931,
+    "near_item": true,
+    "correct": true,
+    "sim_duration_s": 14.29,
+    "path_length_m": 2.71,
+    "start_truth": [
+      1.815,
+      0.596,
+      1.475
+    ],
+    "goal": [
+      4.288,
+      1.012,
+      -1.55
+    ],
+    "end_truth": [
+      4.269,
+      1.145,
+      -1.492
+    ],
+    "end_estimate": [
+      4.251,
+      1.024,
+      -1.521
+    ],
+    "arrival_localization_error_m": 0.121,
+    "rolled_after_arrival_m": 0.002,
+    "goal_position_error_m": 0.133,
+    "goal_heading_error_deg": 3.34,
+    "localization_error_m": 0.122,
+    "localization_heading_error_deg": 1.66,
+    "distance_to_item_m": 0.745,
+    "bearing_to_item_error_deg": 2.13
+  },
+  {
+    "item": "keys_house",
+    "surface": "sideboard",
+    "centre": [
+      0.25,
+      2.25
+    ],
+    "status": "arrived",
+    "nav2_status": "arrived",
+    "closest_approach_m": 0.276,
+    "scan_agreement": 0.994,
+    "near_item": true,
+    "correct": true,
+    "sim_duration_s": 18.18,
+    "path_length_m": 3.746,
+    "start_truth": [
+      4.269,
+      1.145,
+      -1.492
+    ],
+    "goal": [
+      0.713,
+      2.238,
+      3.115
+    ],
+    "end_truth": [
+      0.826,
+      2.255,
+      3.105
+    ],
+    "end_estimate": [
+      0.757,
+      2.228,
+      3.112
+    ],
+    "arrival_localization_error_m": 0.073,
+    "rolled_after_arrival_m": 0.003,
+    "goal_position_error_m": 0.114,
+    "goal_heading_error_deg": 0.56,
+    "localization_error_m": 0.074,
+    "localization_heading_error_deg": 0.43,
+    "distance_to_item_m": 0.576,
+    "bearing_to_item_error_deg": 2.58
+  }
+]

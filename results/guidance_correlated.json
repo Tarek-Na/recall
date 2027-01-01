@@ -1,0 +1,102 @@
+{
+  "arguments": {
+    "correlated": true,
+    "seed_start": 0,
+    "tag_mm": null,
+    "scale": 1,
+    "blur": 0.55
+  },
+  "results": [
+    {
+      "mode": "correlated",
+      "label": "phone",
+      "case": "stationary",
+      "counts": {
+        "no_destination": 11,
+        "target_lost": 7,
+        "correct": 2
+      }
+    },
+    {
+      "mode": "correlated",
+      "label": "phone",
+      "case": "one_blocked",
+      "counts": {
+        "no_destination": 11,
+        "target_lost": 9,
+        "injected": 9
+      }
+    },
+    {
+      "mode": "correlated",
+      "label": "phone",
+      "case": "moved",
+      "counts": {
+        "no_destination": 11,
+        "target_lost": 9,
+        "injected": 9
+      }
+    },
+    {
+      "mode": "correlated",
+      "label": "phone",
+      "case": "outage",
+      "counts": {
+        "no_destination": 11,
+        "target_lost": 9,
+        "injected": 9
+      }
+    },
+    {
+      "mode": "correlated",
+      "label": "phone",
+      "case": "two_phones",
+      "counts": {
+        "no_destination": 15,
+        "wrong": 2,
+        "target_lost": 3
+      }
+    },
+    {
+      "mode": "correlated",
+      "label": "remote",
+      "case": "stationary",
+      "counts": {
+        "no_destination": 4,
+        "correct": 9,
+        "target_lost": 7
+      }
+    },
+    {
+      "mode": "correlated",
+      "label": "remote",
+      "case": "one_blocked",
+      "counts": {
+        "no_destination": 4,
+        "correct": 6,
+        "target_lost": 10,
+        "injected": 15
+      }
+    },
+    {
+      "mode": "correlated",
+      "label": "remote",
+      "case": "moved",
+      "counts": {
+        "no_destination": 4,
+        "target_lost": 16,
+        "injected": 15
+      }
+    },
+    {
+      "mode": "correlated",
+      "label": "remote",
+      "case": "outage",
+      "counts": {
+        "no_destination": 4,
+        "target_lost": 16,
+        "injected": 15
+      }
+    }
+  ]
+}

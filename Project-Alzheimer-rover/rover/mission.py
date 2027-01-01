@@ -26,6 +26,8 @@ ARRIVED = "arrived"
 REFUSED = "refused"
 BLOCKED = "blocked"
 CANCELLED = "cancelled"
+TARGET_LOST = "target_lost"
+WAIT_FOR_TARGET = "wait_for_target"
 
 # Clearance kept around the reported item spot while driving, beyond the
 # stand-off, so a straight move between grid cells cannot clip it.
@@ -40,10 +42,12 @@ class MissionConfig:
     max_wait_s: float = 120.0
     dt_s: float = 0.1
     max_age_s: float = 10.0
+    max_duration_s: float = 600.0
+    max_yaw_rate_rps: float = 1.0
 
     def __post_init__(self):
         for value in (self.dt_s, self.max_speed_mps, self.stop_distance_m,
-                      self.max_wait_s, self.max_age_s):
+                      self.max_wait_s, self.max_age_s, self.max_duration_s, self.max_yaw_rate_rps):
             if not math.isfinite(value) or value <= 0:
                 raise ValueError("Mission limits must be finite and positive")
 
@@ -66,6 +70,8 @@ class MissionResult:
     phrase: str | None = None
     waited_s: float = 0.0
     duration_s: float = 0.0
+    headings: list = field(default_factory=list)
+    yaw_rad: float | None = None
 
 
 def phrase(display_name: str, surface_name: str | None) -> str:
@@ -100,21 +106,34 @@ class Mission:
         self.grid = grid or Grid(room)
 
     def run(self, area, start_xy, person: SimulatedPerson | None = None, *,
-            keep_going: Callable[[float], bool] | None = None) -> MissionResult:
+            start_yaw_rad: float = 0.0,
+            keep_going: Callable[[float], bool] | None = None,
+            check_target: Callable[[float, bool], str | None] | None = None) -> MissionResult:
+        """Check the target before each step and again before speaking on arrival.
+
+        The callback receives elapsed seconds and an arrival flag. A reason
+        stops the trip at its current position. None permits it to continue.
+        WAIT_FOR_TARGET holds position and retries, including at arrival.
+        """
+        if not _finite(start_yaw_rad):
+            return MissionResult(REFUSED, "invalid start heading")
         planned = self.plan(area, start_xy)
         if isinstance(planned, MissionResult):
             return planned
         goal, path, grid = planned
-        waypoints = [tuple(start_xy)] + [grid.centre(c) for c in path[1:]]
-        if len(path) == 1:
+        # Starting inside the safety margin, leave it before following the path.
+        first = 0 if path[0] != grid.cell(start_xy) else 1
+        waypoints = [tuple(start_xy)] + [grid.centre(c) for c in path[first:]]
+        if len(path) == 1 and waypoints[0] != goal.xy:
             waypoints.append(goal.xy)
-        trajectory, waited, status = self._drive(waypoints, person, keep_going)
+        trajectory, headings, waited, status, reason = self._drive(
+            waypoints, start_yaw_rad, goal.yaw_rad, person, keep_going, check_target)
         name = _field(area, "display_name") or _field(area, "item_id", "item").split("_")[0]
         return MissionResult(
             status=status,
-            reason={BLOCKED: "person in the way or invalid proximity data",
-                    CANCELLED: "mission cancelled"}.get(status),
+            reason=reason,
             goal=goal, path=path, trajectory=trajectory,
+            headings=headings, yaw_rad=headings[-1],
             phrase=phrase(name, _field(area, "surface_name")) if status == ARRIVED else None,
             waited_s=waited, duration_s=trajectory[-1][0],
         )
@@ -156,8 +175,8 @@ class Mission:
 
         nearest = max(float(radius), self.config.standoff.min_standoff_m)
         grid = self.grid.without_disc(centre, nearest + _KEEP_OUT_PAD_M)
-        start_cell = self.grid.cell(start_xy)
-        if not self.grid.is_free(start_cell):
+        start_cell = self.grid.nearest_free(start_xy)
+        if start_cell is None:
             return MissionResult(REFUSED, "the robot's start position is not free floor")
         if not grid.is_free(start_cell):
             return MissionResult(REFUSED, "the robot is already inside the search area")
@@ -172,17 +191,60 @@ class Mission:
             return MissionResult(REFUSED, "no path to the stand-off spot")
         return goal, path, grid
 
-    def _drive(self, waypoints, person, keep_going):
+    def _drive(self, waypoints, yaw, goal_yaw, person, keep_going, check_target):
         cfg = self.config
-        t, waited, waiting_run = 0.0, 0.0, 0.0
+        t = 0.0
+        waited_steps = person_wait = target_wait = 0
+        partial_wait = 0.0
         x, y = waypoints[0]
         trajectory = [(0.0, x, y)]
+        headings = [yaw]
         index = 1
         step_len = cfg.max_speed_mps * cfg.dt_s
-        while index < len(waypoints):
-            if keep_going is not None and not keep_going(t):
-                return trajectory, waited, CANCELLED
-            # Where one more step would take the robot.
+        turn_limit = cfg.max_yaw_rate_rps * cfg.dt_s
+        while True:
+            if t >= cfg.max_duration_s:
+                status, reason = BLOCKED, "trip took too long"
+                break
+            at_goal = index == len(waypoints)
+            turn = math.remainder(goal_yaw - yaw, math.tau)
+            arriving = at_goal and turn == 0.0
+            if keep_going is not None and (not arriving or check_target is not None) and not keep_going(t):
+                status, reason = CANCELLED, "mission cancelled"
+                break
+            reason = check_target(t, arriving) if check_target is not None else None
+            if reason == WAIT_FOR_TARGET:
+                target_wait += 1
+            else:
+                target_wait = 0
+                if reason is not None:
+                    status = TARGET_LOST
+                    break
+                if arriving:
+                    status = ARRIVED
+                    break
+
+            next_t = round(t + cfg.dt_s, 9)
+            if next_t <= t:
+                next_t = t + cfg.dt_s
+            if next_t > cfg.max_duration_s:
+                if target_wait:
+                    partial_wait = cfg.max_duration_s - t
+                trajectory.append((cfg.max_duration_s, x, y))
+                headings.append(yaw)
+                status, reason = BLOCKED, "trip took too long"
+                break
+            t = next_t
+            if target_wait:
+                waited_steps += 1
+                trajectory.append((t, x, y))
+                headings.append(yaw)
+                if t < cfg.max_duration_s and target_wait * cfg.dt_s >= cfg.max_wait_s:
+                    status, reason = TARGET_LOST, "Target confirmation timed out"
+                    break
+                continue
+
+            # A turn uses the same proximity check with an unchanged position.
             nx, ny, ni = x, y, index
             budget = step_len
             while budget > 1e-12 and ni < len(waypoints):
@@ -194,25 +256,31 @@ class Mission:
                     nx += (tx - nx) * budget / d
                     ny += (ty - ny) * budget / d
                     budget = 0.0
-            t = round(t + cfg.dt_s, 9)
             blocked = False
             if person is not None:
                 try:
                     px, py = person.position(t)
                 except (TypeError, ValueError, OSError):
-                    return trajectory, waited, BLOCKED
+                    status, reason = BLOCKED, "person in the way or invalid proximity data"
+                    break
                 if not _finite(px) or not _finite(py):
-                    return trajectory, waited, BLOCKED
+                    status, reason = BLOCKED, "person in the way or invalid proximity data"
+                    break
                 blocked = min(math.dist((x, y), (px, py)),
                               math.dist((nx, ny), (px, py))) <= cfg.stop_distance_m
             if blocked:
-                waited += cfg.dt_s
-                waiting_run += cfg.dt_s
-                trajectory.append((t, x, y))
-                if waiting_run >= cfg.max_wait_s:
-                    return trajectory, waited, BLOCKED
-                continue
-            waiting_run = 0.0
-            x, y, index = nx, ny, ni
+                waited_steps += 1
+                person_wait += 1
+            else:
+                person_wait = 0
+                if at_goal:
+                    yaw = goal_yaw if abs(turn) <= turn_limit else yaw + math.copysign(turn_limit, turn)
+                elif (nx, ny) != (x, y):
+                    yaw = math.atan2(ny - y, nx - x)
+                x, y, index = nx, ny, ni
             trajectory.append((t, x, y))
-        return trajectory, waited, ARRIVED
+            headings.append(yaw)
+            if t < cfg.max_duration_s and person_wait * cfg.dt_s >= cfg.max_wait_s:
+                status, reason = BLOCKED, "person in the way or invalid proximity data"
+                break
+        return trajectory, headings, waited_steps * cfg.dt_s + partial_wait, status, reason

@@ -211,6 +211,8 @@ class RegisteredItem:
     objects of the kind are visible at once.
     """
 
+    size_m: tuple[float, float, float] | None = None
+
     def __post_init__(self) -> None:
         if self.embedding is not None:
             embedding = np.asarray(self.embedding, dtype=float).reshape(-1)
@@ -400,6 +402,16 @@ class TrackerConfig:
     one direction or the other.
     """
 
+    min_size_fraction: float = 0.70
+    """Minimum largest view as a fraction of the item's diagonal.
+
+    In 40 simulated scenes at three image qualities, a real item's largest
+    view was never below 0.78 of its diagonal. A lunch box and a toy box
+    mistaken for a suitcase never exceeded 0.46 and 0.66 respectively.
+    Chosen on those scenes, simulation only. An item every camera sees only
+    partly may be set aside, costing an answer but never giving a wrong one.
+    """
+
 
 @dataclass
 class ObjectTracker:
@@ -439,13 +451,14 @@ class ObjectTracker:
         return [track for track in self._tracks if track.is_reportable]
 
     def register_item(self, item_id: str, label: str, embedding=None, *,
-                      unique_in_home: bool = False) -> None:
+                      unique_in_home: bool = False,
+                      size_m: tuple[float, float, float] | None = None) -> None:
         """Tell the tracker about an object the person owns.
 
         ``unique_in_home`` is honoured only while this is the sole registered
         item of its label; two registered phones cannot both be the only one.
         """
-        self._items[item_id] = RegisteredItem(item_id, label, embedding, unique_in_home)
+        self._items[item_id] = RegisteredItem(item_id, label, embedding, unique_in_home, size_m)
 
     def set_dismissals(self, dismissals) -> None:
         """Spots where a person has said an object of a kind is not one.
@@ -562,7 +575,10 @@ class ObjectTracker:
                     if current is None or (previous is not None and not np.array_equal(current, previous)):
                         track.forget_appearance()
             if observations and self._confirms_precise_position(track, observations):
-                track.confirm(timestamp, embedding=_mean_embedding(observations))
+                view = observations[0]
+                track.confirm(timestamp, embedding=_mean_embedding(observations),
+                              view=(view.camera_name, view.detection.centroid_px))
+                _record_view_sizes(track, observations)
                 if track.state is TrackState.LOST:
                     track.state = TrackState.CONFIRMED
                 continue
@@ -577,6 +593,7 @@ class ObjectTracker:
                     track.mark_unwatched(timestamp)
                 continue
             track.update(fix, timestamp, embedding=_mean_embedding(observations))
+            _record_view_sizes(track, observations)
             if track.state is TrackState.LOST:
                 track.state = TrackState.CONFIRMED
 
@@ -594,6 +611,7 @@ class ObjectTracker:
             self._next_id += 1
             track.observation_count = len(cluster)
             track.update(fix, timestamp, embedding=_mean_embedding(cluster))
+            _record_view_sizes(track, cluster)
             self._tracks.append(track)
 
         self._apply_lifecycle(timestamp)
@@ -893,27 +911,32 @@ class ObjectTracker:
                 track.item_id = None
                 track.identity_basis = None
 
-        # One item, one track. The person owns one pair of reading glasses, so
-        # two tracks claiming it cannot both be right -- and the case is not
-        # hypothetical: an object carried across the room leaves a stale track
-        # where it used to be and starts a fresh one where it now is. Without
-        # this the stale track keeps answering, and the person is sent to the
-        # wrong room.
-        winners: dict[str, tuple[str, float]] = {}
-        for track_id, (item_id, similarity) in proposals.items():
-            incumbent = winners.get(item_id)
-            if incumbent is None or similarity > incumbent[1]:
-                winners[item_id] = (track_id, similarity)
+        # A confirmed rival remains a plausible match through a brief miss.
+        # Only tracks that have actually become LOST are excluded above.
+        claims: dict[str, list[Track]] = {}
+        for track in self._tracks:
+            if track.track_id in proposals:
+                item_id, _ = proposals[track.track_id]
+                claims.setdefault(item_id, []).append(track)
+
+        winners: dict[str, str] = {}
+        for item_id, candidates in claims.items():
+            ranked = sorted(candidates, key=lambda t: proposals[t.track_id][1], reverse=True)
+            best = ranked[0]
+            if len(ranked) > 1:
+                rival = ranked[1]
+                margin = proposals[best.track_id][1] - proposals[rival.track_id][1]
+                if margin < max(best.identity_margin_required, rival.identity_margin_required):
+                    continue
+            winners[item_id] = best.track_id
 
         for track in self._tracks:
             proposed = proposals.get(track.track_id)
             if proposed is not None:
                 item_id = proposed[0]
-                track.item_id = (
-                    item_id if winners[item_id][0] == track.track_id else None
-                )
+                track.item_id = item_id if winners.get(item_id) == track.track_id else None
                 track.identity_basis = "appearance" if track.item_id else None
-            elif track.item_id in winners:
+            elif track.item_id in claims:
                 # A lost track still holding an item that a live track has now
                 # claimed. Releasing it is what lets the answer move with the
                 # object rather than staying where it was last seen.
@@ -922,7 +945,19 @@ class ObjectTracker:
 
         self._apply_label_conflicts()
         self._apply_dismissals()
+        self._apply_size_check()
         self._bind_unique_items()
+
+    def _apply_size_check(self) -> None:
+        for track in self._tracks:
+            items = [item for item in self._items.values() if item.label == track.label]
+            track.too_small = track.identity_basis != "appearance" and bool(items) and all(
+                item.size_m is not None
+                and track.largest_view_m < self.config.min_size_fraction * math.hypot(*item.size_m)
+                for item in items
+            )
+            if track.too_small and track.identity_basis == "unique_in_home":
+                track.item_id, track.identity_basis = None, None
 
     def _bind_unique_items(self) -> None:
         """Bind items declared ``unique_in_home``, but only where the evidence allows.
@@ -948,7 +983,7 @@ class ObjectTracker:
                 continue
             of_kind = [track for track in self._tracks
                        if track.label == label and not track.dismissed and not track.outvoted
-                       and not track.label_contested]
+                       and not track.label_contested and not track.too_small]
             confirmed = [track for track in of_kind if track.state is TrackState.CONFIRMED]
             if not confirmed:
                 continue
@@ -961,6 +996,17 @@ class ObjectTracker:
                     track.item_id, track.identity_basis = item.item_id, "unique_in_home"
                 elif track.item_id == item.item_id and (winner is not None or track.state is TrackState.CONFIRMED):
                     track.item_id, track.identity_basis = None, None
+
+
+def _record_view_sizes(track: Track, observations: list[Observation]) -> None:
+    for view in observations:
+        box = view.detection.bbox_px
+        top_left = view.camera.pixel_to_ray(box[:2])
+        bottom_right = view.camera.pixel_to_ray(box[2:])
+        cosine = float(top_left.direction @ bottom_right.direction)
+        angle = math.acos(max(-1.0, min(1.0, cosine)))
+        distance = math.dist(view.camera.position_world, track.position_world)
+        track.largest_view_m = max(track.largest_view_m, 2 * distance * math.tan(angle / 2))
 
 
 def _mean_embedding(observations: list[Observation]) -> np.ndarray | None:

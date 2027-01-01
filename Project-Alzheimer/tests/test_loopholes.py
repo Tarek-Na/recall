@@ -144,7 +144,7 @@ class TestDuplicateBoxes:
         assert [t.label for t in tracker.tracks] == ["keys"]
 
     def test_the_detector_keeps_only_the_best_of_overlapping_boxes(self):
-        import torch
+        torch = pytest.importorskip("torch")
 
         from perception.detection.huggingface import OpenVocabularyDetector
 

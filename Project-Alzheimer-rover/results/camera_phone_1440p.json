@@ -1,0 +1,382 @@
+{
+  "image_width": 2560,
+  "marker_m": 0.055,
+  "seed": 0,
+  "summary": {
+    "placements": 24,
+    "found": 8,
+    "triangulated": 8,
+    "wrong_surface": 0,
+    "cameras_per_placement": {
+      "0": 4,
+      "1": 12,
+      "2": 8
+    },
+    "triangulated_error_cm": {
+      "median": 0.05,
+      "max": 0.08
+    }
+  },
+  "placements": [
+    {
+      "surface": "coffee_table",
+      "true": [
+        1.3315,
+        2.925,
+        0.428
+      ],
+      "decoded_by": [
+        "cam_nw"
+      ],
+      "found": false
+    },
+    {
+      "surface": "dining_table",
+      "true": [
+        2.145,
+        1.4744,
+        0.758
+      ],
+      "decoded_by": [],
+      "found": false
+    },
+    {
+      "surface": "sideboard",
+      "true": [
+        0.3429,
+        1.6623,
+        0.808
+      ],
+      "decoded_by": [
+        "cam_nw",
+        "cam_sw"
+      ],
+      "found": true,
+      "estimate": [
+        0.3431,
+        1.662,
+        0.8082
+      ],
+      "error_cm": 0.05,
+      "floor_plan_error_cm": 0.04,
+      "reported_surface": "sideboard",
+      "surface_assumed": false
+    },
+    {
+      "surface": "kitchen_counter",
+      "true": [
+        4.0677,
+        0.3567,
+        0.928
+      ],
+      "decoded_by": [
+        "cam_se"
+      ],
+      "found": false
+    },
+    {
+      "surface": "coffee_table",
+      "true": [
+        1.3108,
+        3.0116,
+        0.428
+      ],
+      "decoded_by": [
+        "cam_nw"
+      ],
+      "found": false
+    },
+    {
+      "surface": "dining_table",
+      "true": [
+        2.2563,
+        1.2156,
+        0.758
+      ],
+      "decoded_by": [],
+      "found": false
+    },
+    {
+      "surface": "sideboard",
+      "true": [
+        0.2463,
+        2.7408,
+        0.808
+      ],
+      "decoded_by": [
+        "cam_nw",
+        "cam_sw"
+      ],
+      "found": true,
+      "estimate": [
+        0.2461,
+        2.7409,
+        0.8084
+      ],
+      "error_cm": 0.05,
+      "floor_plan_error_cm": 0.03,
+      "reported_surface": "sideboard",
+      "surface_assumed": false
+    },
+    {
+      "surface": "kitchen_counter",
+      "true": [
+        4.4094,
+        0.3092,
+        0.928
+      ],
+      "decoded_by": [
+        "cam_ne"
+      ],
+      "found": false
+    },
+    {
+      "surface": "coffee_table",
+      "true": [
+        0.8007,
+        3.3528,
+        0.428
+      ],
+      "decoded_by": [
+        "cam_nw"
+      ],
+      "found": false
+    },
+    {
+      "surface": "dining_table",
+      "true": [
+        1.7771,
+        1.0342,
+        0.758
+      ],
+      "decoded_by": [
+        "cam_sw"
+      ],
+      "found": false
+    },
+    {
+      "surface": "sideboard",
+      "true": [
+        0.2252,
+        1.8701,
+        0.808
+      ],
+      "decoded_by": [
+        "cam_nw",
+        "cam_sw"
+      ],
+      "found": true,
+      "estimate": [
+        0.2251,
+        1.8701,
+        0.8086
+      ],
+      "error_cm": 0.06,
+      "floor_plan_error_cm": 0.01,
+      "reported_surface": "sideboard",
+      "surface_assumed": false
+    },
+    {
+      "surface": "kitchen_counter",
+      "true": [
+        3.9514,
+        0.6476,
+        0.928
+      ],
+      "decoded_by": [
+        "cam_se"
+      ],
+      "found": false
+    },
+    {
+      "surface": "coffee_table",
+      "true": [
+        1.1428,
+        3.4455,
+        0.428
+      ],
+      "decoded_by": [
+        "cam_nw"
+      ],
+      "found": false
+    },
+    {
+      "surface": "dining_table",
+      "true": [
+        2.6106,
+        1.2696,
+        0.758
+      ],
+      "decoded_by": [
+        "cam_ne"
+      ],
+      "found": false
+    },
+    {
+      "surface": "sideboard",
+      "true": [
+        0.2278,
+        2.5454,
+        0.808
+      ],
+      "decoded_by": [
+        "cam_nw",
+        "cam_sw"
+      ],
+      "found": true,
+      "estimate": [
+        0.2277,
+        2.5455,
+        0.8085
+      ],
+      "error_cm": 0.05,
+      "floor_plan_error_cm": 0.02,
+      "reported_surface": "sideboard",
+      "surface_assumed": false
+    },
+    {
+      "surface": "kitchen_counter",
+      "true": [
+        4.7958,
+        0.662,
+        0.928
+      ],
+      "decoded_by": [],
+      "found": false
+    },
+    {
+      "surface": "coffee_table",
+      "true": [
+        0.8628,
+        3.4592,
+        0.428
+      ],
+      "decoded_by": [
+        "cam_nw",
+        "cam_sw"
+      ],
+      "found": true,
+      "estimate": [
+        0.8632,
+        3.4595,
+        0.4287
+      ],
+      "error_cm": 0.08,
+      "floor_plan_error_cm": 0.05,
+      "reported_surface": "coffee_table",
+      "surface_assumed": false
+    },
+    {
+      "surface": "dining_table",
+      "true": [
+        2.4106,
+        1.6219,
+        0.758
+      ],
+      "decoded_by": [
+        "cam_nw",
+        "cam_sw"
+      ],
+      "found": true,
+      "estimate": [
+        2.4103,
+        1.6218,
+        0.7585
+      ],
+      "error_cm": 0.05,
+      "floor_plan_error_cm": 0.02,
+      "reported_surface": "dining_table",
+      "surface_assumed": false
+    },
+    {
+      "surface": "sideboard",
+      "true": [
+        0.1305,
+        2.5423,
+        0.808
+      ],
+      "decoded_by": [
+        "cam_nw",
+        "cam_sw"
+      ],
+      "found": true,
+      "estimate": [
+        0.1303,
+        2.5423,
+        0.8082
+      ],
+      "error_cm": 0.03,
+      "floor_plan_error_cm": 0.02,
+      "reported_surface": "sideboard",
+      "surface_assumed": false
+    },
+    {
+      "surface": "kitchen_counter",
+      "true": [
+        4.5992,
+        0.4071,
+        0.928
+      ],
+      "decoded_by": [
+        "cam_ne"
+      ],
+      "found": false
+    },
+    {
+      "surface": "coffee_table",
+      "true": [
+        1.0505,
+        3.047,
+        0.428
+      ],
+      "decoded_by": [
+        "cam_nw"
+      ],
+      "found": false
+    },
+    {
+      "surface": "dining_table",
+      "true": [
+        2.5278,
+        1.0917,
+        0.758
+      ],
+      "decoded_by": [
+        "cam_se"
+      ],
+      "found": false
+    },
+    {
+      "surface": "sideboard",
+      "true": [
+        0.3305,
+        2.3262,
+        0.808
+      ],
+      "decoded_by": [
+        "cam_nw",
+        "cam_sw"
+      ],
+      "found": true,
+      "estimate": [
+        0.3302,
+        2.3262,
+        0.8083
+      ],
+      "error_cm": 0.05,
+      "floor_plan_error_cm": 0.03,
+      "reported_surface": "sideboard",
+      "surface_assumed": false
+    },
+    {
+      "surface": "kitchen_counter",
+      "true": [
+        4.8325,
+        0.3269,
+        0.928
+      ],
+      "decoded_by": [],
+      "found": false
+    }
+  ]
+}

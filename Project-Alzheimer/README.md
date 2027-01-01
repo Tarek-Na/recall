@@ -335,7 +335,7 @@ The validation this file gets:
   stream, and cameras that cannot see any permanent marker, so a knock would
   go unnoticed.
 
-Items take one more field, off by default:
+Items can have two optional fields:
 
 ```json
 { "item_id": "remote_tv", "label": "remote", "display_name": "the TV remote",
@@ -348,6 +348,12 @@ OWLv2 gives no appearance signal that could tell two apart. It is a statement,
 not evidence — a visitor's remote would be reported as this one — so the
 tracker refuses it the moment the evidence disagrees (two remotes in view at
 once), and the loader refuses it on a label two items share.
+
+For `size_m`, give the three outer dimensions in metres in any order, for
+example `"size_m": [0.6, 0.4, 0.2]` for a suitcase. If every item of that
+label has a size, the tracker sets aside a track whose largest view is below
+70% of every item's diagonal. It keeps following the track without reporting
+or binding it. A match by appearance takes precedence.
 
 ---
 
@@ -389,8 +395,11 @@ still there, with no new event, or looked for for `lost_after_s` and then
 recorded as gone. Each camera dropping out and coming back is logged once.
 "In view" means field of view only: furniture in the way is not modelled.
 
-A detector failure costs only the camera it happened on; any other failure in a
-sweep is logged and the loop carries on. On the development laptop's CPU one
+The server logs each exception that escapes a sweep. A successful sweep resets
+the failure count, even when every camera is skipped. After 10 consecutive
+failures by default, the server closes the streams and database and exits with
+code 3 so a service manager can restart it. Set `runtime.max_consecutive_failures`
+to a positive integer to change the limit. On the development laptop's CPU one
 sweep of four cameras takes about 45 s with OWLv2, so the live loop belongs on
 the RTX 4060/4070; `--sweeps` with video files is the way to try a
 configuration out anywhere.

@@ -1,4 +1,5 @@
 """Optional ArUco evidence for individually enrolled objects."""
+import cv2
 import numpy as np
 
 from .base import Detection
@@ -23,7 +24,17 @@ class ItemTagDetector:
     def detect(self, frame, camera_name, timestamp):
         found = [d for d in self.inner.detect(frame, camera_name, timestamp)
                  if d.label not in self.tagged_labels]
-        for marker_id, corners in detect_markers(frame, self.dictionary).items():
+        # Keep the same minimum contour size as the 1280 px prototype even
+        # when a higher-resolution stream makes the tag a smaller fraction.
+        markers = detect_markers(frame, self.dictionary, perimeter_reference_px=1280)
+        if not self.tags.keys() & markers.keys():
+            # A blurred black border can disappear into the quiet zone. Try
+            # one sharpened grayscale pass, still requiring a decoded ID.
+            grey = frame if frame.ndim == 2 else cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
+            smooth = cv2.GaussianBlur(grey, (0, 0), 1.5)
+            sharpened = cv2.addWeighted(grey, 4., smooth, -3., 0.)
+            markers = detect_markers(sharpened, self.dictionary, perimeter_reference_px=1280)
+        for marker_id, corners in markers.items():
             if marker_id not in self.tags:
                 continue
             label, code = self.tags[marker_id]

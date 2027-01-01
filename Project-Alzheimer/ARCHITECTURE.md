@@ -189,6 +189,7 @@ Position (smoothed, inverse-variance weighted by fix precision), lifecycle
 is what it is (`identity_basis`: `appearance`, `unique_in_home`, or `None`).
 `item_id` is `None` whenever the evidence does not decide — the spec §7
 requirement, and the reason this type records margins rather than just answers.
+Before `unique_in_home` binding, the tracker sets aside tracks too small for every measured item of their label.
 
 ### 4.4 `ItemStatus` / `Sighting` — what a question gets back
 
@@ -282,7 +283,7 @@ position.
 | A camera switches to its sub-stream | resolution mismatch → camera skipped with that reason, because every pixel coordinate would be wrong |
 | The detector throws on one frame | that camera is skipped for that sweep; the others are unaffected |
 | The GPU runs out of memory | every camera skips; nothing is reported gone; answers age into *seen earlier* |
-| Any other error in a sweep | logged with a traceback, loop continues |
+| Any other error in a sweep | logged with a traceback, loop continues; after `runtime.max_consecutive_failures` (default 10) failures in a row the server exits with code 3 so a service manager restarts it |
 | The model's weights are missing or the library moved its boxes | the reference-photograph check fails at start-up and the server **refuses to start** |
 | The configuration is malformed | refused at load with the reason; exit code 2 |
 | No camera is calibrated yet | refused, pointing at `python -m perception.calibrate` |

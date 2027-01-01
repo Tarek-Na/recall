@@ -88,6 +88,22 @@ class TestRoundTrip:
         config.save(path)
         assert RoomConfig.load(path).items[0].display_name == "your reading glasses"
 
+    def test_optional_item_size_round_trip(self):
+        item = ItemConfig("case", "suitcase", "my suitcase")
+        assert "size_m" not in item.to_dict()
+        data = dict(item.to_dict(), size_m=[0.4, 0.6, 0.2])
+        measured = ItemConfig.from_dict(data)
+        assert measured.size_m == (0.4, 0.6, 0.2)
+        assert measured.to_dict() == data
+
+    @pytest.mark.parametrize("size", [
+        [35, 0.4, 0.2], [0, 0.4, 0.2], [0.4, 0.2], [True, 0.4, 0.2],
+        [float("nan"), 0.4, 0.2], [float("inf"), 0.4, 0.2], ["0.6", 0.4, 0.2],
+    ])
+    def test_invalid_item_size(self, size):
+        with pytest.raises(ValueError, match="metres.*centimetres"):
+            ItemConfig.from_dict(dict(item_id="case", label="suitcase", size_m=size))
+
 
 class TestRefusals:
     def test_missing_file_points_at_the_example(self, tmp_path):

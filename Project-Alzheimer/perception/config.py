@@ -58,21 +58,31 @@ class ItemConfig:
     """
 
     aliases: tuple[str, ...] = ()
+    size_m: tuple[float, float, float] | None = None
 
     def __post_init__(self):
         if not isinstance(self.aliases, (list, tuple)) or any(
                 not isinstance(name, str) or not name.strip() for name in self.aliases):
             raise ValueError("aliases must be a list of nonempty names")
         self.aliases = tuple(dict.fromkeys(name.strip() for name in self.aliases))
+        if self.size_m is not None:
+            if not isinstance(self.size_m, (list, tuple)) or len(self.size_m) != 3 or not all(
+                    type(value) in (int, float) and 0 < value <= 3.0 for value in self.size_m):
+                raise ValueError("size_m must give three finite dimensions in metres, not centimetres, "
+                                 "each greater than 0 and at most 3.0")
+            self.size_m = tuple(float(value) for value in self.size_m)
 
     def to_dict(self) -> dict:
-        return {
+        data = {
             "item_id": self.item_id,
             "label": self.label,
             "display_name": self.display_name,
             "unique_in_home": self.unique_in_home,
             "aliases": list(self.aliases),
         }
+        if self.size_m is not None:
+            data["size_m"] = list(self.size_m)
+        return data
 
     @classmethod
     def from_dict(cls, data: dict) -> "ItemConfig":
@@ -83,6 +93,7 @@ class ItemConfig:
             display_name=str(data.get("display_name", item_id)),
             unique_in_home=_strict_bool(data.get("unique_in_home", False), "unique_in_home"),
             aliases=data.get("aliases", ()),
+            size_m=data.get("size_m"),
         )
 
 
@@ -198,8 +209,13 @@ class RuntimeConfig:
     aruco_dictionary: str = DEFAULT_DICTIONARY
     max_inter_camera_skew_s: float | None = None
     """Optional maximum capture-time spread for cameras fused in one sweep."""
+    max_consecutive_failures: int = 10
+    """Consecutive sweep exceptions that stop the server."""
 
     def __post_init__(self) -> None:
+        limit = self.max_consecutive_failures
+        if isinstance(limit, bool) or not isinstance(limit, int) or limit < 1:
+            raise ValueError(f"runtime max_consecutive_failures must be a positive integer, got {limit!r}")
         skew = self.max_inter_camera_skew_s
         if skew is not None and (
             isinstance(skew, bool) or not isinstance(skew, (int, float))
@@ -220,6 +236,7 @@ class RuntimeConfig:
         return {
             "streams": dict(self.streams),
             "sweep_interval_s": self.sweep_interval_s,
+            "max_consecutive_failures": self.max_consecutive_failures,
             "database": self.database,
             "max_frame_age_s": self.max_frame_age_s,
             "drift_check_interval_s": self.drift_check_interval_s,
@@ -236,6 +253,7 @@ class RuntimeConfig:
         return cls(
             streams={str(name): source for name, source in data.get("streams", {}).items()},
             sweep_interval_s=float(data.get("sweep_interval_s", defaults.sweep_interval_s)),
+            max_consecutive_failures=data.get("max_consecutive_failures", defaults.max_consecutive_failures),
             database=str(data.get("database", defaults.database)),
             max_frame_age_s=float(data.get("max_frame_age_s", defaults.max_frame_age_s)),
             drift_check_interval_s=float(data.get("drift_check_interval_s", defaults.drift_check_interval_s)),

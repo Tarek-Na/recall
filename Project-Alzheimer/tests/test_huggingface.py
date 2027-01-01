@@ -110,7 +110,7 @@ class TestToPil:
 class TestDecodeDetrStyle:
     def _outputs(self, boxes_cxcywh, class_scores):
         """Minimal stand-in for a DETR model's output object."""
-        import torch
+        torch = pytest.importorskip("torch")
 
         class Outputs:
             pass
@@ -181,7 +181,7 @@ class TestQueryStates:
     """
 
     def _outputs(self, sequence_length, n_queries, width=4):
-        import torch
+        torch = pytest.importorskip("torch")
 
         class Outputs:
             pass
@@ -354,6 +354,8 @@ class TestConfiguration:
 @pytest.fixture(scope="module")
 def detector():
     """Loaded once for the module -- a few hundred milliseconds each time."""
+    pytest.importorskip("torch")
+    pytest.importorskip("transformers")
     return ClosedVocabularyDetector(
         model_name=YOLOS, keep_unmapped=True, score_threshold=0.5,
         local_files_only=True,
@@ -370,7 +372,7 @@ def photograph():
     """
     import os
 
-    import matplotlib
+    matplotlib = pytest.importorskip("matplotlib")
     from PIL import Image
 
     path = os.path.join(
@@ -419,7 +421,7 @@ class TestAgainstRealWeights:
         # The check the earlier tests lacked: not merely that an embedding is
         # present, but that it is the hidden state of the query that produced
         # this particular box.
-        import torch
+        torch = pytest.importorskip("torch")
 
         from perception.detection.huggingface import to_pil
 
@@ -459,6 +461,8 @@ class TestAgainstRealWeights:
         assert len(large) >= len(small)
 
     def test_unmapped_classes_are_dropped_by_default(self, photograph):
+        pytest.importorskip("torch")
+        pytest.importorskip("transformers")
         # A detector that also reports sofas and people would have the tracker
         # maintaining tracks for the furniture.
         strict = ClosedVocabularyDetector(
@@ -479,6 +483,8 @@ class TestAgainstRealWeights:
 
 @pytest.fixture(scope="module")
 def owl():
+    pytest.importorskip("torch")
+    pytest.importorskip("transformers")
     return OpenVocabularyDetector(
         model_name=OWLVIT, local_files_only=True,
         prompts={
@@ -550,6 +556,8 @@ class TestOpenVocabulary:
 
 @pytest.fixture(scope="module")
 def owlv2():
+    pytest.importorskip("torch")
+    pytest.importorskip("transformers")
     from experiments.room_photos import LOW_SCORE, PROMPTS
 
     # Calibration off, so every detection the benchmark adapter reports is
@@ -627,6 +635,8 @@ class TestOwlv2Defaults:
 
     @pytest.fixture(scope="class")
     def default(self):
+        pytest.importorskip("torch")
+        pytest.importorskip("transformers")
         return OpenVocabularyDetector(model_name=OWLV2, local_files_only=True).load()
 
     def test_every_reported_detection_cleared_its_calibrated_threshold(self, default, photograph):
@@ -646,7 +656,8 @@ class TestOwlv2Defaults:
 
 class TestReferenceCheckWithoutWeights:
     def test_a_failed_check_stops_the_detector_from_loading(self, monkeypatch):
-        import transformers
+        pytest.importorskip("torch")
+        transformers = pytest.importorskip("transformers")
 
         import perception.detection.huggingface as module
 
@@ -668,7 +679,8 @@ class TestReferenceCheckWithoutWeights:
             OpenVocabularyDetector().load()
 
     def test_a_model_with_no_reference_loads_unchecked(self, monkeypatch):
-        import transformers
+        pytest.importorskip("torch")
+        transformers = pytest.importorskip("transformers")
 
         monkeypatch.setattr(transformers.AutoProcessor, "from_pretrained", lambda *a, **k: object())
         stub = type("Stub", (), {"eval": lambda self: self, "to": lambda self, device: self})()
@@ -689,8 +701,8 @@ class TestHalfPrecisionWithoutWeights:
         OpenVocabularyDetector(device="cuda", precision="float16")
 
     def test_the_model_is_converted_after_it_is_moved_to_the_gpu(self, monkeypatch):
-        import torch
-        import transformers
+        torch = pytest.importorskip("torch")
+        transformers = pytest.importorskip("transformers")
 
         calls = []
 
@@ -708,7 +720,7 @@ class TestHalfPrecisionWithoutWeights:
         assert calls == [(("cuda",), {}), ((), {"dtype": torch.float16})]
 
     def test_pixels_go_in_at_half_precision_and_boxes_are_decoded_at_full(self):
-        import torch
+        torch = pytest.importorskip("torch")
 
         seen = {}
 

@@ -54,6 +54,7 @@ needs_export = pytest.mark.skipif(
 
 def _outputs(boxes_cxcywh, class_scores):
     """DETR-shaped outputs: normalised boxes and per-class probabilities."""
+    pytest.importorskip("torch")
     scores = np.asarray([class_scores], dtype=np.float32)
     return {
         "logits": np.log(np.clip(scores, 1e-9, None)),
@@ -111,6 +112,7 @@ class TestStaticMaskLengths:
     def test_the_library_is_restored_on_exit(self):
         # A patch that leaked would alter every model loaded afterwards in the
         # same process -- including the live detector.
+        pytest.importorskip("torch")
         masking = pytest.importorskip("transformers.masking_utils")
         original = masking.sdpa_mask
         registry = dict(getattr(masking, "ALL_MASK_ATTENTION_FUNCTIONS", {}))
@@ -123,6 +125,7 @@ class TestStaticMaskLengths:
             assert masking.ALL_MASK_ATTENTION_FUNCTIONS[key] is function
 
     def test_the_library_is_restored_even_if_export_raises(self):
+        pytest.importorskip("torch")
         masking = pytest.importorskip("transformers.masking_utils")
         original = masking.sdpa_mask
         with pytest.raises(RuntimeError):
@@ -158,6 +161,8 @@ class TestStaticMaskLengths:
 class TestExportAgainstRealWeights:
     @pytest.fixture(scope="class")
     def exported(self, tmp_path_factory):
+        pytest.importorskip("torch")
+        pytest.importorskip("transformers")
         from perception.detection.export import export_to_onnx, load_detr_style
 
         model, processor = load_detr_style(YOLOS)
@@ -174,7 +179,7 @@ class TestExportAgainstRealWeights:
 
     def test_the_export_reproduces_the_model(self, exported):
         import onnxruntime as ort
-        import torch
+        torch = pytest.importorskip("torch")
 
         model, path = exported
         x = np.random.default_rng(0).standard_normal((1, 3, 320, 320)).astype(np.float32)

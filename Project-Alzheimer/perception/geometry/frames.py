@@ -104,9 +104,15 @@ def rotation_angle_deg(rotation_a, rotation_b) -> float:
     a = np.asarray(rotation_a, dtype=float).reshape(3, 3)
     b = np.asarray(rotation_b, dtype=float).reshape(3, 3)
     relative = a @ b.T
-    # Clip guards against a trace of 3 + 1e-16 producing a NaN from arccos.
+    # The skew part retains small angles even when the trace rounds to 3.
+    twice_sine_axis = [
+        relative[2, 1] - relative[1, 2],
+        relative[0, 2] - relative[2, 0],
+        relative[1, 0] - relative[0, 1],
+    ]
+    sine = np.linalg.norm(twice_sine_axis) / 2.0
     cosine = (float(np.trace(relative)) - 1.0) / 2.0
-    return float(np.degrees(np.arccos(np.clip(cosine, -1.0, 1.0))))
+    return float(np.degrees(np.arctan2(sine, cosine)))
 
 
 def elevation_deg(direction) -> float:

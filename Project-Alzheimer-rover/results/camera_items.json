@@ -1,0 +1,432 @@
+{
+  "image_width": 3840,
+  "seed": 0,
+  "summary": {
+    "glasses": {
+      "views": 48,
+      "recognised": 7,
+      "false_boxes": 0,
+      "scenes": 12,
+      "located": 1,
+      "wrong_positions": 0,
+      "median_error_cm": 0.7
+    },
+    "keys": {
+      "views": 47,
+      "recognised": 0,
+      "false_boxes": 0,
+      "scenes": 12,
+      "located": 0,
+      "wrong_positions": 0,
+      "median_error_cm": null
+    },
+    "remote": {
+      "views": 46,
+      "recognised": 27,
+      "false_boxes": 19,
+      "scenes": 12,
+      "located": 9,
+      "wrong_positions": 5,
+      "median_error_cm": 0.1
+    },
+    "phone": {
+      "views": 46,
+      "recognised": 12,
+      "false_boxes": 18,
+      "scenes": 12,
+      "located": 3,
+      "wrong_positions": 3,
+      "median_error_cm": 0.2
+    }
+  },
+  "items": [
+    {
+      "scene": 0,
+      "item": "glasses",
+      "surface": "coffee_table",
+      "answers": []
+    },
+    {
+      "scene": 0,
+      "item": "keys",
+      "surface": "dining_table",
+      "answers": []
+    },
+    {
+      "scene": 0,
+      "item": "remote",
+      "surface": "sideboard",
+      "answers": [
+        {
+          "floor_plan_error_cm": 0.2,
+          "surface_assumed": false
+        }
+      ]
+    },
+    {
+      "scene": 0,
+      "item": "phone",
+      "surface": "kitchen_counter",
+      "answers": [
+        {
+          "floor_plan_error_cm": 392.8,
+          "surface_assumed": false
+        }
+      ]
+    },
+    {
+      "scene": 1,
+      "item": "glasses",
+      "surface": "dining_table",
+      "answers": []
+    },
+    {
+      "scene": 1,
+      "item": "keys",
+      "surface": "sideboard",
+      "answers": []
+    },
+    {
+      "scene": 1,
+      "item": "remote",
+      "surface": "kitchen_counter",
+      "answers": []
+    },
+    {
+      "scene": 1,
+      "item": "phone",
+      "surface": "coffee_table",
+      "answers": [
+        {
+          "floor_plan_error_cm": 0.2,
+          "surface_assumed": false
+        },
+        {
+          "floor_plan_error_cm": 177.4,
+          "surface_assumed": false
+        }
+      ]
+    },
+    {
+      "scene": 2,
+      "item": "glasses",
+      "surface": "sideboard",
+      "answers": [
+        {
+          "floor_plan_error_cm": 0.7,
+          "surface_assumed": false
+        }
+      ]
+    },
+    {
+      "scene": 2,
+      "item": "keys",
+      "surface": "kitchen_counter",
+      "answers": []
+    },
+    {
+      "scene": 2,
+      "item": "remote",
+      "surface": "coffee_table",
+      "answers": [
+        {
+          "floor_plan_error_cm": 225.9,
+          "surface_assumed": false
+        },
+        {
+          "floor_plan_error_cm": 0.1,
+          "surface_assumed": false
+        }
+      ]
+    },
+    {
+      "scene": 2,
+      "item": "phone",
+      "surface": "dining_table",
+      "answers": []
+    },
+    {
+      "scene": 3,
+      "item": "glasses",
+      "surface": "kitchen_counter",
+      "answers": []
+    },
+    {
+      "scene": 3,
+      "item": "keys",
+      "surface": "coffee_table",
+      "answers": []
+    },
+    {
+      "scene": 3,
+      "item": "remote",
+      "surface": "dining_table",
+      "answers": [
+        {
+          "floor_plan_error_cm": 164.2,
+          "surface_assumed": false
+        },
+        {
+          "floor_plan_error_cm": 0.2,
+          "surface_assumed": false
+        }
+      ]
+    },
+    {
+      "scene": 3,
+      "item": "phone",
+      "surface": "sideboard",
+      "answers": []
+    },
+    {
+      "scene": 4,
+      "item": "glasses",
+      "surface": "coffee_table",
+      "answers": []
+    },
+    {
+      "scene": 4,
+      "item": "keys",
+      "surface": "dining_table",
+      "answers": []
+    },
+    {
+      "scene": 4,
+      "item": "remote",
+      "surface": "sideboard",
+      "answers": [
+        {
+          "floor_plan_error_cm": 0.1,
+          "surface_assumed": false
+        }
+      ]
+    },
+    {
+      "scene": 4,
+      "item": "phone",
+      "surface": "kitchen_counter",
+      "answers": [
+        {
+          "floor_plan_error_cm": 456.3,
+          "surface_assumed": false
+        }
+      ]
+    },
+    {
+      "scene": 5,
+      "item": "glasses",
+      "surface": "dining_table",
+      "answers": []
+    },
+    {
+      "scene": 5,
+      "item": "keys",
+      "surface": "sideboard",
+      "answers": []
+    },
+    {
+      "scene": 5,
+      "item": "remote",
+      "surface": "kitchen_counter",
+      "answers": [
+        {
+          "floor_plan_error_cm": 418.3,
+          "surface_assumed": false
+        }
+      ]
+    },
+    {
+      "scene": 5,
+      "item": "phone",
+      "surface": "coffee_table",
+      "answers": [
+        {
+          "floor_plan_error_cm": 0.3,
+          "surface_assumed": false
+        }
+      ]
+    },
+    {
+      "scene": 6,
+      "item": "glasses",
+      "surface": "sideboard",
+      "answers": []
+    },
+    {
+      "scene": 6,
+      "item": "keys",
+      "surface": "kitchen_counter",
+      "answers": []
+    },
+    {
+      "scene": 6,
+      "item": "remote",
+      "surface": "coffee_table",
+      "answers": [
+        {
+          "floor_plan_error_cm": 0.1,
+          "surface_assumed": false
+        }
+      ]
+    },
+    {
+      "scene": 6,
+      "item": "phone",
+      "surface": "dining_table",
+      "answers": [
+        {
+          "floor_plan_error_cm": 0.2,
+          "surface_assumed": false
+        }
+      ]
+    },
+    {
+      "scene": 7,
+      "item": "glasses",
+      "surface": "kitchen_counter",
+      "answers": []
+    },
+    {
+      "scene": 7,
+      "item": "keys",
+      "surface": "coffee_table",
+      "answers": []
+    },
+    {
+      "scene": 7,
+      "item": "remote",
+      "surface": "dining_table",
+      "answers": [
+        {
+          "floor_plan_error_cm": 0.2,
+          "surface_assumed": false
+        },
+        {
+          "floor_plan_error_cm": 206.3,
+          "surface_assumed": false
+        }
+      ]
+    },
+    {
+      "scene": 7,
+      "item": "phone",
+      "surface": "sideboard",
+      "answers": []
+    },
+    {
+      "scene": 8,
+      "item": "glasses",
+      "surface": "coffee_table",
+      "answers": []
+    },
+    {
+      "scene": 8,
+      "item": "keys",
+      "surface": "dining_table",
+      "answers": []
+    },
+    {
+      "scene": 8,
+      "item": "remote",
+      "surface": "sideboard",
+      "answers": [
+        {
+          "floor_plan_error_cm": 0.3,
+          "surface_assumed": false
+        }
+      ]
+    },
+    {
+      "scene": 8,
+      "item": "phone",
+      "surface": "kitchen_counter",
+      "answers": []
+    },
+    {
+      "scene": 9,
+      "item": "glasses",
+      "surface": "dining_table",
+      "answers": []
+    },
+    {
+      "scene": 9,
+      "item": "keys",
+      "surface": "sideboard",
+      "answers": []
+    },
+    {
+      "scene": 9,
+      "item": "remote",
+      "surface": "kitchen_counter",
+      "answers": []
+    },
+    {
+      "scene": 9,
+      "item": "phone",
+      "surface": "coffee_table",
+      "answers": []
+    },
+    {
+      "scene": 10,
+      "item": "glasses",
+      "surface": "sideboard",
+      "answers": []
+    },
+    {
+      "scene": 10,
+      "item": "keys",
+      "surface": "kitchen_counter",
+      "answers": []
+    },
+    {
+      "scene": 10,
+      "item": "remote",
+      "surface": "coffee_table",
+      "answers": [
+        {
+          "floor_plan_error_cm": 0.1,
+          "surface_assumed": false
+        }
+      ]
+    },
+    {
+      "scene": 10,
+      "item": "phone",
+      "surface": "dining_table",
+      "answers": []
+    },
+    {
+      "scene": 11,
+      "item": "glasses",
+      "surface": "kitchen_counter",
+      "answers": []
+    },
+    {
+      "scene": 11,
+      "item": "keys",
+      "surface": "coffee_table",
+      "answers": []
+    },
+    {
+      "scene": 11,
+      "item": "remote",
+      "surface": "dining_table",
+      "answers": [
+        {
+          "floor_plan_error_cm": 265.1,
+          "surface_assumed": false
+        },
+        {
+          "floor_plan_error_cm": 0.0,
+          "surface_assumed": false
+        }
+      ]
+    },
+    {
+      "scene": 11,
+      "item": "phone",
+      "surface": "sideboard",
+      "answers": []
+    }
+  ]
+}

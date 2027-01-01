@@ -1,0 +1,348 @@
+"""Drive the simulated MentorPi to a Recall search area through Nav2, and score it.
+
+The stand-off spot comes from the same planner as the kinematic simulator
+(rover.planner via Mission.plan), from where the robot *believes* it is
+(AMCL). Nav2 then plans and drives with its own costmaps and controller.
+Scoring uses Gazebo's ground-truth pose, which the robot never sees.
+
+    python3 recall_trip.py --centre 1.2 3.1 --surface coffee_table [--item remote_tv]
+    python3 recall_trip.py --route route_room.json --repeat 3 --json ../results/sim_route.json
+
+Prints one JSON object per trip. Each trip starts where the last one ended.
+Runs inside ROS 2 Jazzy (WSL), with run_sim.sh up.
+"""
+import argparse
+import json
+import math
+import os
+import sys
+import threading
+import time
+from collections import deque
+
+import rclpy
+from geometry_msgs.msg import PoseStamped, PoseWithCovarianceStamped
+from nav2_simple_commander.robot_navigator import BasicNavigator, TaskResult
+from nav_msgs.msg import Odometry
+from rclpy.executors import ExternalShutdownException, SingleThreadedExecutor
+from rclpy.node import Node
+from rclpy.parameter import Parameter
+from rclpy.qos import qos_profile_sensor_data
+from rclpy.time import Time
+from sensor_msgs.msg import LaserScan
+from tf2_ros import Buffer, TransformException, TransformListener
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from rover import Mission, MissionConfig, StandoffPolicy, load_room  # noqa: E402
+from rover.localization import LocalizationPolicy, ScanMap, localized_globally  # noqa: E402
+
+SCAN_MAP = os.path.join(os.path.dirname(os.path.abspath(__file__)), "build", "room_scan_map.yaml")
+
+CORRECT_DISTANCE_M = 1.0
+CORRECT_BEARING_DEG = 30.0
+# Half the robot's width is 0.085 m: with its centre this close to a wall or
+# to furniture, it is touching.
+CONTACT_CENTRE_M = 0.095
+# Give up once the lidar has disagreed with the map for this long. One bad scan
+# is not enough: 1-3% of scans from a good pose fail the check
+# (results/LOCALIZATION_CHECK.md).
+LOST_AFTER_S = 0.5
+
+
+def yaw_of(q):
+    return math.atan2(2 * (q.w * q.z + q.x * q.y), 1 - 2 * (q.y * q.y + q.z * q.z))
+
+
+def angle_deg(a):
+    return abs(math.degrees(math.remainder(a, math.tau)))
+
+
+class Observer:
+    """The true pose, and the robot's own estimate at the same instant.
+
+    Runs on its own node and thread. Sharing the navigator's spin loop left a
+    backlog of transforms, so an old estimate was compared with a new truth.
+    /odom_exact is Gazebo's exact pose in world coordinates; no Nav2 node
+    subscribes to it.
+    """
+
+    def __init__(self):
+        self.node = Node("trip_observer", parameter_overrides=[
+            Parameter("use_sim_time", Parameter.Type.BOOL, True)])
+        self.stamp, self.truth, self.path_length = None, None, 0.0
+        self.room, self.clearance = load_room(), math.inf
+        self._history = deque(maxlen=60)
+        self.buffer = Buffer()
+        self._listener = TransformListener(self.buffer, self.node)
+        self.node.create_subscription(Odometry, "/odom_exact", self._truth, 10)
+        self._scans = deque(maxlen=20)
+        self.scan_map = ScanMap.load(SCAN_MAP)
+        self.node.create_subscription(LaserScan, "/scan", lambda m: self._scans.append(m), qos_profile_sensor_data)
+        self._initial = self.node.create_publisher(PoseWithCovarianceStamped, "/initialpose", 1)
+        self._executor = SingleThreadedExecutor()
+        self._executor.add_node(self.node)
+        self._thread = threading.Thread(target=self._spin, daemon=True)
+        self._thread.start()
+
+    def close(self):
+        """Stop the thread before ROS shuts down; otherwise the process aborts on exit."""
+        self._executor.shutdown()
+        self._thread.join(timeout=5)
+        self.node.destroy_node()
+
+    def _spin(self):
+        try:
+            self._executor.spin()
+        except (ExternalShutdownException, RuntimeError):
+            pass
+
+    def _truth(self, msg):
+        p = msg.pose.pose
+        pose = (p.position.x, p.position.y, yaw_of(p.orientation))
+        if self.truth is not None:
+            self.path_length += math.dist(pose[:2], self.truth[:2])
+        x, y = pose[:2]
+        self.clearance = min(self.clearance, x, y, self.room.width_m - x, self.room.depth_m - y,
+                             *(float(f.distance(x, y)) for f in self.room.furniture))
+        self.stamp, self.truth = Time.from_msg(msg.header.stamp), pose
+        self._history.append((self.stamp, pose))
+
+    def matched(self):
+        """(stamp, truth, estimate) at the newest instant both are known, or None."""
+        for stamp, truth in reversed(list(self._history)):
+            try:
+                t = self.buffer.lookup_transform("map", "base_link", stamp).transform
+            except TransformException:
+                continue
+            return stamp, truth, (t.translation.x, t.translation.y, yaw_of(t.rotation))
+        return None
+
+    def scan_agreement(self, since_ns=0):
+        """(stamp in ns, fit of the newest usable scan at the robot's own estimate, best fit elsewhere).
+
+        Uses only what the real robot has: its lidar, its map and its belief.
+        None until a scan at or after ``since_ns`` can be placed on the map.
+        """
+        for scan in reversed(list(self._scans)):
+            stamp = Time.from_msg(scan.header.stamp)
+            if stamp.nanoseconds < since_ns:
+                return None
+            try:
+                t = self.buffer.lookup_transform("map", scan.header.frame_id, stamp).transform
+            except TransformException:
+                continue
+            pose = (t.translation.x, t.translation.y, yaw_of(t.rotation))
+            scan_args = (scan.ranges, scan.angle_min, scan.angle_increment, pose)
+            limits = {"range_min": scan.range_min, "range_max": scan.range_max,
+                      "tolerance_m": LocalizationPolicy().tolerance_m}
+            return (stamp.nanoseconds, self.scan_map.agreement(*scan_args, **limits),
+                    self.scan_map.better_elsewhere(*scan_args, **limits))
+        return None
+
+    def scan_agreement_after(self, nanoseconds, timeout_s=60.0):
+        end = time.monotonic() + timeout_s
+        while time.monotonic() < end:
+            result = self.scan_agreement(nanoseconds)
+            if result is not None:
+                return result[1:]
+            time.sleep(0.05)
+        raise RuntimeError("no usable lidar scan: is the simulation still running?")
+
+    def mislead(self, dx, dy, dyaw):
+        """Fault injection: tell AMCL, confidently, that the robot is somewhere else."""
+        _, (x, y, yaw), _ = self.matched()
+        msg = PoseWithCovarianceStamped()
+        msg.header.frame_id = "map"
+        msg.header.stamp = self.stamp.to_msg()
+        msg.pose.pose.position.x, msg.pose.pose.position.y = x + dx, y + dy
+        msg.pose.pose.orientation.z = math.sin((yaw + dyaw) / 2)
+        msg.pose.pose.orientation.w = math.cos((yaw + dyaw) / 2)
+        msg.pose.covariance[0] = msg.pose.covariance[7] = msg.pose.covariance[35] = 0.01
+        self._initial.publish(msg)
+        self.matched_after(self.stamp.nanoseconds + 10**9)
+
+    def matched_after(self, nanoseconds, timeout_s=60.0):
+        """The first matched pair at or after a simulated time."""
+        end = time.monotonic() + timeout_s
+        while time.monotonic() < end:
+            pair = self.matched()
+            if pair is not None and pair[0].nanoseconds >= nanoseconds:
+                return pair
+            time.sleep(0.05)
+        raise RuntimeError("the pose stream stopped: is the simulation still running?")
+
+def spin_until(node, predicate, timeout_s):
+    end = time.monotonic() + timeout_s
+    while not predicate() and time.monotonic() < end:
+        rclpy.spin_once(node, timeout_sec=0.1)
+    return predicate()
+
+
+def connect():
+    """A navigator on simulated time, with ground truth and the robot's estimate flowing."""
+    navigator = BasicNavigator()
+    # Durations are simulated seconds, the same unit as the kinematic simulator.
+    navigator.set_parameters([Parameter("use_sim_time", Parameter.Type.BOOL, True)])
+    observer = Observer()
+    # Discovery in a fresh process can take well over 15 s on a loaded laptop.
+    if not spin_until(navigator, lambda: navigator.get_clock().now().nanoseconds > 0, 60.0):
+        raise RuntimeError("no /clock: is the simulation running?")
+    # Not localizer="amcl": that path re-publishes the commander's default
+    # (0, 0) initial pose until /amcl_pose arrives, overriding AMCL's own
+    # configured start pose (make_nav2_params.py).
+    navigator.waitUntilNav2Active(localizer="map_server")
+    if not spin_until(navigator, lambda: observer.matched() is not None, 60.0):
+        raise RuntimeError(f"no pose: truth={observer.truth}, no map -> base_link estimate")
+    return navigator, observer
+
+
+def trip(navigator, observer, centre, *, surface=None, item="item", radius=0.20, standoff=None, timeout_s=600.0):
+    """Drive to one search area; return the scored report as a dict."""
+    centre = (float(centre[0]), float(centre[1]))
+    area = {"item_id": item, "centre_xy": centre, "radius_m": radius,
+            "surface_name": surface, "age_seconds": 0.0, "surface_assumed": False}
+    base = {"item": item, "surface": surface, "centre": list(centre)}
+    policy = LocalizationPolicy()
+    fit, elsewhere = observer.scan_agreement_after(observer.stamp.nanoseconds)
+    if not localized_globally(fit, elsewhere, policy):
+        # A robot that does not know where it is must not start driving.
+        return {**base, "status": "lost", "moved": False, "correct": False,
+                "scan_agreement": round(fit.fraction, 3), "best_elsewhere": round(elsewhere.fraction, 3),
+                "reason": "the lidar does not fit the map here, or fits clearly better elsewhere"}
+    policy_for_goal = StandoffPolicy(min_standoff_m=standoff) if standoff else StandoffPolicy()
+    planned = Mission(load_room(), MissionConfig(standoff=policy_for_goal)).plan(area, observer.matched()[2][:2], with_path=False)
+    if not isinstance(planned, tuple):
+        return {**base, "status": "refused", "correct": False, "reason": planned.reason}
+    goal = planned[0]
+
+    target = PoseStamped()
+    target.header.frame_id = "map"
+    target.header.stamp = navigator.get_clock().now().to_msg()
+    target.pose.position.x, target.pose.position.y = goal.xy
+    target.pose.orientation.z = math.sin(goal.yaw_rad / 2)
+    target.pose.orientation.w = math.cos(goal.yaw_rad / 2)
+
+    started, start_truth = observer.stamp, observer.truth
+    path_before = observer.path_length
+    if not navigator.goToPose(target):
+        return {**base, "status": "rejected", "correct": False}
+    deadline = time.monotonic() + timeout_s
+    observer.clearance = math.inf
+    cancelled = collided = lost = False
+    checked, doubt_since = started.nanoseconds, None
+    while not navigator.isTaskComplete():
+        collided = collided or observer.clearance <= CONTACT_CENTRE_M
+        latest = observer.scan_agreement(checked + 1)
+        if latest is not None:
+            checked, fit, elsewhere = latest
+            if localized_globally(fit, elsewhere, policy):
+                doubt_since = None
+            else:
+                doubt_since = checked if doubt_since is None else doubt_since
+                lost = lost or checked - doubt_since >= LOST_AFTER_S * 1e9
+        if not cancelled and (collided or lost or time.monotonic() > deadline):
+            navigator.cancelTask()
+            cancelled = True
+    outcome = navigator.getResult()
+    # Nav2 declares arrival while still rolling: note that instant, then score
+    # the pose the robot settles in one simulated second later.
+    finished = observer.stamp
+    _, at_arrival, believed = observer.matched_after(finished.nanoseconds)
+    settled = observer.matched_after(finished.nanoseconds + 10**9)
+    duration = (finished - started).nanoseconds / 1e9
+    path_length = observer.path_length - path_before
+    _, (tx, ty, tyaw), (ex, ey, eyaw) = settled
+    if not lost:
+        fit, elsewhere = observer.scan_agreement_after(settled[0].nanoseconds)
+    item_bearing = math.atan2(centre[1] - ty, centre[0] - tx)
+    distance_to_item = math.dist((tx, ty), centre)
+    bearing_error = angle_deg(item_bearing - tyaw)
+    status = {TaskResult.SUCCEEDED: "arrived", TaskResult.CANCELED: "cancelled",
+              TaskResult.FAILED: "failed"}.get(outcome, str(outcome))
+    # Nav2 succeeds on the robot's own estimate. If the lidar does not fit the map
+    # there, the robot is lost and must not say "around here".
+    nav2_status = status
+    if collided:
+        status = "collided"
+    elif lost or (status == "arrived" and not localized_globally(fit, elsewhere, policy)):
+        status = "lost"
+    return {
+        **base,
+        "status": status,
+        "nav2_status": nav2_status,
+        "closest_approach_m": round(observer.clearance, 3),
+        "scan_agreement": round(fit.fraction, 3),
+        "best_elsewhere": round(elsewhere.fraction, 3),
+        "near_item": distance_to_item <= CORRECT_DISTANCE_M and bearing_error <= CORRECT_BEARING_DEG,
+        "correct": status == "arrived" and distance_to_item <= CORRECT_DISTANCE_M
+                   and bearing_error <= CORRECT_BEARING_DEG,
+        "sim_duration_s": round(duration, 2),
+        "path_length_m": round(path_length, 3),
+        "start_truth": [round(v, 3) for v in start_truth],
+        "goal": [round(goal.xy[0], 3), round(goal.xy[1], 3), round(goal.yaw_rad, 3)],
+        "end_truth": [round(tx, 3), round(ty, 3), round(tyaw, 3)],
+        "end_estimate": [round(ex, 3), round(ey, 3), round(eyaw, 3)],
+        "arrival_localization_error_m": round(math.dist(at_arrival[:2], believed[:2]), 3),
+        "rolled_after_arrival_m": round(math.dist(at_arrival[:2], (tx, ty)), 3),
+        "goal_position_error_m": round(math.dist((tx, ty), goal.xy), 3),
+        "goal_heading_error_deg": round(angle_deg(tyaw - goal.yaw_rad), 2),
+        "localization_error_m": round(math.dist((tx, ty), (ex, ey)), 3),
+        "localization_heading_error_deg": round(angle_deg(tyaw - eyaw), 2),
+        "distance_to_item_m": round(distance_to_item, 3),
+        "bearing_to_item_error_deg": round(bearing_error, 2),
+    }
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    target = parser.add_mutually_exclusive_group(required=True)
+    target.add_argument("--centre", nargs=2, type=float, metavar=("X", "Y"))
+    target.add_argument("--route", help="JSON list of {centre, surface, item} stops, driven in order")
+    parser.add_argument("--radius", type=float, default=0.20)
+    parser.add_argument("--standoff", type=float, help="stop at least this far from the centre (large floor items)")
+    parser.add_argument("--surface", default=None)
+    parser.add_argument("--item", default="item")
+    parser.add_argument("--repeat", type=int, default=1, help="drive the route this many times")
+    parser.add_argument("--timeout", type=float, default=600.0, help="wall-clock seconds per trip")
+    parser.add_argument("--mislead", nargs=3, type=float, metavar=("DX", "DY", "DYAW_DEG"),
+                        help="fault test: shift the robot's belief by this much before every trip")
+    parser.add_argument("--json", help="also write all reports to this file")
+    args = parser.parse_args()
+    if args.route:
+        with open(args.route) as stream:
+            stops = json.load(stream) * args.repeat
+    else:
+        stops = [{"centre": args.centre, "surface": args.surface, "item": args.item}]
+
+    rclpy.init()
+    navigator = observer = None
+    reports = []
+    try:
+        navigator, observer = connect()
+        for stop in stops:
+            if args.mislead:
+                dx, dy, dyaw = args.mislead
+                observer.mislead(dx, dy, math.radians(dyaw))
+            report = trip(navigator, observer, stop["centre"], surface=stop.get("surface"),
+                          item=stop.get("item", "item"), radius=args.radius, standoff=args.standoff,
+                          timeout_s=args.timeout)
+            reports.append(report)
+            print(json.dumps(report), flush=True)
+    except RuntimeError as error:
+        print(json.dumps({"status": "error", "reason": str(error)}), flush=True)
+        return 2
+    finally:
+        if args.json:
+            with open(args.json, "w") as stream:
+                json.dump(reports, stream, indent=2)
+        if observer is not None:
+            observer.close()
+        if navigator is not None:
+            navigator.destroy_node()
+        if rclpy.ok():
+            rclpy.shutdown()
+    return 0 if reports and all(r["correct"] for r in reports) else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

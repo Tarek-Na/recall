@@ -10,12 +10,14 @@ from __future__ import annotations
 
 import threading
 import time
+from unittest.mock import Mock
 
 import numpy as np
 import pytest
 
 cv2 = pytest.importorskip("cv2")
 
+import perception.run as server  # noqa: E402
 from perception.clock import ManualClock  # noqa: E402
 from perception.config import ItemConfig, RoomConfig, RuntimeConfig  # noqa: E402
 from perception.detection import MockDetector, SceneObject  # noqa: E402
@@ -124,6 +126,39 @@ class TestPipeline:
         assert "I can see a pair of glasses on the dining table right now, but I can't tell whose." \
             in glasses.describe()
         assert report.unidentified_tracks == 1 and len(report.cameras_used) == 4
+
+    @pytest.mark.parametrize("first_size", [0.15, 0.6])
+    def test_size_check_keeps_a_whole_item_bound_when_partly_hidden(self, pinhole_room, first_size):
+        room = pinhole_room
+        config = _config(room)
+        config.items = [ItemConfig("case", "suitcase", "my suitcase", unique_in_home=True,
+                                   size_m=(0.6, 0.4, 0.2))]
+        position = room.point_on("coffee_table", 0.5, 0.5)
+        obj = SceneObject("case", "suitcase", position, size_m=first_size)
+        detector = MockDetector(cameras=room.cameras, objects=[obj], perfect=True)
+        clock = ManualClock(START)
+        store = ItemStore(clock=clock)
+        pipeline = PerceptionPipeline.from_config(config, detector, store)
+        frames = self._frames(room)
+        for _ in range(6):
+            pipeline.step(frames, clock.now())
+            clock.advance(1.0)
+        if first_size == 0.15:
+            assert store.where_is("case").status == "unknown"
+            assert not pipeline.tracker.reportable_tracks
+            return
+
+        track = pipeline.tracker.track_for_item("case")
+        assert track is not None and store.where_is("case").status == "visible"
+        largest = track.largest_view_m
+        detector.set_objects([SceneObject("case", "suitcase", position, size_m=0.15)])
+        for _ in range(6):
+            report = pipeline.step(frames, clock.now())
+            assert "case disappeared" not in report.events
+            assert pipeline.tracker.track_for_item("case") is track
+            clock.advance(1.0)
+        assert track.largest_view_m == largest
+        assert store.where_is("case").status == "visible"
 
     def test_objects_that_leave_are_recorded_as_gone(self, pinhole_room):
         clock = ManualClock(START)
@@ -437,6 +472,48 @@ class TestRuntime:
         assert runtime.run(sweeps=3, sleep=clock.advance) == 3
         assert len(calls) == 3 and "sweep failed" in caplog.text
 
+    def test_an_all_skipped_sweep_resets_consecutive_failures(self, pinhole_room):
+        clock = ManualClock(START)
+        runtime, _ = self._runtime(pinhole_room, clock, dict.fromkeys(pinhole_room.cameras),
+                                   max_consecutive_failures=3)
+        try:
+            offline = runtime.sweep()
+            assert not offline.cameras_used
+            assert set(offline.cameras_skipped) == set(pinhole_room.cameras)
+            failure = OSError("database locked")
+            runtime.sweep = Mock(side_effect=[failure, failure, offline, failure, failure])
+            assert runtime.run(sweeps=5, sleep=clock.advance) == 5
+            assert runtime.sweep.call_count == 5
+        finally:
+            runtime.close()
+
+    def test_consecutive_failures_raise_with_the_last_cause(self, pinhole_room, caplog):
+        clock = ManualClock(START)
+        runtime, _ = self._runtime(pinhole_room, clock, {}, max_consecutive_failures=3)
+        last = OSError("disk full")
+        runtime.sweep = Mock(side_effect=[OSError("locked"), OSError("locked"), last])
+        try:
+            with pytest.raises(server.SweepFailure) as raised:
+                runtime.run(sweeps=4, sleep=clock.advance)
+            assert runtime.sweep.call_count == 3
+            assert raised.value.__cause__ is last
+            assert any(record.levelname == "ERROR" and "3" in record.getMessage()
+                       and "disk full" in record.getMessage() for record in caplog.records)
+        finally:
+            runtime.close()
+
+    def test_failure_limit_defaults_and_round_trips(self):
+        assert RuntimeConfig.from_dict({}).max_consecutive_failures == 10
+        settings = RuntimeConfig(max_consecutive_failures=1)
+        assert RuntimeConfig.from_dict(settings.to_dict()).max_consecutive_failures == 1
+
+    @pytest.mark.parametrize("value", [0, -1, 1.5, "10", True])
+    def test_invalid_failure_limit_is_rejected_on_load(self, pinhole_room, value):
+        data = _config(pinhole_room).to_dict()
+        data["runtime"]["max_consecutive_failures"] = value
+        with pytest.raises(ValueError, match="max_consecutive_failures"):
+            RoomConfig.from_dict(data)
+
     def test_without_a_runtime_section_there_is_nothing_to_run(self, pinhole_room):
         config = _config(pinhole_room)
         config.runtime = None
@@ -445,6 +522,21 @@ class TestRuntime:
 
 
 class TestCommandLine:
+    def test_sweep_failure_exits_with_code_three_and_closes_runtime(self, tmp_path, pinhole_room, monkeypatch):
+        path = tmp_path / "room.json"
+        _config(pinhole_room, max_consecutive_failures=1).save(path)
+        clock = ManualClock(START)
+        sources = {name: _StillSource(None, clock) for name in pinhole_room.cameras}
+        detector = MockDetector(cameras=pinhole_room.cameras, objects=[], perfect=True)
+        runtime = build_runtime(RoomConfig.load(path), detector=detector,
+                                sources=sources, store=ItemStore(clock=clock), clock=clock)
+        runtime.sweep = Mock(side_effect=OSError("disk full"))
+        runtime.store.close = Mock(wraps=runtime.store.close)
+        monkeypatch.setattr(server, "build_runtime", lambda config, **kwargs: runtime)
+        assert main(["--config", str(path), "--sweeps", "1"]) == 3
+        assert all(source.closed for source in sources.values())
+        runtime.store.close.assert_called_once_with()
+
     def test_a_missing_configuration_exits_with_a_clear_code(self, tmp_path):
         assert main(["--config", str(tmp_path / "absent.json"), "--sweeps", "1"]) == 2
 

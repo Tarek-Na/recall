@@ -49,12 +49,14 @@ SYNONYMS: dict[str, tuple[str, ...]] = {
 _FIND_CUES = (
     "where", "find", "lost", "lose", "losing", "misplaced", "missing", "looking for", "look for",
     "seen", "see my", "put my", "left my", "need my", "get my", "bring my", "help me",
-    "locate", "gone", "can not find", "found",  # "found" only reaches here negated
+    "locate", "gone", "can not find", "found",
 )
 _ALL_CUES = ("everything", "all my things", "all my stuff", "what can you see", "all of my things")
 _CANCEL_CUES = ("found", "got it", "got them", "never mind", "nevermind", "forget it", "no need",
                 "it is ok", "it is okay", "it is fine")
 _NEGATIONS = {"not", "never", "no", "cannot"}
+_FOUND_QUESTIONS = ("have you found", "have we found", "have they found", "has anyone found",
+                    "has anybody found", "has someone found", "has somebody found")
 # Words left out when matching a display name ("your reading glasses").
 _FILLER = {"my", "your", "the", "a", "an", "of", "our", "his", "her"}
 
@@ -125,6 +127,8 @@ def _labels_named(tokens: list[str]) -> list[str]:
 def _is_cancel(tokens: list[str]) -> bool:
     for cue in _CANCEL_CUES:
         for start in _contains(tokens, cue):
+            if cue == "found" and _has_any(tokens[max(0, start - 2):start + 1], _FOUND_QUESTIONS):
+                continue
             before = set(tokens[max(0, start - 3):start])
             if not before & _NEGATIONS:
                 return True
@@ -145,7 +149,45 @@ def _aliases(item):
             yield phrase
 
 
-def _search_clause(tokens):
+def _item_labels(tokens, items):
+    labels = _labels_named(tokens)
+    for item in items:
+        if item["label"] not in labels and _has_any(tokens, _terms(item)):
+            labels.append(item["label"])
+    return labels
+
+
+def _clause_targets(tokens, items):
+    """Compare mentions at item level when a label covers several items."""
+    targets = {}
+    for label in _item_labels(tokens, items):
+        candidates = [item for item in items if item["label"] == label]
+        if len(candidates) > 1:
+            candidates = _narrow_by_name(tokens, candidates)
+        targets[label] = {item["item_id"] for item in candidates} or {None}
+    return targets
+
+
+def _search_clause(text, items):
+    tokens = normalise(text)
+    # Keep the boundary between a request and a report of a found item.
+    # Speech transcripts can omit punctuation between the two clauses.
+    if "found" in tokens:
+        parts = re.split(r"[.!?;,]+|(?:\b(?:and|but)\s+)?(?=\bi\s+(?:have\s+)?found\b|\bwhere\b)",
+                         text, flags=re.IGNORECASE)
+        clauses = [normalise(part) for part in parts]
+        reports = [clause for clause in clauses if "found" in clause and _is_cancel(clause)]
+        if reports:
+            remaining = [word for clause in clauses if clause not in reports for word in clause]
+            # A report about the requested item, or an unnamed "I found it",
+            # still cancels. Only drop reports about separately named items.
+            requested = _clause_targets(remaining, items)
+            reported = [_clause_targets(report, items) for report in reports]
+            if (requested and _has_any(remaining, _FIND_CUES) and all(reported)
+                    and all(not choices <= report.get(label, set())
+                            for label, choices in requested.items() for report in reported)):
+                tokens = remaining
+
     # A resolved search can be followed by a new, different request.
     for conjunction in ("but", "instead"):
         if conjunction in tokens:
@@ -180,11 +222,15 @@ def resolve(text: str, items: list[dict], picker=None, *, conversational=False) 
     ``items`` is ``ItemStore.items()``: dicts with ``item_id``, ``label`` and
     ``display_name``. ``picker``, if given, has ``pick(text) -> label | None``.
     """
-    tokens = _search_clause(normalise(text))
+    tokens = _search_clause(text, items)
     if not tokens or tokens in (["hmm"], ["um"], ["uh"]):
         return Intent(NOT_UNDERSTOOD, heard=text)
 
-    if (_is_cancel(tokens) or tokens[0] in {"cancel", "stop", "no", "not"}
+    if tokens[0] == "no" and _has_any(tokens[1:], _FIND_CUES):
+        tokens = tokens[1:]
+    if (_is_cancel(tokens) or tokens[0] == "stop" or "cancel" in tokens
+            or tokens[0] == "no"
+            or (tokens[0] == "not" and tokens[1:2] != ["sure"])
             or _has_any(tokens, ("do not find", "do not search", "do not look", "do not need",
                                  "do not want", "stop looking", "never mind"))):
         return Intent(CANCEL, heard=text)
@@ -196,11 +242,8 @@ def resolve(text: str, items: list[dict], picker=None, *, conversational=False) 
                                   if _has_any(tokens, _FIND_CUES)):
         return Intent(FIND_ALL, item_ids=tuple(item["item_id"] for item in items), heard=text)
 
-    labels = _labels_named(tokens)
+    labels = _item_labels(tokens, items)
     personal = [item for item in items if _has_any(tokens, _aliases(item))]
-    for item in items:
-        if item["label"] not in labels and _has_any(tokens, _terms(item)):
-            labels.append(item["label"])
     asking = _has_any(tokens, _FIND_CUES)
     bare = " ".join(w for w in tokens if w not in _FILLER | {"please"})
     named = any(bare in _terms(item) for item in items)

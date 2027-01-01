@@ -10,7 +10,8 @@ tests do, and a room that drifts between the two would make the figures
 describe something the tests never checked.
 """
 
+from .marker_view import PHONE_MARKER_ID, render_marker_view
 from .people import SimulatedPerson
 from .room import SyntheticRoom, default_room
 
-__all__ = ["SimulatedPerson", "SyntheticRoom", "default_room"]
+__all__ = ["PHONE_MARKER_ID", "SimulatedPerson", "SyntheticRoom", "default_room", "render_marker_view"]

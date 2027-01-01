@@ -1,6 +1,40 @@
+import pytest
+
 from assistant.assistant import Assistant
 from assistant.dialogue import Dialogue
-from conftest import multi_view
+from conftest import Home, multi_view
+
+
+@pytest.mark.parametrize("text", [
+    "no", "no thanks", "not now", "stop", "stop looking", "no, that's not it",
+])
+def test_refusal_discards_pending_confirmation(home, clock, text):
+    with home.reader() as db:
+        chat = Dialogue(Assistant(db), now=clock.now, confirm_all=True)
+        assert chat.handle("find my phone").intent.kind == "confirm"
+        assert chat.handle(text).intent.kind == "cancel"
+        assert chat.pending is None
+        assert not chat.handle("yes").statuses
+
+
+@pytest.mark.parametrize("confirm_all", [False, True])
+def test_rejection_with_new_request_replaces_pending_choice(tmp_path, clock, confirm_all):
+    home = Home(str(tmp_path / "items.sqlite"), clock, [
+        ("phone_mobile", "phone", "your phone"),
+        ("keys_house", "keys", "your house keys"),
+    ])
+    try:
+        with home.reader() as db:
+            chat = Dialogue(Assistant(db), now=clock.now, confirm_all=confirm_all)
+            assert chat.handle("my daughter will call me on the phone later").intent.kind == "confirm"
+            response = chat.handle("No, where are my keys?")
+            assert response.intent.kind == ("confirm" if confirm_all else "find")
+            assert response.intent.item_ids == ("keys_house",)
+            if confirm_all:
+                assert chat.handle("yes").intent.item_ids == ("keys_house",)
+            assert chat.pending is None
+    finally:
+        home.writer.close()
 
 
 def test_confirm_rechecks_current_position(home, clock):

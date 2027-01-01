@@ -6,15 +6,15 @@ import numpy as np
 import pytest
 
 from experiments.key_camera_layouts import layouts
-from experiments.key_tag_geometry import render
 from perception.clock import ManualClock
 from perception.config import RoomConfig
 from perception.detection.base import Detection
 from perception.detection.item_tags import configure_tags
 from perception.geometry.calibration import marker_corner_points
+from perception.geometry.camera import CameraIntrinsics
 from perception.geometry.tag_position import estimate_tag_centre
 from perception.run import build_runtime
-from perception.simulation import default_room
+from perception.simulation import default_room, render_marker_view as render
 from perception.storage import ItemStore
 
 
@@ -39,6 +39,34 @@ def test_unmarked_lookalike_cannot_inherit_tag_identity():
     detector = configure_tags(config(), Lookalike(), ["keys_front_door=49"], {})
     frame = np.full((720, 1280, 3), 145, np.uint8)
     assert detector.detect(frame, "cam", 1.) == []
+
+
+def test_small_tag_survives_a_larger_frame_without_resizing():
+    detector = configure_tags(config(), Lookalike(), ["phone_mobile=49"], {})
+    marker = cv2.aruco.generateImageMarker(detector.dictionary, 49, 18)
+    for width in (1280, 2560):
+        frame = np.full((720, width), 145, np.uint8)
+        frame[90:130, 90:130] = 255
+        frame[101:119, 101:119] = marker
+        found = [d for d in detector.detect(frame, "cam", 1.) if d.label == "phone"]
+        assert len(found) == 1
+        assert np.allclose(found[0].centroid_px, [109.5, 109.5], atol=1)
+
+
+def test_blurred_phone_marker_keeps_its_projected_position():
+    cfg = config()
+    detector = configure_tags(cfg, Lookalike(), ["phone_mobile=49"], {})
+    camera = cfg.cameras["cam_sw"]
+    lens = camera.intrinsics
+    camera = replace(camera, intrinsics=CameraIntrinsics.from_fov(
+        2560, 1440, lens.horizontal_fov_deg, distortion=lens.distortion))
+    point = default_room().point_on("dining_table", clearance_m=.015)
+    rng = np.random.default_rng(5)
+    frame = render(camera, point, .055, rng.uniform(0, 360), rng, 1.2, 1.)
+    found = [d for d in detector.detect(frame, camera.name, 1.) if d.label == "phone"]
+    assert len(found) == 1
+    expected, visible = camera.project_one(point)
+    assert visible and np.linalg.norm(found[0].centroid_px - expected) < 2.
 
 
 def test_one_camera_known_size_and_invalid_corners():

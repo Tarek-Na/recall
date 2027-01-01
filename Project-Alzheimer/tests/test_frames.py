@@ -144,6 +144,14 @@ class TestElevation:
 
 
 class TestRotationAngle:
+    @pytest.mark.parametrize("degrees", [1e-7, 1e-3, 90.0, 179.999, 180.0])
+    def test_relative_error_across_angle_range(self, degrees):
+        angle = np.radians(degrees)
+        cosine, sine = np.cos(angle), np.sin(angle)
+        about_x = np.array([[1.0, 0.0, 0.0], [0.0, cosine, -sine], [0.0, sine, cosine]])
+        recovered = rotation_angle_deg(about_x, np.eye(3))
+        assert abs(recovered - degrees) / degrees < 1e-6
+
     def test_identical_rotations_are_zero_degrees_apart(self):
         pose = Pose.look_at([1.0, 1.0, 2.0], [3.0, 3.0, 0.0])
         assert rotation_angle_deg(pose.R_cam_from_world, pose.R_cam_from_world) == pytest.approx(

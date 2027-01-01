@@ -847,6 +847,48 @@ def _track_at(point, *, n=4) -> Track:
     return track
 
 
+class TestItemSize:
+    def test_small_box_is_followed_but_only_reported_without_a_size(self, room):
+        box = scene_object(room, "toy", "suitcase", "coffee_table", 0.15)
+        detector = MockDetector(cameras=room.cameras, objects=[box], perfect=True)
+        tracker = ObjectTracker(estimator=room.estimator())
+        tracker.register_item("case", "suitcase", unique_in_home=True)
+        run_frames(tracker, detector, 6)
+        track = tracker.track_for_item("case")
+        assert track is not None and track.is_reportable
+
+        tracker.register_item("case", "suitcase", unique_in_home=True, size_m=(0.6, 0.4, 0.2))
+        run_frames(tracker, detector, 1, start=6)
+        assert tracker.tracks == [track] and track.too_small
+        assert track.item_id is None and track.identity_basis is None
+        assert not tracker.reportable_tracks
+
+    @pytest.mark.parametrize("with_toy", [False, True])
+    def test_only_the_suitcase_is_bound(self, room, with_toy):
+        objects = [scene_object(room, "case", "suitcase", "coffee_table", 0.6)]
+        if with_toy:
+            objects.append(scene_object(room, "toy", "suitcase", "kitchen_counter", 0.15))
+        detector = MockDetector(cameras=room.cameras, objects=objects, perfect=True)
+        tracker = ObjectTracker(estimator=room.estimator())
+        tracker.register_item("case", "suitcase", unique_in_home=True, size_m=(0.6, 0.4, 0.2))
+        run_frames(tracker, detector, 6)
+        track = tracker.track_for_item("case")
+        assert track is not None and track.identity_basis == "unique_in_home"
+        if with_toy:
+            nearest = min(objects, key=lambda obj: np.linalg.norm(track.position_world - obj.centre_world))
+            assert nearest.item_id == "case"
+        assert tracker.reportable_tracks == [track]
+
+    def test_appearance_overrides_size(self, room):
+        embedding = random_embedding(np.random.default_rng(3))
+        obj = scene_object(room, "case", "suitcase", "coffee_table", 0.15, embedding)
+        detector = MockDetector(cameras=room.cameras, objects=[obj], perfect=True)
+        tracker = ObjectTracker(estimator=room.estimator())
+        tracker.register_item("case", "suitcase", embedding, size_m=(0.6, 0.4, 0.2))
+        run_frames(tracker, detector, 8)
+        assert tracker.track_for_item("case").identity_basis == "appearance"
+
+
 class TestUniqueInHome:
     """Binding without appearance, on the installer's word that there is only one.
 
