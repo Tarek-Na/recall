@@ -227,8 +227,31 @@ furniture and from loose objects taller than the lidar; trips with no room for
 that are left out. Contact while the robot moves counts as the robot's contact.
 A person walking into a robot that is standing still is counted separately.
 
-**Results are not in yet.** The first runs let the person walk through suitcases
-and chairs, so they are not reported; corrected runs are under way. Known limits:
+**Simulation results** (`results/walking_person.json`). One run per trip with
+each setting, at one walking speed (0.6 m/s). We discarded the first runs because
+the person walked through suitcases and chairs. Those runs already covered
+rooms 8-15.
+
+| Same 33 walks | Reached the item | Robot hit the person while moving | Person walked into the waiting robot |
+|---|---:|---:|---:|
+| yield off | 10 (7/18, 3/15) | 23 (11, 12) | 0 |
+| yield on | 29 (16/18, 13/15) | 0 | 9 (5, 4) |
+
+The figures in brackets are for rooms 0-7 and 8-15, in that order. A trip ends
+when the moving robot hits the person, so the 23 runs with yield off stopped
+there. With yield on, the smallest gap to the person while the robot moved
+was 12.6 cm. No trip ended with an arrival at the wrong place.
+
+With yield on, the robot got stuck long after the last hold ended on four
+trips (room 1 laptop, room 3 suitcase, room 13 backpack, room 15 suitcase).
+The cause is unknown. Two walks tested little: the person completed no crossing
+with either setting (room 7 backpack and suitcase).
+
+With the person standing still, 54 of 61 trips were correct with the change,
+53 before. There was one contact each time: a shoe in room 1 with the change,
+a chair in room 3 before.
+
+Known limits:
 
 - Someone hidden behind an object is noticed only once they step out.
 - Standing still does not stop a person from walking into the robot.
