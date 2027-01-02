@@ -190,7 +190,7 @@ Settings were chosen on rooms 0-7. Rooms 8-15 were not used for that.
   not help.
 - The one contact left is with a chair (room 3). The closest pass to the person
   was 5 cm, on a trip where the robot got lost. **That is still too close.** The
-  person stands still here; nothing has been tested with one who moves.
+  person stands still in all of these trips.
 - One trip stopped 0.47 m from the chair, turned 30.5 degrees from it. The limit
   is 30, so it counts as a miss.
 - The camera's range and view are published figures, not checked for our kit, and
@@ -207,6 +207,33 @@ were not changed. Results are in `results/benchmark_drives.json`.
 `inflation_radius` to 0.24 in `make_nav2_params.py`. An earlier version of this
 section had 15 of 31 arriving. It chained trips, so ten were never driven, and
 used oversized boxes as the objects' solid shapes.
+
+### A person walking across the route
+
+The lidar guard treats everything as standing still, so the robot drove into a
+simulated person who walked across its path. The command watchdog now holds the
+robot still when the lidar sees something arrive in open space within 1 m, until
+2 s after the last such movement (`rover/movement.py`; `yield:=false` turns it
+off). It uses only the lidar and odometry.
+
+```bash
+bash run_drives.sh newrooms --walk on              # --yield off to compare
+python benchmark_drives.py score --scene newrooms --walk on
+```
+
+`prepare` also writes the walks. The person crosses the route four times at
+0.6 m/s (`--walk-speed`) and never reacts to the robot. They keep 30 cm from
+furniture and from loose objects taller than the lidar; trips with no room for
+that are left out. Contact while the robot moves counts as the robot's contact.
+A person walking into a robot that is standing still is counted separately.
+
+**Results are not in yet.** The first runs let the person walk through suitcases
+and chairs, so they are not reported; corrected runs are under way. Known limits:
+
+- Someone hidden behind an object is noticed only once they step out.
+- Standing still does not stop a person from walking into the robot.
+- A person already standing still is not recognised as a person.
+- The simulated person glides: their legs do not swing.
 
 ## Results so far (simulation only)
 
@@ -354,5 +381,6 @@ Each of these failed silently or misleadingly first:
   used here (`NavigateToPose`, AMCL, costmap filters) exist in both, but
   parameters should be re-checked against Humble before running on the robot.
 - The odometry drift sizes are assumptions, not MentorPi measurements.
-- People stand still, and only in the drives above. The person-blocking
-  behaviour is still only exercised in the kinematic simulator.
+- The robot does not recognise people. It reacts to movement near it, and a
+  person who stands still is an obstacle like any other. The kinematic
+  simulator's rule of waiting for a person within 0.5 m is not built in here.

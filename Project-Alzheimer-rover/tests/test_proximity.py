@@ -110,27 +110,49 @@ def test_closed_loop_narrow_gap():
     assert x > 1.5
 
 
-def test_watchdog_rechecks_held_command_without_resetting_silence():
+def _watchdog(yield_enabled=True):
+    from collections import deque
+    from rover.movement import MovementGuard
+
     # Exercise the callbacks with message doubles, as in the timing test.
     source = (Path(__file__).resolve().parents[1] / "sim" / "cmd_watchdog.py").read_text(encoding="utf-8")
 
     def twist():
         return SimpleNamespace(linear=SimpleNamespace(x=0, y=0), angular=SimpleNamespace(z=0))
 
-    space = dict(math=math, Node=object, Twist=twist, STOP=STOP, ProximityGuard=ProximityGuard)
-    exec(source[source.index("class Watchdog"):source.index("def main")], space)
-    node = space["CommandWatchdog"].__new__(space["CommandWatchdog"])
-    node.watchdog = space["Watchdog"]()
-    node.guard = ProximityGuard()
-    node.floor_guard = None
-    node.blocked = node.moving = False
-    node.pose = ZERO
     messages, warnings = [], []
-    node.publisher = SimpleNamespace(publish=messages.append)
-    node.get_logger = lambda: SimpleNamespace(warning=warnings.append)
     clock = SimpleNamespace(nanoseconds=0)
-    node.get_clock = lambda: SimpleNamespace(now=lambda: clock)
-    command = twist()
+
+    class Node:
+        def __init__(self, name):
+            pass
+
+        def declare_parameter(self, name, default):
+            values = {"floor_camera": False, "yield": yield_enabled}
+            return SimpleNamespace(value=values.get(name, default))
+
+        def create_publisher(self, *args):
+            return SimpleNamespace(publish=messages.append)
+
+        def create_subscription(self, *args):
+            pass
+
+        def get_clock(self):
+            return SimpleNamespace(now=lambda: clock)
+
+        def get_logger(self):
+            return SimpleNamespace(warning=warnings.append, info=warnings.append)
+
+    space = dict(math=math, Node=Node, Twist=twist, STOP=STOP, ProximityGuard=ProximityGuard,
+                 MovementGuard=MovementGuard, deque=deque, LaserScan=object, Odometry=object,
+                 qos_profile_sensor_data=object)
+    exec(source[source.index("class Watchdog"):source.index("def main")], space)
+    return space["CommandWatchdog"](), twist(), clock, messages, warnings
+
+
+def test_watchdog_rechecks_held_command_without_resetting_silence():
+    node, command, clock, messages, warnings = _watchdog()
+    node.pose = ZERO
     command.linear.x = 0.2
     node.watchdog.tick(0)
     node.on_command(command)
@@ -174,3 +196,51 @@ def test_watchdog_rechecks_held_command_without_resetting_silence():
     header.stamp.sec, header.stamp.nanosec = 1, 2000000
     node.on_odom(SimpleNamespace(header=header, pose=SimpleNamespace(pose=pose)))
     assert messages[-1].linear.x == 0
+
+
+@pytest.mark.parametrize("enabled", [True, False])
+def test_watchdog_yields_on_scan_and_resumes(enabled):
+    node, command, clock, messages, warnings = _watchdog(enabled)
+
+    def header(ms):
+        sec, ns = divmod(ms * 1000000, 1000000000)
+        return SimpleNamespace(stamp=SimpleNamespace(sec=sec, nanosec=ns))
+
+    def odom(ms, x=0):
+        clock.nanoseconds = max(clock.nanoseconds, ms * 1000000)
+        pose = SimpleNamespace(position=SimpleNamespace(x=x, y=0),
+                               orientation=SimpleNamespace(w=1, x=0, y=0, z=0))
+        node.on_odom(SimpleNamespace(header=header(ms), pose=SimpleNamespace(pose=pose)))
+
+    def lidar(ms, distance):
+        ranges = np.full(360, 3.)
+        ranges[:2] = distance
+        node.on_scan(SimpleNamespace(header=header(ms), ranges=ranges, angle_min=0,
+                                     angle_increment=math.tau / 360, range_min=0.1, range_max=8))
+
+    for ms in (0, 100):
+        odom(ms)
+        lidar(ms, 1.05)
+    command.linear.x = 0.2
+    node.on_command(command)
+    assert messages[-1].linear.x == 0.2
+    odom(400)
+    # Using this newer pose for the scan would leave only 5 cm of earlier clearance.
+    odom(420, 0.1)
+    lidar(400, 0.9)
+    assert messages[-1].linear.x == (0 if enabled else 0.2)
+    command.linear.x = 0
+    command.angular.z = 0.8
+    clock.nanoseconds = 450000000
+    node.on_command(command)
+    odom(440)
+    node.on_command(command)
+    assert messages[-1].angular.z == (0 if enabled else 0.8)
+    for ms in (800, 1200, 1600, 2000, 2399):
+        odom(ms)
+        lidar(ms, 0.9)
+        node.on_command(command)
+        assert messages[-1].angular.z == (0 if enabled else 0.8)
+    odom(2400)
+    assert messages[-1].angular.z == 0.8
+    assert warnings == (["movement hold started", "movement hold ended"] if enabled else [])

@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Generate the world, map and Nav2 parameters, then launch the simulation.
-#   bash Project-Alzheimer-rover/sim/run_sim.sh [gui:=true] [guard:=true|false] [floor_camera:=true|false] [x:=3.2 y:=2.4 yaw:=0.0]
+#   bash Project-Alzheimer-rover/sim/run_sim.sh [gui:=true] [guard:=true|false] [yield:=true|false]
+#       [floor_camera:=true|false] [walk:=true|false] [x:=3.2 y:=2.4 yaw:=0.0]
 set -eo pipefail
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 source /opt/ros/jazzy/setup.bash
