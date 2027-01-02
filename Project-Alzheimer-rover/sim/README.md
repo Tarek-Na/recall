@@ -41,6 +41,14 @@ correct (same rule as `evaluate_guidance.py`: within 1 m of the item and
 facing it within 30°), simulated duration, path length, goal, true and
 estimated end poses, and the localization error at the end.
 
+By default, if Nav2's global costmap shows the goal blocked for at least three
+simulated seconds across three or more fresh updates, the rover looks for another
+reachable stand-off spot with 5 cm of extra clearance. It also checks for a
+replacement if Nav2 fails while the goal is blocked. Each trip allows up to
+three changes within the original timeout. The report lists every attempted
+pose in `goals`, the count in `goal_changes` and the final pose in `goal`.
+Use `--change-goal off` to keep the original goal. Simulation results are pending.
+
 ## Files
 
 | File | Role |
@@ -170,8 +178,9 @@ Three settings, same trips:
 - **Lidar, guard:** inflation radius 0.35 m, and a guard that slows or stops the
   robot when its lidar sees something close in its path (`rover/proximity.py`).
 - **Floor camera:** the same, plus a depth camera that looks at the floor ahead.
-  The robot remembers low obstacles after they leave the view
-  (`rover/floor_obstacles.py`), keeps 8 cm from them, and turns to face where it
+  The robot remembers low obstacles for up to 120 s after last seeing them
+  (`rover/floor_obstacles.py`) and clears each cell as soon as it sees bare
+  floor there. It keeps 8 cm from obstacles and turns to face where it
   drives, because the camera sees nothing beside or behind it.
 
 Settings were chosen on rooms 0-7. Rooms 8-15 were not used for that.
