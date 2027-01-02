@@ -6,7 +6,7 @@ import xml.etree.ElementTree as ET
 import numpy as np
 import pytest
 
-from rover.floor_obstacles import FloorObstacles
+from rover.floor_obstacles import MEMORY_S, FloorObstacles
 from sim.floor_scan import FloorScans
 from sim.make_nav2_params import configure
 
@@ -50,8 +50,9 @@ def test_box_and_memory_in_odometry(memory):
     turned = (1, 2.30, -math.pi / 2)
     memory.observe(image(), K, MOUNT, turned, 3)
     assert memory.scan(turned, 3)[0] == pytest.approx(0.15, abs=0.02)
-    assert np.isfinite(memory.scan(turned, 20.99)[0])
-    assert np.isposinf(memory.scan(turned, 21)).all()
+    assert MEMORY_S == 120.0
+    assert np.isfinite(memory.scan(turned, 1 + MEMORY_S - 0.01)[0])
+    assert np.isposinf(memory.scan(turned, 1 + MEMORY_S)).all()
 
 
 def test_noise_and_single_pixel(memory):
@@ -73,6 +74,14 @@ def test_clear_only_with_floor_evidence(memory):
         np.testing.assert_array_equal(memory.scan(POSE, 1), before)
     memory.observe(image(), K, MOUNT, POSE, 2)
     assert np.isposinf(memory.scan(POSE, 2)).all()
+
+
+def test_bare_floor_clears_long_remembered_obstacle_immediately(memory):
+    memory.observe(image(True), K, MOUNT, POSE, 0)
+    now = MEMORY_S - 1
+    assert np.isfinite(memory.scan(POSE, now)[180])
+    memory.observe(image(), K, MOUNT, POSE, now)
+    assert np.isposinf(memory.scan(POSE, now)).all()
 
 
 def test_sparse_floor_and_mixed_returns_cannot_clear(memory):

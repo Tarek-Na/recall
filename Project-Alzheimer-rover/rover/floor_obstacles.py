@@ -5,6 +5,9 @@ import numpy as np
 
 
 CELL_M = 0.02
+# Keep obstacles through long detours. An obstacle that moves away unseen can
+# block the route for up to 2 min. Real odometry drift over that time is untested.
+MEMORY_S = 120.0
 BEAMS = 360
 ANGLE_MIN = -math.pi
 ANGLE_STEP = math.tau / BEAMS
@@ -64,7 +67,7 @@ class FloorObstacles:
     def scan(self, pose, stamp):
         """Nearest cell centre per bearing, starting at -pi in base_link."""
         ranges = np.full(BEAMS, np.inf)
-        self.cells = {cell: t for cell, t in self.cells.items() if stamp - t < 20}
+        self.cells = {cell: t for cell, t in self.cells.items() if stamp - t < MEMORY_S}
         if self.cells:
             x, y, yaw = pose
             dx, dy = (np.asarray(list(self.cells)) * CELL_M).T

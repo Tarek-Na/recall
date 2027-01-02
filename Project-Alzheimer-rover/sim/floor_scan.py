@@ -87,8 +87,8 @@ def main():
         msg.angle_increment = ANGLE_STEP
         msg.angle_max = ANGLE_MIN + (BEAMS - 1) * ANGLE_STEP
         msg.scan_time = 0.1
-        # A remembered cell can recede by 4 m during its 20 s lifetime.
-        msg.range_min, msg.range_max = 0., 6.
+        # Cover remembered cells across the 5.2 x 4.2 m room (6.7 m diagonal).
+        msg.range_min, msg.range_max = 0., 10.
         msg.ranges = ranges.tolist()
         publisher.publish(msg)
 

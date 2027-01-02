@@ -22,16 +22,17 @@ from collections import deque
 from functools import partial
 from pathlib import Path
 
+import numpy as np
 import rclpy
 from geometry_msgs.msg import PoseStamped, PoseWithCovarianceStamped, Twist
 from lifecycle_msgs.srv import GetState
 from nav2_msgs.action import NavigateToPose
 from nav2_simple_commander.robot_navigator import BasicNavigator, TaskResult
-from nav_msgs.msg import Odometry
+from nav_msgs.msg import OccupancyGrid, Odometry
 from rclpy.executors import ExternalShutdownException, SingleThreadedExecutor
 from rclpy.node import Node
 from rclpy.parameter import Parameter
-from rclpy.qos import qos_profile_sensor_data
+from rclpy.qos import DurabilityPolicy, QoSProfile, ReliabilityPolicy, qos_profile_sensor_data
 from rclpy.time import Time
 from sensor_msgs.msg import LaserScan
 from tf2_ros import Buffer, TransformException, TransformListener
@@ -39,6 +40,7 @@ from tf2_ros import Buffer, TransformException, TransformListener
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from rover import Mission, MissionConfig, StandoffPolicy, load_room  # noqa: E402
 from rover.drive_checks import CONTACT_CENTRE_M, ObjectGaps, item_error, near_item  # noqa: E402
+from rover.goal_change import GoalChange  # noqa: E402
 from rover.localization import LocalizationPolicy, ScanMap, localized_globally  # noqa: E402
 from rover.nav2_wait import SteadyStart, await_reply, send_goal, wait_for_active  # noqa: E402
 from rover.walker import Walker  # noqa: E402
@@ -198,6 +200,14 @@ class Observer:
             return stamp, truth, (t.translation.x, t.translation.y, yaw_of(t.rotation))
         return None
 
+    def estimated_xy(self):
+        """Latest map pose for replanning, independent of the scoring stream."""
+        try:
+            pose = self.buffer.lookup_transform("map", "base_link", Time()).transform
+        except TransformException:
+            return None
+        return pose.translation.x, pose.translation.y
+
     def scan_agreement(self, since_ns=0):
         """(stamp in ns, fit of the newest usable scan at the robot's own estimate, best fit elsewhere).
 
@@ -291,12 +301,96 @@ def connect(obstacles=None, floor_camera=True, walk=None):
     return navigator, observer
 
 
-def trip(navigator, observer, centre, *, surface=None, item="item", radius=0.20, standoff=None, timeout_s=600.0):
+def watch_costmap(navigator, monitor):
+    def observe(msg):
+        if msg.header.frame_id != "map":
+            return
+        info = msg.info
+        origin = info.origin.position
+        costs = np.asarray(msg.data).reshape(info.height, info.width)
+        monitor.observe(Time.from_msg(msg.header.stamp).nanoseconds, costs,
+                        (origin.x, origin.y), info.resolution)
+
+    qos = QoSProfile(depth=10, reliability=ReliabilityPolicy.RELIABLE,
+                     durability=DurabilityPolicy.TRANSIENT_LOCAL)
+    return navigator.create_subscription(OccupancyGrid, "/global_costmap/costmap", observe, qos)
+
+
+def send_target(navigator, spin, monitor, goal):
+    target = PoseStamped()
+    target.header.frame_id = "map"
+    stamp = navigator.get_clock().now()
+    target.header.stamp = stamp.to_msg()
+    target.pose.position.x, target.pose.position.y = goal.xy
+    target.pose.orientation.z = math.sin(goal.yaw_rad / 2)
+    target.pose.orientation.w = math.cos(goal.yaw_rad / 2)
+    request = NavigateToPose.Goal()
+    request.pose = target
+    monitor.sent(goal, stamp.nanoseconds)
+    navigator.goal_handle = send_goal(navigator.nav_to_pose_client, request, spin)
+    if not navigator.goal_handle.accepted:
+        return False
+    navigator.result_future = navigator.goal_handle.get_result_async()
+    return True
+
+
+def drive(navigator, observer, monitor, goal, policy, timeout_s):
+    spin = partial(rclpy.spin_until_future_complete, navigator)
+    checked, doubt_since = observer.stamp.nanoseconds, None
+    collided = lost = False
+    if not send_target(navigator, spin, monitor, goal):
+        return None, collided, lost
+    deadline = time.monotonic() + timeout_s
+    if observer.walker is not None:
+        observer.walk_armed = True
+    if observer.gaps is None:
+        observer.reset_gaps()
+
+    def must_stop():
+        nonlocal checked, doubt_since, collided, lost
+        collided = collided or observer.collided()
+        latest = observer.scan_agreement(checked + 1)
+        if latest is not None:
+            checked, fit, elsewhere = latest
+            if localized_globally(fit, elsewhere, policy):
+                doubt_since = None
+            else:
+                doubt_since = checked if doubt_since is None else doubt_since
+                lost = lost or checked - doubt_since >= LOST_AFTER_S * 1e9
+        return collided or lost or time.monotonic() >= deadline
+
+    while True:
+        complete = navigator.isTaskComplete()
+        stop = must_stop()
+        outcome = navigator.getResult() if complete else None
+        failed = outcome == TaskResult.FAILED
+        replacement = None
+        if not stop and (not complete or failed) and monitor.ready(failed=failed):
+            start_xy = observer.estimated_xy()
+            if start_xy is not None:
+                replacement = monitor.alternative(start_xy, failed=failed)
+        if not complete:
+            if not stop and replacement is None:
+                continue
+            await_reply(navigator.goal_handle.cancel_goal_async(), spin, "cancellation")
+            await_reply(navigator.result_future, spin, "result after cancellation")
+            # The goal may have succeeded while the cancellation was in flight.
+            navigator.isTaskComplete()
+            outcome = navigator.getResult()
+        if (replacement is None or outcome not in (TaskResult.CANCELED, TaskResult.FAILED)
+                or must_stop()):
+            return outcome, collided, lost
+        if not send_target(navigator, spin, monitor, replacement):
+            return None, collided, lost
+
+
+def trip(navigator, observer, centre, *, surface=None, item="item", radius=0.20, standoff=None,
+         timeout_s=600.0, change_goal=True):
     """Drive to one search area; return the scored report as a dict."""
     centre = (float(centre[0]), float(centre[1]))
     area = {"item_id": item, "centre_xy": centre, "radius_m": radius,
             "surface_name": surface, "age_seconds": 0.0, "surface_assumed": False}
-    base = {"item": item, "surface": surface, "centre": list(centre)}
+    base = {"item": item, "surface": surface, "centre": list(centre), "goals": [], "goal_changes": 0}
     if observer.gaps is not None:
         observer.reset_gaps()
     policy = LocalizationPolicy()
@@ -314,51 +408,28 @@ def trip(navigator, observer, centre, *, surface=None, item="item", radius=0.20,
         if observer.gaps is not None:
             base.update(observer.finish_gaps())
         return {**base, "status": "refused", "correct": False, "reason": planned.reason}
-    goal = planned[0]
-
-    target = PoseStamped()
-    target.header.frame_id = "map"
-    target.header.stamp = navigator.get_clock().now().to_msg()
-    target.pose.position.x, target.pose.position.y = goal.xy
-    target.pose.orientation.z = math.sin(goal.yaw_rad / 2)
-    target.pose.orientation.w = math.cos(goal.yaw_rad / 2)
+    goal, _, grid = planned
+    monitor = GoalChange(grid, centre, radius, policy_for_goal)
 
     started, start_truth = observer.stamp, observer.truth
     path_before = observer.path_length
     if observer.gaps is not None and observer.collided():
         return {**base, "status": "collided", "correct": False, "moved": False, **observer.finish_gaps()}
-    spin = partial(rclpy.spin_until_future_complete, navigator)
-    request = NavigateToPose.Goal()
-    request.pose = target
-    navigator.goal_handle = send_goal(navigator.nav_to_pose_client, request, spin)
-    if not navigator.goal_handle.accepted:
+    subscription = watch_costmap(navigator, monitor) if change_goal else None
+    try:
+        outcome, collided, lost = drive(navigator, observer, monitor, goal, policy, timeout_s)
+    finally:
+        if subscription is not None:
+            navigator.destroy_subscription(subscription)
+    goal = monitor.goals[-1]
+    base["goals"] = [[round(v, 3) for v in (*g.xy, g.yaw_rad)] for g in monitor.goals]
+    base["goal_changes"] = len(monitor.goals) - 1
+    base["goal"] = base["goals"][-1]
+    if outcome is None:
         if observer.gaps is not None:
             return {**base, "status": "collided" if observer.collided() else "rejected",
                     "correct": False, **observer.finish_gaps()}
         return {**base, "status": "rejected", "correct": False}
-    navigator.result_future = navigator.goal_handle.get_result_async()
-    if observer.walker is not None:
-        observer.walk_armed = True
-    deadline = time.monotonic() + timeout_s
-    if observer.gaps is None:
-        observer.reset_gaps()
-    cancelled = collided = lost = False
-    checked, doubt_since = started.nanoseconds, None
-    while not navigator.isTaskComplete():
-        collided = collided or observer.collided()
-        latest = observer.scan_agreement(checked + 1)
-        if latest is not None:
-            checked, fit, elsewhere = latest
-            if localized_globally(fit, elsewhere, policy):
-                doubt_since = None
-            else:
-                doubt_since = checked if doubt_since is None else doubt_since
-                lost = lost or checked - doubt_since >= LOST_AFTER_S * 1e9
-        if not cancelled and (collided or lost or time.monotonic() > deadline):
-            await_reply(navigator.goal_handle.cancel_goal_async(), spin, "cancellation")
-            await_reply(navigator.result_future, spin, "result after cancellation")
-            cancelled = True
-    outcome = navigator.getResult()
     # Nav2 declares arrival while still rolling: note that instant, then score
     # the pose the robot settles in one simulated second later.
     finished = observer.stamp
@@ -393,7 +464,6 @@ def trip(navigator, observer, centre, *, surface=None, item="item", radius=0.20,
         "sim_duration_s": round(duration, 2),
         "path_length_m": round(path_length, 3),
         "start_truth": [round(v, 3) for v in start_truth],
-        "goal": [round(goal.xy[0], 3), round(goal.xy[1], 3), round(goal.yaw_rad, 3)],
         "end_truth": [tx, ty, tyaw] if observer.gaps is not None else [round(tx, 3), round(ty, 3), round(tyaw, 3)],
         "end_estimate": [round(ex, 3), round(ey, 3), round(eyaw, 3)],
         "arrival_localization_error_m": round(math.dist(at_arrival[:2], believed[:2]), 3),
@@ -423,6 +493,7 @@ def main():
     parser.add_argument("--json", help="also write all reports to this file")
     parser.add_argument("--started", type=Path, help="mark the start of the first trip for the benchmark")
     parser.add_argument("--camera", choices=("on", "off"), default="on")
+    parser.add_argument("--change-goal", choices=("on", "off"), default="on")
     parser.add_argument("--walk", type=Path, help="walking-person scenario from benchmark_drives.py prepare")
     parser.add_argument("--obstacles", help="JSON list of floor meshes and room outlines with world XY samples, for scoring only")
     args = parser.parse_args()
@@ -453,7 +524,7 @@ def main():
             report = trip(navigator, observer, stop["centre"], surface=stop.get("surface"),
                           item=stop.get("item", "item"), radius=args.radius,
                           standoff=stop.get("standoff", args.standoff) if args.obstacles else args.standoff,
-                          timeout_s=args.timeout)
+                          timeout_s=args.timeout, change_goal=args.change_goal == "on")
             reports.append(report)
             print(json.dumps(report), flush=True)
     except RuntimeError as error:
