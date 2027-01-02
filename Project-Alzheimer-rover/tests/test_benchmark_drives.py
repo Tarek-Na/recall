@@ -51,17 +51,145 @@ def room(tmp_path, monkeypatch):
     return folder, args
 
 
+def test_walk_line_and_clearance():
+    from rover.world import Furniture, Grid, Room
+
+    table = Furniture("table", (1.5, 2.5), (2.95, 3.5))
+    grid = Grid(Room("test", 4, 4, (table,)))
+    path = [grid.cell((x, 2)) for x in np.linspace(1, 3, 81)]
+    start, goal = grid.centre(path[0]), grid.centre(path[-1])
+    a, b, crossing = drives.walk_line(grid, path, start, goal)
+    assert crossing == pytest.approx(grid.centre(path[40]))
+    assert a[0] == b[0] == crossing[0]
+    assert sorted([math.dist(a, crossing), math.dist(b, crossing)]) == pytest.approx([0.63, 1.2], abs=0.01)
+    assert min(math.dist(p, q) for p in (a, b) for q in (start, goal)) >= 0.7
+    x, y = np.linspace(a, b, 1001).T
+    assert table.distance(x, y).min() >= 0.30
+    assert min(x.min(), y.min(), 4 - x.max(), 4 - y.max()) >= 0.30
+    narrow = Grid(Room("test", 4, 0.9, ()))
+    assert drives.walk_line(narrow, [(40, 18), (120, 18)], (1, 0.45), (3, 0.45)) is None
+
+
+@pytest.mark.parametrize("height,blocked", [(0.08, False), (0.12, False), (0.77, True)])
+def test_prepare_walk_respects_lidar_height(room, monkeypatch, capsys, height, blocked):
+    from rover.world import Grid, Room
+
+    folder, args = room
+    grid = Grid(Room("test", 6, 6, ()))
+    path = [grid.cell((x, 2.5)) for x in np.linspace(1, 3, 81)]
+    goal = SimpleNamespace(xy=grid.centre(path[-1]))
+    monkeypatch.setattr(drives.Mission, "plan", lambda *a, **kw: (goal, path, grid))
+    plan = json.loads((folder / "plan.json").read_text())
+    plan["placements"][1]["move"]["person"] = [2, 2.5, 0, 0]
+    write(folder / "plan.json", plan)
+    chair = folder / "chair" / "mesh.obj"
+    chair.write_text(chair.read_text().replace("v 0 0 1", f"v 0 0 {height}"))
+    drives.prepare(args)
+    walk_file = folder / "drive_00_01_walk.json"
+    if blocked and not walk_file.exists():
+        assert "drive_00_01 walk skipped: no clear crossing" in capsys.readouterr().out
+        return
+    walk = json.loads(walk_file.read_text())
+    if blocked:
+        points = np.array(json.loads((folder / "drive_00_obstacles.json").read_text())[0]["points"])
+        a, b = np.array(walk["a"]), np.array(walk["b"])
+        fraction = np.clip((points - a) @ (b - a) / np.sum((b - a) ** 2), 0, 1)
+        assert np.linalg.norm(points - a - fraction[:, None] * (b - a), axis=1).min() >= 0.30
+    else:
+        assert walk["crossing"] == pytest.approx(grid.centre(path[40]))
+        assert walk["a"][0] == walk["b"][0] == walk["crossing"][0]
+
+
+def test_walk_files_and_default_results(room, capsys):
+    folder, args = room
+    drives.prepare(args)
+    before = {p.name: p.read_bytes() for p in folder.glob("drive_*") if "_walk" not in p.name}
+    args.walk_speed = 0.7
+    drives.prepare(args)
+    assert before == {p.name: p.read_bytes() for p in folder.glob("drive_*") if "_walk" not in p.name}
+    routes = list(drives.trip_files(folder, "on", "on", "on"))
+    assert routes
+    route, stem, result = routes[0]
+    prefix = route.name.removesuffix("_stops.json")
+    assert result.name == f"{prefix}_on_camera_on_walk_result.json"
+    assert result != next(drives.trip_files(folder, "on", "on", "off"))[2]
+    walk = json.loads((folder / f"{prefix}_walk.json").read_text())
+    assert walk["speed_mps"] == 0.7
+    assert (walk["crossings"], walk["pause_s"], walk["trigger_m"]) == (4, 1, 0.8)
+    person = ET.parse(folder / f"{prefix}_walk.sdf").find("world/model[@name='person']")
+    assert person.findtext("static") == "false"
+    assert person.findtext("link/gravity") == "false"
+    assert person.find("link/visual") is not None and person.find("link/collision") is None
+    assert person.findtext("plugin/topic") == "/person/cmd_vel"
+    assert person.findtext("plugin/odom_topic") == "/person/odom"
+    assert list(map(float, person.findtext("pose").split()))[:2] == pytest.approx(walk["a"])
+    for other, _, _ in routes[1:]:
+        other.with_name(other.name.replace("_stops.json", "_walk.json")).unlink()
+    args.walk = "on"
+    write(result, [dict(item=json.loads(route.read_text())[0]["item"], status="collided",
+                        end_truth=[5.5, 1, 0], person_end_truth=[5.5, 1, 0],
+                        robot_speed_at_contact_mps=0.1, person_walked_into_robot=True, person_collision=True,
+                        closest_person_gap_moving_m=0.001)])
+    drives.score(args)
+    trip, = json.loads(args.out.read_text())
+    assert trip["nearest_name"] == "person"
+    output = capsys.readouterr().out
+    assert "moving robot: 1" in output and "waiting robot: 1" in output and "0.001 m" in output
+    drives.prepare(args)
+    assert not result.exists()
+
+
+@pytest.mark.parametrize("setting", ["on", "off"])
+def test_walk_runner_uses_only_complete_scenarios(room, monkeypatch, setting):
+    folder, args = room
+    drives.prepare(args)
+    args.walk = "on"
+    args.yield_mode = setting
+    route, _, result = next(drives.trip_files(folder, "on", "on", "on", setting))
+    suffix = "_noyield" if setting == "off" else ""
+    assert result.name == route.name.replace("_stops.json", f"_on_camera_on{suffix}_walk_result.json")
+    commands = []
+
+    def process(command, **options):
+        commands.append(command)
+        if command[0] == "bash":
+            assert options["env"]["SIM_WORLD"] == "fake/" + route.name.replace("_stops.json", "_walk.sdf")
+            options["stdout"].write(b"Managed nodes are active\n" * 3)
+            options["stdout"].flush()
+        else:
+            write(command[command.index("--json") + 1], [
+                dict(item=json.loads(route.read_text())[0]["item"], status="failed")])
+        return SimpleNamespace(poll=lambda: None, wait=lambda timeout: 1)
+
+    monkeypatch.setattr(drives.subprocess, "Popen", process)
+    monkeypatch.setattr(drives, "stop_group", lambda process: None)
+    assert drives.run(args) == 0
+    launch, driver = commands
+    assert "walk:=true" in launch
+    assert ("yield:=true" if setting == "on" else "yield:=false") in launch
+    assert driver[driver.index("--walk") + 1] == folder / route.name.replace("_stops.json", "_walk.json")
+    assert result.exists()
+    drives.score(args)
+    assert json.loads(args.out.read_text())[0]["status"] == "failed"
+    assert not list(folder.glob("*_on_camera_on_result.json"))
+    (folder / route.name.replace("_stops.json", "_walk.sdf")).unlink()
+    assert drives.run(args) == 0
+    assert len(commands) == 2
+
+
 def test_camera_results_are_separate_and_cleaned(room):
     folder, args = room
     drives.prepare(args)
     names = set()
     for guard in ("on", "off"):
         for camera in ("on", "off"):
-            result = next(drives.trip_files(folder, guard, camera))[2]
-            names.add(result.name)
-            for suffix in (".json", ".log", ".tmp", ".started"):
-                result.with_suffix(suffix).touch()
-    assert len(names) == 4
+            for setting in ("on", "off"):
+                result = next(drives.trip_files(folder, guard, camera, "off", setting))[2]
+                names.add(result.name)
+                for suffix in (".json", ".log", ".tmp", ".started"):
+                    result.with_suffix(suffix).touch()
+    assert len(names) == 8
+    assert "drive_00_01_on_camera_off_noyield_result.json" in names
     assert "drive_00_01_on_result.json" not in names
     assert "drive_00_01_off_result.json" not in names
     drives.prepare(args)
@@ -358,7 +486,7 @@ def test_runner_retries_startup_and_skips_completed_robot_failure(room, monkeypa
     result = folder / "drive_00_01_on_camera_on_result.json"
     calls = []
 
-    def drive(stops_file, output, guard, camera):
+    def drive(stops_file, output, guard, camera, walk, yield_mode):
         calls.append(stops_file)
         stops = json.loads(stops_file.read_text())
         if len(calls) == 1:
@@ -384,7 +512,7 @@ def test_runner_does_not_retry_after_first_trip_started(room, monkeypatch):
     drives.prepare(args)
     calls = []
 
-    def drive(stops_file, output, guard, camera):
+    def drive(stops_file, output, guard, camera, walk, yield_mode):
         calls.append(stops_file)
         output.with_suffix(".started").touch()
         write(output, [])

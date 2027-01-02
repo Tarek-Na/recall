@@ -1,8 +1,8 @@
 """Gazebo Harmonic + Nav2 + rosbridge for the simulated MentorPi in the Recall room.
 
 Start it with run_sim.sh, which first generates the world, map and Nav2
-parameters into sim/build/. Launch arguments: gui (default false), x, y, yaw, guard and floor_camera
-(both default true).
+parameters into sim/build/. Launch arguments: gui (default false), x, y, yaw, guard, yield
+and floor_camera (all three guards default true).
 """
 import math
 import os
@@ -74,6 +74,11 @@ def generate_launch_description():
         "/floor_camera/camera_info@sensor_msgs/msg/CameraInfo[gz.msgs.CameraInfo"],
         parameters=[{"use_sim_time": True}], condition=IfCondition(floor_camera))
 
+    walk_bridge = Node(package="ros_gz_bridge", executable="parameter_bridge", output="screen", arguments=[
+        "/person/cmd_vel@geometry_msgs/msg/Twist]gz.msgs.Twist",
+        "/person/odom@nav_msgs/msg/Odometry[gz.msgs.Odometry"],
+        parameters=[{"use_sim_time": True}], condition=IfCondition(LaunchConfiguration("walk")))
+
     bridge = Node(package="ros_gz_bridge", executable="parameter_bridge", output="screen", arguments=[
         "/clock@rosgraph_msgs/msg/Clock[gz.msgs.Clock",
         "/cmd_vel_safe@geometry_msgs/msg/Twist]gz.msgs.Twist",
@@ -92,6 +97,7 @@ def generate_launch_description():
     # Between Nav2 and the wheels: check clearance and halt on command silence.
     watchdog = ExecuteProcess(cmd=["python3", os.path.join(HERE, "cmd_watchdog.py"), "--ros-args",
                                    "-p", "use_sim_time:=true", "-p", ["guard:=", LaunchConfiguration("guard")],
+                                   "-p", ["yield:=", LaunchConfiguration("yield")],
                                    "-p", ["floor_camera:=", floor_camera]],
                               output="screen")
 
@@ -135,12 +141,14 @@ def generate_launch_description():
     return LaunchDescription([
         DeclareLaunchArgument("gui", default_value="false"),
         DeclareLaunchArgument("guard", default_value="true", choices=["true", "false"]),
+        DeclareLaunchArgument("yield", default_value="true", choices=["true", "false"]),
         DeclareLaunchArgument("floor_camera", default_value="true", choices=["true", "false"]),
+        DeclareLaunchArgument("walk", default_value="false", choices=["true", "false"]),
         DeclareLaunchArgument("x", default_value="3.2"),
         DeclareLaunchArgument("y", default_value="2.4"),
         DeclareLaunchArgument("yaw", default_value="0.0"),
         DeclareLaunchArgument("seed", default_value="0", description="odometry slip random seed"),
-        gazebo_headless, gazebo_gui, bridge, floor_bridge, drift, watchdog, laser_tf, rosbridge, rosapi,
+        gazebo_headless, gazebo_gui, bridge, floor_bridge, walk_bridge, drift, watchdog, laser_tf, rosbridge, rosapi,
         TimerAction(period=3.0, actions=[OpaqueFunction(function=spawn_robot)]),
         TimerAction(period=5.0, actions=keepout),
         TimerAction(period=6.0, actions=[nav2]),
