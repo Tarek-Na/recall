@@ -5,7 +5,7 @@ import numpy as np
 
 CORRECT_DISTANCE_M = 1.0
 CORRECT_BEARING_DEG = 30.0
-# Half the robot's width is 0.085 m. Use the same contact rule as for furniture.
+# Centre clearance for trips without benchmark obstacles.
 CONTACT_CENTRE_M = 0.095
 CONTACT_GAP_M = 0.01
 BODY_RADIUS_M = math.hypot(0.105, 0.085)
@@ -32,43 +32,48 @@ def body_gap(dx, dy, yaw):
 
 
 class ObjectGaps:
-    """Ground-truth distances to the reachable part of each floor mesh."""
+    """Ground-truth distances to reachable meshes and room outlines."""
 
     def __init__(self, obstacles):
-        self.objects = {}
+        self.objects = []
         for obj in obstacles:
             points = np.asarray(obj["points"], dtype=float)
             if points.size:
                 x, y = points.T
-                self.objects[obj["name"]] = (x, y, x.min(), x.max(), y.min(), y.max())
-        self.closest = self.person = self.centre = math.inf
+                fixed = obj.get("kind") in ("furniture", "wall")
+                self.objects.append((fixed, obj["name"] == "person", x, y, x.min(), x.max(), y.min(), y.max()))
+        self.closest = self.person = self.furniture = self.centre = math.inf
 
     def reset(self, pose):
-        self.closest = self.person = self.centre = math.inf
+        self.closest = self.person = self.furniture = self.centre = math.inf
         self.update(pose)
 
     def update(self, pose):
         x, y, yaw = pose
-        for name, (px, py, x0, x1, y0, y1) in self.objects.items():
+        for fixed, person, px, py, x0, x1, y0, y1 in self.objects:
             # Even the nearest corner of the robot cannot improve these minima.
             bound = math.hypot(max(x0 - x, x - x1, 0), max(y0 - y, y - y1, 0))
-            limit = self.person if name == "person" else self.closest
-            if bound >= self.centre and bound - BODY_RADIUS_M >= limit:
+            limit = self.furniture if fixed else (self.person if person else self.closest)
+            if (fixed or bound >= self.centre) and bound - BODY_RADIUS_M >= limit:
                 continue
             dx, dy = px - x, py - y
-            self.centre = min(self.centre, float(np.hypot(dx, dy).min()))
             gap = body_gap(dx, dy, yaw)
+            if fixed:
+                self.furniture = min(self.furniture, gap)
+                continue
+            self.centre = min(self.centre, float(np.hypot(dx, dy).min()))
             self.closest = min(self.closest, gap)
-            if name == "person":
+            if person:
                 self.person = min(self.person, gap)
 
     @property
     def collided(self):
-        return self.closest <= CONTACT_GAP_M + 1e-12
+        return min(self.closest, self.furniture) <= CONTACT_GAP_M + 1e-12
 
     def report(self):
         return {"closest_object_gap_m": self.closest if math.isfinite(self.closest) else None,
-                "closest_person_gap_m": self.person if math.isfinite(self.person) else None}
+                "closest_person_gap_m": self.person if math.isfinite(self.person) else None,
+                "closest_furniture_gap_m": self.furniture if math.isfinite(self.furniture) else None}
 
 
 def item_error(pose, centre):

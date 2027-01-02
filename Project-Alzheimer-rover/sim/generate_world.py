@@ -38,24 +38,39 @@ def add_link(model, name, centre, size, shape="box"):
 
 
 def add_furniture(world, surface):
+    model = static_model(world, surface["name"])
+    for link in furniture_boxes(surface):
+        add_link(model, *link)
+
+
+def furniture_boxes(surface):
     name = surface["name"]
-    model = static_model(world, name)
     x0, x1 = surface["x_bounds"]
     y0, y1 = surface["y_bounds"]
     height = surface["height_m"]
     x, y = (x0 + x1) / 2, (y0 + y1) / 2
     width, depth = x1 - x0, y1 - y0
     if "table" not in name.lower():
-        add_link(model, "body", (x, y, height / 2), (width, depth, height))
+        yield "body", (x, y, height / 2), (width, depth, height)
         return
 
-    add_link(model, "top", (x, y, height - TOP_THICKNESS / 2),
-             (width, depth, TOP_THICKNESS))
+    yield "top", (x, y, height - TOP_THICKNESS / 2), (width, depth, TOP_THICKNESS)
     leg_height = height - TOP_THICKNESS
     for i, leg_x in enumerate((x0 + LEG_INSET, x1 - LEG_INSET)):
         for j, leg_y in enumerate((y0 + LEG_INSET, y1 - LEG_INSET)):
-            add_link(model, f"leg_{i}_{j}", (leg_x, leg_y, leg_height / 2),
-                     (LEG_SIZE, LEG_SIZE, leg_height))
+            yield f"leg_{i}_{j}", (leg_x, leg_y, leg_height / 2), (LEG_SIZE, LEG_SIZE, leg_height)
+
+
+def wall_boxes(room):
+    width, depth, height = room["width_m"], room["depth_m"], room["height_m"]
+    # Extend the north and south walls to close the four outer corners.
+    for name, x, y, dx, dy in (
+        ("wall_west", -WALL / 2, depth / 2, WALL, depth),
+        ("wall_east", width + WALL / 2, depth / 2, WALL, depth),
+        ("wall_south", width / 2, -WALL / 2, width + 2 * WALL, WALL),
+        ("wall_north", width / 2, depth + WALL / 2, width + 2 * WALL, WALL),
+    ):
+        yield name, (x, y, height / 2), (dx, dy, height)
 
 
 def build_world(room, furniture):
@@ -87,17 +102,11 @@ def build_world(room, furniture):
     scene = ET.SubElement(world, "scene")
     ET.SubElement(scene, "shadows").text = "false"
 
-    width, depth, height = room["width_m"], room["depth_m"], room["height_m"]
+    width, depth = room["width_m"], room["depth_m"]
     ground = static_model(world, "ground_plane")
     add_link(ground, "floor", (width / 2, depth / 2, 0), (width, depth), "plane")
-    # Extend the north and south walls to close the four outer corners.
-    for name, x, y, dx, dy in (
-        ("wall_west", -WALL / 2, depth / 2, WALL, depth),
-        ("wall_east", width + WALL / 2, depth / 2, WALL, depth),
-        ("wall_south", width / 2, -WALL / 2, width + 2 * WALL, WALL),
-        ("wall_north", width / 2, depth + WALL / 2, width + 2 * WALL, WALL),
-    ):
-        add_link(static_model(world, name), "wall", (x, y, height / 2), (dx, dy, height))
+    for name, centre, size in wall_boxes(room):
+        add_link(static_model(world, name), "wall", centre, size)
     for surface in furniture:
         add_furniture(world, surface)
     ET.indent(sdf)
